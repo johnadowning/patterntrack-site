@@ -47,7 +47,8 @@ Plain HTML and CSS, no build step, no tracking, no cookies. Hosted on GitHub Pag
 5. **The private repo:** GitHub Pages from a private repo needs a paid GitHub plan (Pro, about $4 a month). If Pages
    is not available on your plan, the simplest fix is to make this repo public (Settings > General > Danger Zone >
    Change visibility): everything in it is on the public website anyway and it holds no keys or personal data.
-   See "Turn on GitHub Pages" below for what happened when I tried.
+   **Tried 2026-12-08:** GitHub answered "Your current plan does not support GitHub Pages for this repository", so
+   the site is **not online yet**. I left the repo private as you asked; step 1 below has the two ways forward.
 6. Brokers' names appear with "PatternTrack is not affiliated with or endorsed by any of them." No broker logos are
    used.
 
@@ -69,6 +70,12 @@ with the registered-agent / business address (Northwest), in: `index.html`, `pri
 
 ### 1. Turn on GitHub Pages (once)
 
+First pick one (GitHub Pages does not serve a private repo on the free plan):
+- **Make this repo public (free, simplest):** github.com > patterntrack-site > Settings > General > scroll to Danger
+  Zone > Change repository visibility > Public. It holds only the website's own files (no keys, no personal data).
+- **Or keep it private:** github.com > your picture > Settings > Billing and plans > upgrade to **GitHub Pro**.
+
+Then:
 github.com > patterntrack-site > Settings > Pages > Source: **Deploy from a branch**, Branch: **main**, folder
 **/ (root)** > Save. Then under Custom domain type `patterntrackpro.com` > Save (the CNAME file already says it).
 Optional but recommended: github.com > your picture > Settings > Pages > **Add a domain** > `patterntrackpro.com`:

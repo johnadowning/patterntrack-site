@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PatternTrack: Prove your edge</title>
+<meta name="description" content="PatternTrack is a trading journal for day traders. See exactly how much your bad habits cost you, in dollars.">
+<link rel="icon" type="image/png" href="images/logo.png">
+<meta property="og:title" content="PatternTrack: Prove your edge">
+<meta property="og:description" content="See exactly how much your bad habits cost you, in dollars.">
+<meta property="og:image" content="https://patterntrackpro.com/images/overview-dark.png">
+<script>
+  (function () {
+    var t = new URLSearchParams(location.search).get('theme');
+    try { t = t || localStorage.getItem('theme'); } catch (e) {}
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="PatternTrack home">
+      <img src="images/logo.png" alt="" width="34" height="34">
+      <span class="name"><span class="p">Pattern</span><span class="t">Track</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#brokers">Brokers</a>
+      <a class="btn small" href="#waitlist">Join the waitlist</a>
+      <button class="theme" type="button" aria-label="Switch light or dark mode">&#9790;</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Prove your <span>edge.</span></h1>
+      <p class="lead">See exactly how much your bad habits cost you, in dollars.</p>
+      <form class="join" id="waitlist" novalidate>
+        <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <input type="email" name="email" required placeholder="you@example.com" aria-label="Your email address" autocomplete="email">
+        <button class="btn" type="submit">Join the waitlist</button>
+      </form>
+      <p class="msg" role="status" aria-live="polite"></p>
+      <p class="small-print">A trading journal for Windows. Read-only broker access: it never places a trade.</p>
+      <div class="shot">
+        <img class="only-light" src="images/overview-light.png" alt="PatternTrack's Overview page: net profit, win rate, your edge in R, average winner and loser" width="1600" height="494">
+        <img class="only-dark" src="images/overview-dark.png" alt="PatternTrack's Overview page in dark mode" width="1600" height="494" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="promises">
+        <div><strong>Your trades, your proof</strong><span>Every trade from your broker in one journal, scored the same way every time.</span></div>
+        <div><strong>Read-only, always</strong><span>PatternTrack only reads your trades. It can never place, change or cancel an order.</span></div>
+        <div><strong>Dollars, not opinions</strong><span>It shows what each habit cost you, so you know which one to fix first.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>What PatternTrack does</h2>
+      <p class="section-lead">Six tools that turn your trade history into plain answers. Pictures below use test data.</p>
+
+      <article class="feature wide">
+        <div>
+          <span class="tag">Trader profile</span>
+          <h3>What your habits cost you</h3>
+          <p>Your trading on one chart: discipline, entry timing, patience, risk control, loss control and more, each scored 0 to 100.</p>
+          <p>Then the dollars: how much moving your stop up cost you, how much chasing cost you, and what you would have made without it.</p>
+        </div>
+        <div class="shots">
+          <div class="shot">
+            <img class="only-light" src="images/habits-light.png" alt="Tight stops cost you: the trades where moving a stop cost money and where it saved money" width="1600" height="238" loading="lazy">
+            <img class="only-dark" src="images/habits-dark.png" alt="Tight stops cost you, dark mode" width="1600" height="238" loading="lazy">
+          </div>
+          <div class="shot">
+            <img class="only-light" src="images/profile-light.png" alt="Trader profile chart with eight traits scored 0 to 100" width="1600" height="785" loading="lazy">
+            <img class="only-dark" src="images/profile-dark.png" alt="Trader profile chart, dark mode" width="1600" height="785" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <article class="feature wide">
+        <div>
+          <span class="tag">Live scanner</span>
+          <h3>Find the stocks that are moving</h3>
+          <p>Scans small caps every few seconds while the market is open: premarket gappers, early movers, momentum, unusual volume and more.</p>
+          <p>Each stock gets a plain risk light and a grade, with the reason written out. Grades are a starting point, never a signal to trade.</p>
+        </div>
+        <div class="shot">
+          <img class="only-light" src="images/scanner-light.png" alt="The Scanner with scan types, a list of stocks, a risk light, a grade and the details" width="1600" height="406" loading="lazy">
+          <img class="only-dark" src="images/scanner-dark.png" alt="The Scanner, dark mode" width="1600" height="406" loading="lazy">
+        </div>
+      </article>
+
+      <article class="feature">
+        <div>
+          <span class="tag">Check this trade</span>
+          <h3>Check your plan before you click buy</h3>
+          <p>Type the stock, your entry and your stop. PatternTrack checks it against your own rules, works out your share size, and shows how you did the last times you traded it.</p>
+        </div>
+        <div class="shot narrow">
+          <img class="only-light" src="images/check-light.png" alt="Check this trade: all your rules pass, 100 shares, risk to stop and your past trades in the stock" width="580" height="422" loading="lazy">
+          <img class="only-dark" src="images/check-dark.png" alt="Check this trade, dark mode" width="580" height="422" loading="lazy">
+        </div>
+      </article>
+
+      <article class="feature flip">
+        <div>
+          <span class="tag">Trade replay</span>
+          <h3>Watch your trade again, candle by candle</h3>
+          <p>Replay any trade at real speed or faster, with your buys, sells and stop on the chart, and see where the stock went after you got out.</p>
+        </div>
+        <div class="shot">
+          <img class="only-light" src="images/replay-light.png" alt="Trade replay: a 1-minute chart with the buy, the sell, the stop and the best price after the exit" width="1320" height="768" loading="lazy">
+          <img class="only-dark" src="images/replay-dark.png" alt="Trade replay, dark mode" width="1320" height="768" loading="lazy">
+        </div>
+      </article>
+
+      <article class="feature wide">
+        <div>
+          <span class="tag">Pattern AI</span>
+          <h3>Ask about your own trades</h3>
+          <p>"What's my best time of day?" "Which setup loses me the most?" Pattern AI answers from a short summary of your trades, in plain words. It never tells you what to buy.</p>
+          <p>No account numbers or balances are sent.</p>
+        </div>
+        <div class="shot">
+          <img class="only-light" src="images/ai-light.png" alt="Pattern AI answering: your best hour is 10:00 to 10:59 New York time" width="1600" height="335" loading="lazy">
+          <img class="only-dark" src="images/ai-dark.png" alt="Pattern AI, dark mode" width="1600" height="335" loading="lazy">
+        </div>
+      </article>
+
+      <article class="feature flip">
+        <div>
+          <span class="tag">Cloud sync</span>
+          <h3>The same journal on every computer</h3>
+          <p>Sign in with your email and your trades, notes, rules and debriefs stay the same on your desktop and your laptop. Your broker sign-ins stay on each computer.</p>
+        </div>
+        <div class="shot narrow">
+          <img class="only-light" src="images/cloud-light.png" alt="Settings, Account: signed in, Cloud sync on, synced 2 minutes ago" width="945" height="450" loading="lazy">
+          <img class="only-dark" src="images/cloud-dark.png" alt="Cloud sync settings, dark mode" width="945" height="450" loading="lazy">
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="brokers">
+    <div class="wrap">
+      <h2>Works with your broker</h2>
+      <p class="section-lead">Bring in your trades by file today. One-click connect is rolling out broker by broker.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>One-click connect</h3>
+          <p>Sign in on your broker's own website and approve. You never type a password into PatternTrack, and it can only read.</p>
+          <ul class="pills">
+            <li>Charles Schwab</li><li>Webull</li><li>Interactive Brokers</li><li>E*TRADE</li>
+            <li>TradeStation</li><li>Tastytrade</li><li>Tradier</li><li>Alpaca</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Import a file</h3>
+          <p>Download your trade history from your broker and choose the file. Importing twice never adds a trade twice.</p>
+          <ul class="pills">
+            <li>Charles Schwab (thinkorswim)</li><li>Webull</li><li>Robinhood</li><li>Fidelity</li><li>E*TRADE</li>
+            <li>Interactive Brokers</li><li>TradeStation</li><li>Tastytrade</li><li>Firstrade</li><li>moomoo</li>
+            <li>Public</li><li>TradeZero</li><li>Ally Invest</li><li>Vanguard</li><li>Merrill Edge</li><li>SoFi Invest</li>
+            <li>J.P. Morgan Self-Directed</li><li>Wells Fargo WellsTrade</li><li>Lime Trading</li><li>Zacks Trade</li>
+            <li>Tradier</li><li>Alpaca</li><li>DAS Trader</li><li>Sterling Trader</li><li>Lightspeed Trader</li>
+            <li>Cobra Trading</li><li>CMEG</li><li>Centerpoint Securities</li><li>Guardian Trading</li><li>SpeedTrader</li>
+            <li>Any other broker (match your columns)</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Brokers are named only to show which files and connections PatternTrack can read. PatternTrack is not affiliated with or endorsed by any of them.</p>
+    </div>
+  </section>
+
+  <section class="center">
+    <div class="wrap">
+      <h2>Be first to try it</h2>
+      <p class="section-lead">Join the waitlist and we will email you when PatternTrack is ready to download. No spam, and you can ask to be removed any time.</p>
+      <form class="join" novalidate>
+        <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <input type="email" name="email" required placeholder="you@example.com" aria-label="Your email address" autocomplete="email">
+        <button class="btn" type="submit">Join the waitlist</button>
+      </form>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="disclaimer.html">Not financial advice</a>
+      <a href="mailto:john@patterntrackpro.com">john@patterntrackpro.com</a>
+    </nav>
+    <div>&copy; <span class="year">2026</span> PatternTrack LLC &middot; [Northwest address]</div>
+    <div class="fine">PatternTrack is a trading journal and analysis tool, not financial advice. It does not recommend trades, and it never places, changes or cancels an order. Trading involves risk of loss.</div>
+  </div>
+</footer>
+</body>
+</html>

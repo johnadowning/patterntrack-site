@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | PatternTrack</title>
+<meta name="description" content="How PatternTrack handles your data: what is collected, why, and your choices.">
+<link rel="icon" type="image/png" href="images/logo.png">
+<meta property="og:title" content="Privacy Policy | PatternTrack">
+<meta property="og:image" content="https://patterntrackpro.com/images/overview-dark.png">
+<script>
+  (function () {
+    var t = new URLSearchParams(location.search).get('theme');
+    try { t = t || localStorage.getItem('theme'); } catch (e) {}
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="PatternTrack home">
+      <img src="images/logo.png" alt="" width="34" height="34">
+      <span class="name"><span class="p">Pattern</span><span class="t">Track</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="index.html#features">Features</a>
+      <a class="hide-sm" href="index.html#brokers">Brokers</a>
+      <a class="btn small" href="index.html#waitlist">Join the waitlist</a>
+      <button class="theme" type="button" aria-label="Switch light or dark mode">&#9790;</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap legal">
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: December 8, 2026</p>
+
+    <p>This policy explains what PatternTrack LLC ("PatternTrack", "we", "us"), a Colorado limited liability company,
+    collects when you use the PatternTrack app and this website, why, and the choices you have. We wrote it in plain
+    words. If anything is unclear, email <a href="mailto:john@patterntrackpro.com">john@patterntrackpro.com</a>.</p>
+
+    <h2>The short version</h2>
+    <ul>
+      <li>Your trade journal is kept on your own computer.</li>
+      <li>PatternTrack only reads from your broker. It can never place, change or cancel an order, and it never moves money.</li>
+      <li>If you turn on an account or cloud sync, your journal is stored with our hosting provider, Supabase, so your computers stay the same.</li>
+      <li>We do not sell your data, and we do not use it for advertising.</li>
+      <li>This website uses no tracking cookies and no analytics.</li>
+    </ul>
+
+    <h2>What we collect, and why</h2>
+    <p><strong>Waitlist.</strong> If you join the waitlist, we keep your email address and the time you signed up, only
+    to tell you when PatternTrack is ready and about major updates. You can ask us to remove it at any time.</p>
+    <p><strong>Your PatternTrack account (optional).</strong> To sign in, you give us your email address and we email you a
+    one-time code. We keep your email address and a user ID so you can sign in.</p>
+    <p><strong>Your trade journal.</strong> The app reads your trades from your broker or from files you import, and saves
+    them on your computer: trades, prices, notes, tags, rules, setups and debriefs. This stays on your computer unless
+    you turn on cloud sync.</p>
+    <p><strong>Cloud sync (optional).</strong> If you turn it on, your journal (trades, notes, setups, rule marks,
+    debriefs, check-ins and rules) is copied to your PatternTrack account so it is the same on each of your computers.
+    Broker sign-ins, keys, price data and each computer's own settings are never synced.</p>
+    <p><strong>Broker connections (optional, read-only).</strong> When you connect a broker, you sign in on the broker's own
+    website, never in PatternTrack, and approve read-only access. The broker sends a sign-in token. Our server receives
+    it, keeps it encrypted for at most 15 minutes until your app picks it up, then deletes it. After that the token is
+    kept only on your computer, in Windows Credential Manager. We use it only to read your accounts, positions and trade
+    history. For Interactive Brokers, the Flex token you paste stays on your computer and is sent only to Interactive
+    Brokers.</p>
+    <p><strong>Pattern AI (optional).</strong> When you ask Pattern AI a question, the app sends your question and a short
+    summary of your trades (for example counts, win rates and results by time of day) to our server, which asks an AI
+    model from Anthropic for an answer. Account numbers and balances are not sent. We count questions per month to apply
+    the monthly limit. Pattern AI gives analysis only, never trade advice.</p>
+    <p><strong>Feedback and support.</strong> If you email us or send feedback from the app, we keep what you send so we can
+    answer and improve PatternTrack.</p>
+
+    <h2>Who helps us run PatternTrack</h2>
+    <p>We use a small number of service providers, only to run PatternTrack:</p>
+    <ul>
+      <li><strong>Supabase</strong> stores accounts, synced journals, the waitlist and the short-lived broker sign-in sessions, and runs our server functions.</li>
+      <li><strong>Anthropic</strong> provides the AI model behind Pattern AI. It receives only your question and the trade summary described above.</li>
+      <li><strong>An email delivery provider</strong> sends sign-in codes and waitlist emails.</li>
+      <li><strong>GitHub Pages</strong> hosts this website.</li>
+      <li><strong>Your broker</strong>, when you connect it, under the broker's own privacy policy.</li>
+    </ul>
+    <p>We may also share information if the law requires it, to protect our rights or users' safety, or as part of a
+    merger or sale of the business (with this policy still applying).</p>
+
+    <h2>How long we keep it</h2>
+    <p>We keep your account and synced journal while your account is open. If you delete your account or ask us to, we
+    delete them within 30 days, except where the law requires us to keep something. Broker sign-in sessions on our
+    server are deleted within 15 minutes. Waitlist emails are kept until you ask us to remove them or we launch and
+    invite you.</p>
+
+    <h2>Security</h2>
+    <p>Data travels over encrypted connections (HTTPS). Broker tokens are encrypted on our server and kept on your
+    computer in Windows Credential Manager. Each account can only reach its own data. No system is perfectly secure,
+    so please keep your computer and email account safe.</p>
+
+    <h2>Your choices and rights</h2>
+    <ul>
+      <li>Use PatternTrack without an account: everything stays on your computer.</li>
+      <li>Turn cloud sync off, disconnect a broker, or sign out at any time in the app.</li>
+      <li>Ask us for a copy of your data, to correct it, or to delete it, by emailing <a href="mailto:john@patterntrackpro.com">john@patterntrackpro.com</a>.</li>
+    </ul>
+    <p>Depending on where you live (for example Colorado or California), you may have further rights under your state's
+    privacy law. We honor them for every user. We do not sell personal data or use it for targeted advertising.</p>
+
+    <h2>Children</h2>
+    <p>PatternTrack is for adults who trade their own accounts. It is not meant for anyone under 18, and we do not
+    knowingly collect data from children.</p>
+
+    <h2>This website</h2>
+    <p>This site sets no cookies and uses no analytics or ads. If you choose light or dark mode, that choice is kept
+    in your own browser only. The waitlist box sends only the email address you type.</p>
+
+    <h2>Changes</h2>
+    <p>If we change this policy, we will update the date above, and for important changes we will tell you in the app
+    or by email before they apply.</p>
+
+    <h2>Contact</h2>
+    <p>PatternTrack LLC, [Northwest address]<br>
+    <a href="mailto:john@patterntrackpro.com">john@patterntrackpro.com</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="disclaimer.html">Not financial advice</a>
+      <a href="mailto:john@patterntrackpro.com">john@patterntrackpro.com</a>
+    </nav>
+    <div>&copy; <span class="year">2026</span> PatternTrack LLC &middot; [Northwest address]</div>
+    <div class="fine">PatternTrack is a trading journal and analysis tool, not financial advice. It does not recommend trades, and it never places, changes or cancels an order. Trading involves risk of loss.</div>
+  </div>
+</footer>
+</body>
+</html>

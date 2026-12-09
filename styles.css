@@ -236,7 +236,7 @@ footer .fine { font-size: 13px; }
 .radar .spoke { stroke: var(--border); stroke-width: 1; }
 .radar .ring-label { fill: var(--text2); font-size: 11px; }
 .radar .label { fill: var(--text); font-size: 14px; font-weight: 600; }
-.radar .area { fill: color-mix(in srgb, var(--purple) 18%, transparent); stroke: var(--purple); stroke-width: 2.5; }
+.radar .area { fill: none; stroke: var(--purple); stroke-width: 2.5; }
 .radar .life { fill: none; stroke: var(--text2); stroke-width: 2; stroke-dasharray: 6 5; }
 .radar .pt { stroke: var(--surface); stroke-width: 3; cursor: pointer; outline: none; }
 .radar .pt.strong { fill: var(--strong); } .radar .pt.okay { fill: var(--okay); } .radar .pt.work { fill: var(--work); }
@@ -294,3 +294,31 @@ footer .fine { font-size: 13px; }
   .app-card.profile { padding-inline: 8px; }
   .app-card.profile > h4, .app-card.profile > p, .app-card.profile > ul { padding-inline: 8px; }
 }
+
+/* ---- 2026-12-09 item 159: Coming soon tag, Pricing ---- */
+.soon {
+  display: inline-block; vertical-align: middle; margin-left: 8px; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--cut-ink); background: var(--cut-bg);
+  border: 1px solid var(--cut-border); border-radius: 999px; padding: 2px 10px;
+}
+.soon.trial { color: #fff; background: var(--purple); border-color: var(--purple); }
+.works { color: var(--good) !important; }
+.plans { display: grid; gap: 18px; grid-template-columns: 1fr; max-width: 920px; }
+@media (min-width: 800px) { .plans { grid-template-columns: 1fr 1fr; } }
+.plans > * { min-width: 0; }
+.plan { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.plan.pro { border: 2px solid var(--purple); }
+.plan h3 { margin: 0 0 6px; font-size: 24px; }
+.plan .price { margin: 0 0 10px; color: var(--text2); font-size: 16px; }
+.plan .price .big { font-size: 34px; font-weight: 700; color: var(--text); }
+.plan .price .or { margin: 0 6px; }
+.plan .founder { background: color-mix(in srgb, var(--purple) 12%, transparent); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; font-size: 15px; }
+.ticks { list-style: none; padding: 0; margin: 0 0 18px; }
+.ticks li { padding: 5px 0 5px 28px; position: relative; }
+.ticks li::before { content: "\2713"; position: absolute; left: 4px; color: var(--good); font-weight: 700; }
+.plan .btn { margin-top: auto; align-self: flex-start; }
+
+/* Trader profile fill (item 159): see-through green / yellow / red, blending between points (script.js drawRadar) */
+.radar { --fill-strong: color-mix(in srgb, var(--strong) 50%, transparent); --fill-okay: color-mix(in srgb, var(--okay) 50%, transparent); --fill-work: color-mix(in srgb, var(--work) 50%, transparent); }
+.radar .fill { position: absolute; left: 0; top: 0; pointer-events: none; }
+.radar svg { position: relative; z-index: 1; }

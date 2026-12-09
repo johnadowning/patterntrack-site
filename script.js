@@ -27,9 +27,15 @@
     for (var i = 0; i < spans.length; i++) spans[i].textContent = String(new Date().getFullYear());
   }
 
-  // ---- waitlist: the email goes to PatternTrack's own server (config.js); nothing else is sent
+  // ---- waitlist (item 159): the email goes to PatternTrack's own server function (config.js), which saves it and
+  // sends one confirmation email. Nothing else is sent, and the page never reloads or opens an email app.
   var opened = Date.now();
   var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  var DONE = "You're on the list. We'll email you when PatternTrack is ready.";
+  var BAD = 'Please type a full email address, like you@example.com.';
+  var OFFLINE = 'Could not reach the server. Check your internet connection and try again.';
+  var BROKEN = 'Something went wrong on our side. Please try again in a few minutes.';
+  var SLOW = 'Too many tries from here. Please wait a few minutes and try again.';
 
   function setup(form) {
     var box = form.querySelector('input[type="email"]');
@@ -37,34 +43,31 @@
     var button = form.querySelector('button');
     var msg = form.parentNode.querySelector('.msg');
     function say(text, kind) { msg.textContent = text; msg.className = 'msg ' + (kind || ''); }
+    box.addEventListener('input', function () { if (msg.classList.contains('err')) say(''); });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var email = (box.value || '').trim();
-      if (!EMAIL.test(email) || email.length > 254) { say('Please type a full email address, like you@example.com.', 'err'); box.focus(); return; }
-      if (trap && trap.value) { say('Thanks! You are on the list.', 'ok'); form.reset(); return; }   // a bot filled the hidden box
+      if (!EMAIL.test(email) || email.length > 254) { say(BAD, 'err'); box.focus(); return; }
+      if (trap && trap.value) { say(DONE, 'ok'); form.reset(); return; }   // a bot filled the hidden box
       var url = (window.PATTERNTRACK_WAITLIST_URL || '').trim();
-      if (!url) {
-        window.location.href = 'mailto:john@patterntrackpro.com?subject=' + encodeURIComponent('PatternTrack waitlist') +
-          '&body=' + encodeURIComponent('Please add me to the PatternTrack waitlist: ' + email);
-        say('Your email app opened with a short note. Send it and you are on the list.', 'ok');
-        return;
-      }
+      if (!url) { say(BROKEN, 'err'); return; }
       button.disabled = true;
       say('Adding you…');
       fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, website: trap ? trap.value : '', ms: Date.now() - opened })
+        body: JSON.stringify({ email: email, source: form.getAttribute('data-source') || 'website',
+                               website: trap ? trap.value : '', ms: Date.now() - opened })
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (data) { return { ok: r.ok, data: data }; });
       }).then(function (res) {
-        if (res.ok) { say('Thanks! You are on the list. We will email you when PatternTrack is ready.', 'ok'); form.reset(); }
-        else if (res.data && res.data.error === 'slow_down') { say('Too many tries from here. Please wait a few minutes and try again.', 'err'); }
-        else if (res.data && res.data.error === 'email') { say('Please type a full email address, like you@example.com.', 'err'); }
-        else { say('Something went wrong. Please try again, or email john@patterntrackpro.com.', 'err'); }
+        if (res.ok && res.data && res.data.ok) { say(DONE, 'ok'); form.reset(); }
+        else if (res.data && res.data.error === 'slow_down') { say(SLOW, 'err'); }
+        else if (res.data && res.data.error === 'email') { say(BAD, 'err'); box.focus(); }
+        else { say(BROKEN, 'err'); }
       }).catch(function () {
-        say('Could not reach the server. Check your internet connection and try again.', 'err');
+        say(OFFLINE, 'err');
       }).then(function () { button.disabled = false; });
     });
   }
@@ -172,6 +175,7 @@
     var cx = width / 2, cy = H / 2;
     var n = TRAITS.length;
     var old = box.querySelector('svg'); if (old) old.remove();
+    var oldFill = box.querySelector('.fill'); if (oldFill) oldFill.remove();
     var svg = el('svg', { viewBox: '0 0 ' + width + ' ' + H, role: 'img',
       'aria-label': 'Trader profile chart: ' + TRAITS.map(function (t) { return t[0] + ' ' + t[1]; }).join(', ') });
     function at(i, value) {
@@ -213,7 +217,19 @@
       });
       dot.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dot.dispatchEvent(new MouseEvent('click')); } });
     });
+    // Item 159: the inside of this month's shape is shaded like the app's: each point in its dot's colour (Strong
+    // green, Okay yellow, Work on this red), blending smoothly from one point to the next around the centre (a conic
+    // gradient, the app's QConicalGradient), cut to the shape and see-through so the grid shows.
+    var fill = document.createElement('div');
+    fill.className = 'fill';
+    fill.setAttribute('aria-hidden', 'true');
+    var stops = TRAITS.map(function (t, i) { return 'var(--fill-' + band(t[1])[0] + ') ' + (i * 360 / n).toFixed(2) + 'deg'; });
+    stops.push('var(--fill-' + band(TRAITS[0][1])[0] + ') 360deg');
+    fill.style.width = width + 'px'; fill.style.height = H + 'px';
+    fill.style.background = 'conic-gradient(from 0deg at ' + cx + 'px ' + cy + 'px, ' + stops.join(', ') + ')';
+    fill.style.clipPath = 'polygon(' + TRAITS.map(function (t, i) { var p = at(i, t[1]); return p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px'; }).join(', ') + ')';
     box.insertBefore(svg, box.firstChild);
+    box.insertBefore(fill, svg);
     if (!tip) {
       tip = document.createElement('div');
       tip.className = 'tip'; tip.hidden = true; tip.setAttribute('role', 'tooltip');

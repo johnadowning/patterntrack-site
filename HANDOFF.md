@@ -12,16 +12,77 @@ Plain HTML and CSS, no build step, no tracking, no cookies. Hosted on GitHub Pag
 | `404.html` | Page not found |
 | `styles.css` | All styling. Brand: two-tone PatternTrack (Pattern ink `#141a3c` / white in dark, Track `#9b6bff`) |
 | `script.js` | Light / dark button (kept in the visitor's browser only), waitlist form, tap a screenshot to open it full size |
-| `config.js` | The waitlist address (empty until you do step 3 below; until then the form opens an email to you) |
+| `config.js` | The waitlist function's address (not a key) |
 | `images/` | `logo.png` (the P logo from the app) and the screenshots, light and dark |
-| `supabase/waitlist.sql` | The waitlist table and its rules |
+| `supabase/waitlist.sql` | The waitlist table and its rules (`waitlist-check.sql` checks them) |
 | `supabase/functions/waitlist/index.ts` | The small server function the form posts to (spam checks, then adds the email) |
 | `screenshots/` | Every page on phone (390 wide) and desktop (1440 wide), light and dark: 20 pictures |
 | `CNAME` | `patterntrackpro.com`, so GitHub Pages serves the site there |
 
+## 2026-12-09 item 159 (job 155; tag `pre-155` in this repo and the app repo)
+
+**Pushed** (John said the site may be published). What changed:
+1. **Brokers:** "Coming soon" tag on One-click connect; "Import a file works today for all 27 brokers." (you wrote
+   21; the page lists 27 brokers plus 3 trading platforms, DAS / Sterling / Lightspeed, so the real count is used).
+2. **Pricing** section, also in the top bar (on phones the top bar keeps only Join and the moon, as before): Free
+   (journal, broker file imports, Overview and basic stats) and Pro ($29/month or $249/year, 14-day free trial; live
+   scanner, Check this trade, Trader profile and habit costs, trade replay, Pattern AI, cloud sync), founder price
+   $19/month locked in for the first 100 on the waitlist, "Pricing at launch. Not financial advice."
+3. **Footer** on every page: "PatternTrack LLC · 1500 N Grant St #12832, Denver, CO 80203". The legal pages' Contact
+   parts no longer say `[Northwest address]`: they point to the address at the bottom of the page (the address is
+   only in the footer).
+4. **Trader profile** shape shaded green / yellow / red like its dots, blending between points (`script.js`
+   drawRadar: a conic-gradient layer cut to the shape, see-through so the grid shows). Pop-ups unchanged.
+5. **Check this trade:** card 2 "Lowered to keep your risk at or under $30.00."; card 3's title is now
+   "Rules failed." (the app's new title). Math checked: card 1 $0.25 x 100 = $25.00 = 0.25% of $10,000; card 2
+   $0.50 x 60 = $30.00 = 0.30% (100 shares would risk $50.00).
+6. **Waitlist:** no email app any more. Both boxes post the email (and which box: `top` / `bottom`) to the Edge
+   Function and show "You're on the list. We'll email you when PatternTrack is ready." without reloading; a bad
+   email, too many tries, a server problem and no internet each get their own message (tested in a browser against
+   a pretend server on this computer). The privacy page now says the sign-up box is kept and one confirmation email
+   is sent.
+
+**Waitlist: John to do (about 10 minutes, once).** This computer is not signed in to Supabase, so none of it is live
+yet; until it is, the boxes say "Something went wrong on our side. Please try again in a few minutes."
+
+a) **Table and rules:** supabase.com > sign in > project **luxotbhlizmkdiqpbans** (PatternTrack) > **SQL Editor** >
+   **New query** > open `supabase\waitlist.sql` from this folder in Notepad, copy all, paste > **Run**. Expect
+   "Success. No rows returned".
+b) **Check the rules:** New query > paste all of `supabase\waitlist-check.sql` > Run. Expect one row: "All checks
+   passed: ...". It joins twice as a website visitor and tries to read the list, then undoes everything, so no test
+   row is left. Any red "PROBLEM: ..." means stop and tell Claude.
+c) **Resend key (the secret):** resend.com > sign in > **API Keys** > **Create API Key** > name `PatternTrack
+   waitlist`, permission **Sending access**, domain **patterntrackpro.com** > Add > **copy the key** (shown once).
+   Then in Supabase: **Edge Functions** (left menu) > **Secrets** > **Add new secret** > Name `RESEND_API_KEY`,
+   Value: paste > **Save**. Never paste it anywhere else.
+d) **The function:** Edge Functions > **Deploy a new function** > **Via Editor** > name it exactly `waitlist` >
+   delete the sample code > open `supabaseunctions\waitlist\index.ts` in Notepad, copy all, paste > **Deploy
+   function**. Then the function's **Details** tab > turn **Verify JWT** (Enforce JWT verification) **off** > Save
+   (website visitors are not signed in).
+e) **Test:** open https://patterntrackpro.com, type an email you own in the top box > Join the waitlist: "You're on
+   the list..." and, within a minute, an email "You're on the PatternTrack waitlist" from noreply@patterntrackpro.com.
+   Supabase > **Table Editor** > `waitlist`: one row (email, created_at, source `top`).
+f) **Delete the test row:** Table Editor > waitlist > tick the row > **Delete** > confirm. (Or SQL: `delete from
+   public.waitlist where email = 'your-test@address';`)
+
+See the list in join order (the first 100 get the founder price): SQL Editor:
+`select email, created_at, source from public.waitlist order by id limit 100;`
+
+How it works: `waitlist.sql` makes `public.waitlist` (id, email, created_at, source), cleans each row (email in
+small letters, time from the server's clock so the order cannot be faked), one row per email, row-level security on
+with only an INSERT policy and only INSERT (email, source) granted to the public roles (no select / update / delete:
+reading is dashboard-only), and `public.join_waitlist(email, source)` (security invoker, so those rules apply;
+`on conflict do nothing`, returns true only for a new email). The function adds the email with Supabase's own public
+key, and sends the confirmation only for a new email (so nobody can make it email the same person over and over),
+keeps the earlier spam checks (hidden box, 2-second check, 5 per hour per address) and never fails a sign-up because
+the email could not be sent. Not tested against the real Supabase from here (no sign-in); the page itself was.
+
+Screenshots: `screenshots/item159-before` and `-after` (index at 375 / 768 / 1440 / 2560, light and dark; privacy
+after at 375 / 1440).
+
 ## 2026-12-09 refresh (tag `pre-153` in this repo and the app repo)
 
-**IMPORTANT, not pushed:** on 2026-12-09 GitHub still showed this repo as **public** with **GitHub Pages on**
+**(Now pushed: see item 159.) Was, at the time:** on 2026-12-09 GitHub still showed this repo as **public** with **GitHub Pages on**
 (built from `main`, custom domain patterntrackpro.com, and the domain already points at GitHub). Pushing `main`
 would publish this refresh on the internet, and you asked for the site to stay private. So the refresh is
 **committed on this computer only**. To keep it private: github.com > patterntrack-site > Settings > Pages >
@@ -88,7 +149,7 @@ Screenshots: `screenshots/site-refresh-before` and `screenshots/site-refresh-aft
 2. **Spam protection:** a hidden box only bots fill in, a "page open at least 2 seconds" check, at most 5 sign-ups
    per internet address per hour (kept in memory only, never saved), one row per email, and an email-format rule in
    the table. Nothing about visitors is stored except the email they type.
-3. **Before step 3 is done** the form opens the visitor's email app with a note to john@patterntrackpro.com, so no
+3. *(Item 159: no longer; the form never opens an email app.)* **Before step 3 is done** the form opened the visitor's email app with a note to john@patterntrackpro.com, so no
    sign-up is lost.
 4. **One-click connect is described as "rolling out"**, because each broker still needs its approval (app HANDOFF
    item 154).
@@ -108,7 +169,7 @@ Supabase, Pattern AI is analysis only through Anthropic, no sale of data, Colora
 the greater of 12 months' fees or $50, 30-day deletion, 18+). Things to confirm with them: the liability cap, the
 30-day deletion promise, state privacy-law wording, and whether you want an arbitration clause (none now).
 
-## Placeholders to fill after Dec 15 (when PatternTrack LLC is official)
+## Placeholders to fill after Dec 15 (when PatternTrack LLC is official): DONE in item 159 (the footer address)
 
 `[Northwest address]` appears in the footer of every page and in the Contact part of each legal page. Replace it
 with the registered-agent / business address (Northwest), in: `index.html`, `privacy.html` (2 places), `terms.html`
@@ -153,7 +214,7 @@ Click the green check after each one. Changes take from a few minutes to a few h
 HTTPS** (the box can stay grey for up to an hour while GitHub gets the certificate). `www.patterntrackpro.com` then
 goes to `patterntrackpro.com` by itself.
 
-### 3. The waitlist (Supabase, once)
+### 3. The waitlist (Supabase, once): REPLACED by item 159 steps a-f at the top (the old steps below are out of date)
 
 a) **Table:** supabase.com > your PatternTrack project > SQL Editor > New query > paste all of
    `supabase/waitlist.sql` > Run ("Success. No rows returned").

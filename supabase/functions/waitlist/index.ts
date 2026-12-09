@@ -1,22 +1,30 @@
-// Supabase Edge Function "waitlist": the website's "Join the waitlist" box posts here.
+// Supabase Edge Function "waitlist": the website's two "Join the waitlist" boxes post here (item 159).
 //
-// POST {email, website, ms}  ->  200 {ok: true}  |  400 {error: "email"}  |  429 {error: "slow_down"}
+// POST {email, source, website, ms}  ->  200 {ok: true}  |  400 {error: "email"}  |  429 {error: "slow_down"}
+//                                        500 {error: "server"}
 //
-// Basic spam protection, without storing anything about the visitor:
-//   - "website" is a hidden box people never see: if it is filled in, a bot sent it (answered "ok", nothing saved)
-//   - "ms" is how long the page was open: under 2 seconds is a bot (answered "ok", nothing saved)
-//   - at most 5 sign-ups per address per hour (kept in memory only, never saved)
-//   - only requests from patterntrackpro.com (and a local preview) are answered with CORS
-// The email is added with the public anon role, so the table's own rules (supabase/waitlist.sql) apply:
-// insert only, nobody can read the list from outside. Deploy with "Verify JWT" OFF (visitors are not signed in).
-// No keys or secrets are needed: Supabase gives every function SUPABASE_URL and SUPABASE_ANON_KEY itself.
+// 1. Basic spam protection, without storing anything about the visitor:
+//    - "website" is a hidden box people never see: if it is filled in, a bot sent it (answered "ok", nothing saved)
+//    - "ms" is how long the page was open: under 2 seconds is a bot (answered "ok", nothing saved)
+//    - at most 5 sign-ups per internet address per hour (kept in memory only, never saved)
+//    - only patterntrackpro.com (and a local preview) get CORS answers, so other sites' pages cannot post here
+// 2. The email is added with public.join_waitlist (supabase/waitlist.sql) as the public anon role, so the table's own
+//    rules apply: insert only, a second sign-up with the same email is ignored, nobody can read the list from outside.
+// 3. Only when the email is new: one short confirmation email from noreply@patterntrackpro.com through Resend. The
+//    Resend key is the Supabase secret RESEND_API_KEY (never in the website, the app or git). Without it, or if Resend
+//    fails, the sign-up still counts; the email is just not sent (logged without the address).
+//
+// Deploy with "Verify JWT" OFF (visitors are not signed in). Supabase gives every function SUPABASE_URL and
+// SUPABASE_ANON_KEY itself; the only secret to add is RESEND_API_KEY.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const ALLOWED = ["https://patterntrackpro.com", "https://www.patterntrackpro.com"];
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const SOURCES = ["top", "bottom", "pricing"];
 const PER_HOUR = 5;
+const FROM = "PatternTrack <noreply@patterntrackpro.com>";
 const recent = new Map<string, number[]>();
 
 function cors(origin: string | null): Record<string, string> {
@@ -42,6 +50,53 @@ function tooMany(who: string): boolean {
   return times.length > PER_HOUR;
 }
 
+const TEXT = [
+  "Thanks for joining the PatternTrack waitlist.",
+  "",
+  "You're on the list. We'll email you when PatternTrack is ready to download.",
+  "",
+  "PatternTrack is a trading journal for Windows that shows what your habits cost you, in dollars.",
+  "",
+  "Didn't sign up? Ignore this email, or reply and we'll remove your address.",
+  "",
+  "PatternTrack LLC · patterntrackpro.com",
+].join("\n");
+
+const HTML = `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:16px;line-height:1.5;color:#142d4e;max-width:520px">
+<p style="font-size:22px;font-weight:700;margin:0 0 12px"><span style="color:#141a3c">Pattern</span><span style="color:#9b6bff">Track</span></p>
+<p>Thanks for joining the PatternTrack waitlist.</p>
+<p><strong>You're on the list.</strong> We'll email you when PatternTrack is ready to download.</p>
+<p>PatternTrack is a trading journal for Windows that shows what your habits cost you, in dollars.</p>
+<p style="color:#536577;font-size:14px">Didn't sign up? Ignore this email, or reply and we'll remove your address.</p>
+<p style="color:#536577;font-size:13px">PatternTrack LLC · <a href="https://patterntrackpro.com" style="color:#9b6bff">patterntrackpro.com</a></p>
+</div>`;
+
+async function confirm(email: string): Promise<void> {
+  const key = Deno.env.get("RESEND_API_KEY");
+  if (!key) {
+    console.warn("waitlist: RESEND_API_KEY is not set, so no confirmation email was sent");
+    return;
+  }
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: FROM,
+        to: [email],
+        reply_to: "john@patterntrackpro.com",
+        subject: "You're on the PatternTrack waitlist",
+        text: TEXT,
+        html: HTML,
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!r.ok) console.error("waitlist: Resend refused the email", r.status);
+  } catch (e) {
+    console.error("waitlist: could not reach Resend", String(e).slice(0, 120));
+  }
+}
+
 Deno.serve(async (req) => {
   const headers = cors(req.headers.get("origin"));
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
@@ -50,6 +105,7 @@ Deno.serve(async (req) => {
   let body: Record<string, unknown> = {};
   try { body = await req.json(); } catch { return reply(400, { error: "email" }, headers); }
   const email = String(body.email ?? "").trim().toLowerCase();
+  const source = SOURCES.includes(String(body.source)) ? String(body.source) : "website";
   if (String(body.website ?? "") !== "" || Number(body.ms ?? 0) < 2000) return reply(200, { ok: true }, headers);
   if (email.length < 6 || email.length > 254 || !EMAIL.test(email)) return reply(400, { error: "email" }, headers);
 
@@ -58,10 +114,12 @@ Deno.serve(async (req) => {
 
   const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!,
     { auth: { persistSession: false } });
-  const { error } = await db.from("waitlist").insert({ email });
-  if (error && error.code !== "23505") {               // 23505: already on the list, which is fine
-    console.error("waitlist insert failed", error.code);
+  const { data: added, error } = await db.rpc("join_waitlist", { p_email: email, p_source: source });
+  if (error) {
+    if (error.code === "23514") return reply(400, { error: "email" }, headers);   // the table's email rule
+    console.error("waitlist: join failed", error.code);
     return reply(500, { error: "server" }, headers);
   }
+  if (added === true) await confirm(email);           // a new sign-up only: one email per person, ever
   return reply(200, { ok: true }, headers);
 });

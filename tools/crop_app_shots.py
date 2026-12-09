@@ -1,30 +1,42 @@
 # Crop the app screenshots for the site: py -3.13 tools/crop_app_shots.py <folder of app shots> images
+# The shots come from the app folder (test data only, at 150% so the words are big and sharp):
+#   SITE_SAMPLE=1 EXPERIENCED=1 TIGHT_SAMPLE=1 SCALES=1.5 NO_100=1 \
+#   ONLY=scanner-site,paper-replay-partial-laptop-end,pattern-ai-laptop,settings-cloud-on-laptop,performance-tight-half,overview-cloud-on-laptop \
+#   py -3.13 tools/qt_screenshots.py <folder>
+# Each crop is (x, y, width, height) in the shot's own pixels; several crops are stacked. Nothing is scaled down
+# except the dark mode pair, so the words stay as sharp as in the app. The top Overview picture is kept as it was
+# (item 4 of the 2026-12-09 refresh): it is not made here.
 import sys
 from PySide6.QtGui import QImage, QPainter, QGuiApplication
 from PySide6.QtCore import Qt, QRect
+
 app = QGuiApplication(sys.argv)
 src, out = sys.argv[1], sys.argv[2]
+P = 'scale1.5-'
 crops = {
- 'overview': ('overview-full', [(0, 0, 2560, 790)]),
- 'scanner': ('scanner-full', [(370, 122, 2170, 40), (370, 272, 2170, 140), (370, 915, 2170, 370)]),
- 'replay': ('paper-replay-pc-middle', [None]),
- 'check': ('scanner-window-pass-laptop', [None]),
- 'profile': ('performance-profile-full', [(380, 225, 2150, 1055)]),
- 'habits': ('performance-tight-full', [(380, 505, 2150, 320)]),
- 'ai': ('pattern-ai-full', [(370, 90, 2150, 450)]),
- 'cloud': ('settings-cloud-on-laptop', [(300, 150, 945, 450)]),
+    # Scan types, then the list (the status box with this computer's sign-in line is left out)
+    'scanner': ('scanner-site', [(295, 0, 1610, 240), (295, 415, 1610, 680)], None),
+    # the replay window: title, candles, buys / sells / stop, and where it stopped
+    'replay': ('paper-replay-partial-laptop-end', [(0, 0, 1590, 730)], None),
+    'ai': ('pattern-ai-laptop', [(300, 110, 1580, 690)], None),
+    'cloud': ('settings-cloud-on-laptop', [(300, 215, 940, 720)], None),
+    'habits': ('performance-tight-half', [(140, 422, 1092, 862)], None),
+    # the whole window, light and dark, for the dark mode section (side by side, so made smaller)
+    'darkmode': ('overview-cloud-on-laptop', [None], 1280),
 }
 for mode in ('light', 'dark'):
-    for name, (shot, parts) in crops.items():
-        im = QImage(f'{src}/{mode}-{shot}.png')
+    for name, (shot, parts, width) in crops.items():
+        im = QImage(f'{src}/{P}{mode}-{shot}.png')
+        if im.isNull():
+            sys.exit(f'missing shot: {P}{mode}-{shot}.png')
         pieces = [im if p is None else im.copy(QRect(*p)) for p in parts]
         w = max(p.width() for p in pieces); h = sum(p.height() for p in pieces)
-        canvas = QImage(w, h, QImage.Format.Format_RGB32); canvas.fill(pieces[0].pixel(5, 5))
+        canvas = QImage(w, h, QImage.Format.Format_RGB32); canvas.fill(pieces[-1].pixel(5, pieces[-1].height() - 5))
         paint = QPainter(canvas); y = 0
         for p in pieces:
             paint.drawImage(0, y, p); y += p.height()
         paint.end()
-        if canvas.width() > 1600:
-            canvas = canvas.scaledToWidth(1600, Qt.TransformationMode.SmoothTransformation)
-        canvas.save(f'{out}/{name}-{mode}.png', 'PNG', 60)
+        if width and canvas.width() > width:
+            canvas = canvas.scaledToWidth(width, Qt.TransformationMode.SmoothTransformation)
+        canvas.save(f'{out}/{name}-{mode}.png', 'PNG', 40)
         print(name, mode, canvas.width(), canvas.height())

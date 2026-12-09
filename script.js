@@ -2,11 +2,9 @@
 (function () {
   var root = document.documentElement;
 
-  // ---- light / dark: the visitor's choice is kept in this browser only (localStorage)
+  // ---- light / dark: light unless the visitor picks dark; the choice is kept in this browser only (localStorage)
   function current() {
-    var set = root.getAttribute('data-theme');
-    if (set) return set;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
   function paint() {
     var button = document.querySelector('.theme');
@@ -71,15 +69,170 @@
     });
   }
 
-  // ---- a screenshot opens full size when clicked or tapped (small on phones)
+  // ---- a screenshot opens full size over the page when clicked or tapped; a click, Esc or the button closes it
+  var zoomed = null, before = null;
+  function closeZoom() {
+    if (!zoomed) return;
+    zoomed.remove(); zoomed = null;
+    document.body.style.overflow = '';
+    if (before) before.focus();
+  }
+  function openZoom(img) {
+    before = img;
+    zoomed = document.createElement('div');
+    zoomed.className = 'zoom';
+    zoomed.setAttribute('role', 'dialog');
+    zoomed.setAttribute('aria-modal', 'true');
+    zoomed.setAttribute('aria-label', img.getAttribute('alt') || 'Picture');
+    var big = document.createElement('img');
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    var close = document.createElement('button');
+    close.type = 'button'; close.textContent = '×'; close.setAttribute('aria-label', 'Close the picture');
+    zoomed.appendChild(close); zoomed.appendChild(big);
+    zoomed.addEventListener('click', closeZoom);
+    document.body.appendChild(zoomed);
+    document.body.style.overflow = 'hidden';
+    close.focus();
+  }
   document.addEventListener('click', function (e) {
     var img = e.target.closest && e.target.closest('.shot img');
-    if (img) window.open(img.getAttribute('src'), '_blank', 'noopener');
+    if (img && !zoomed) openZoom(img);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeZoom(); hideTip(); }
+    var img = e.target.closest && e.target.closest('.shot img');
+    if (img && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openZoom(img); }
+  });
+  function zoomable() {
+    var imgs = document.querySelectorAll('.shot img');
+    for (var i = 0; i < imgs.length; i++) {
+      imgs[i].setAttribute('tabindex', '0');
+      imgs[i].setAttribute('role', 'button');
+    }
+  }
+
+  // ---- Trader profile: a live radar chart (test data), coloured like the app: Strong / Okay / Work on this.
+  // Hover over a dot (tap on a phone, or Tab to it) for the details, as in the app's pop-up.
+  var TRAITS = [
+    ['Discipline', 74, 68, 42, 'The share of trades with no rule breaks.'],
+    ['Entry timing', 58, 55, 36, 'The share of Entry coach ratings that are Good entry.'],
+    ['Patience', 47, 52, 36, 'The share of rated trades that were not chases.'],
+    ['Risk control', 86, 80, 42, 'The share of trades sized within your Max risk per trade.'],
+    ['Loss control', 79, 71, 16, 'The share of losing trades closed at or before the stop. A loss that gapped past the stop counts as bad luck, not a broken stop.'],
+    ['Composure', 53, 49, 42, 'The share of trades not taken within 10 minutes of a loss or during a cool-down warning.'],
+    ['Win rate', 62, 57, 42, 'The share of completed trades that made money.'],
+    ['Reward to risk', 66, 61, 42, 'Average winner compared with average loser: 1 to 1 scores 50, 2 to 1 scores 67, 3 to 1 scores 75.'],
+    ['Consistency', 44, 47, 14, 'Half the share of green days, half how steady your daily results are.']
+  ];
+  function band(score) { return score >= 70 ? ['strong', 'Strong'] : score >= 50 ? ['okay', 'Okay'] : ['work', 'Work on this']; }
+  var SVG = 'http://www.w3.org/2000/svg', tip = null, pinned = null;
+
+  function el(name, attrs, parent) {
+    var node = document.createElementNS(SVG, name);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+  function hideTip() {
+    if (tip) tip.hidden = true;
+    if (pinned) pinned.classList.remove('on');
+    pinned = null;
+  }
+  function showTip(dot, box) {
+    var t = TRAITS[+dot.getAttribute('data-i')], b = band(t[1]);
+    tip.innerHTML = '';
+    var head = document.createElement('strong');
+    head.textContent = t[0] + ' · ' + t[1] + ' this month, ' + t[2] + ' lifetime';
+    var tone = document.createElement('div');
+    tone.className = 'band ' + b[0]; tone.textContent = b[1];
+    var based = document.createElement('span');
+    based.textContent = 'Based on ' + t[3] + ' trades';
+    var how = document.createElement('span');
+    how.textContent = t[4];
+    tip.appendChild(head); tip.appendChild(tone); tip.appendChild(based); tip.appendChild(how);
+    tip.hidden = false;
+    var r = dot.getBoundingClientRect(), outer = box.getBoundingClientRect();
+    var x = r.left + r.width / 2 - outer.left, y = r.top - outer.top;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.max(0, Math.min(outer.width - w, x - w / 2));
+    var top = y - h - 12;
+    if (top < 0) top = y + r.height + 12;           // no room above: below the dot
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+
+  function drawRadar() {
+    var box = document.getElementById('radar');
+    if (!box) return;
+    var width = box.clientWidth || 600;
+    var narrow = width < 560;
+    var labelRoom = narrow ? 54 : 112;
+    var R = Math.max(70, Math.min(230, width / 2 - labelRoom));
+    var H = 2 * R + (narrow ? 110 : 96);
+    var cx = width / 2, cy = H / 2;
+    var n = TRAITS.length;
+    var old = box.querySelector('svg'); if (old) old.remove();
+    var svg = el('svg', { viewBox: '0 0 ' + width + ' ' + H, role: 'img',
+      'aria-label': 'Trader profile chart: ' + TRAITS.map(function (t) { return t[0] + ' ' + t[1]; }).join(', ') });
+    function at(i, value) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+      return [cx + Math.cos(a) * R * value / 100, cy + Math.sin(a) * R * value / 100];
+    }
+    function ring(value) { return TRAITS.map(function (t, i) { return at(i, value).join(','); }).join(' '); }
+    [25, 50, 75, 100].forEach(function (v) {
+      el('polygon', { 'class': 'grid', points: ring(v) }, svg);
+      // the scale numbers go straight down, in the gap between Composure and Loss control (never under a dot)
+      el('text', { 'class': 'ring-label', 'text-anchor': 'middle', x: cx, y: cy + R * v / 100 * Math.cos(Math.PI / n) - 3 }, svg).textContent = v;
+    });
+    TRAITS.forEach(function (t, i) {
+      var end = at(i, 100);
+      el('line', { 'class': 'spoke', x1: cx, y1: cy, x2: end[0], y2: end[1] }, svg);
+      var lp = at(i, 100 + (narrow ? 13 : 11) * 100 / R);
+      var anchor = Math.abs(lp[0] - cx) < 8 ? 'middle' : lp[0] > cx ? 'start' : 'end';
+      var cut = t[0].indexOf(' ');
+      var words = narrow && cut > 0 ? [t[0].slice(0, cut), t[0].slice(cut + 1)] : [t[0]];
+      var y0 = lp[1] + 5 - (words.length - 1) * 8 + (lp[1] < cy - R * 0.9 ? -4 : lp[1] > cy + R * 0.9 ? 8 : 0);
+      var label = el('text', { 'class': 'label', 'text-anchor': anchor, x: lp[0], y: y0 }, svg);
+      if (narrow) label.style.fontSize = '12px';
+      words.forEach(function (w, k) { el('tspan', { x: lp[0], dy: k ? (narrow ? 14 : 16) : 0 }, label).textContent = w; });
+    });
+    el('polygon', { 'class': 'life', points: TRAITS.map(function (t, i) { return at(i, t[2]).join(','); }).join(' ') }, svg);
+    el('polygon', { 'class': 'area', points: TRAITS.map(function (t, i) { return at(i, t[1]).join(','); }).join(' ') }, svg);
+    TRAITS.forEach(function (t, i) {
+      var p = at(i, t[1]), b = band(t[1]);
+      var dot = el('circle', { 'class': 'pt ' + b[0], cx: p[0], cy: p[1], r: narrow ? 9 : 10, tabindex: 0, 'data-i': i,
+                               role: 'button', 'aria-label': t[0] + ' ' + t[1] + ', ' + b[1] }, svg);
+      dot.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !pinned) showTip(dot, box); });
+      dot.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !pinned) tip.hidden = true; });
+      dot.addEventListener('focus', function () { if (!pinned) showTip(dot, box); });
+      dot.addEventListener('blur', function () { if (!pinned) tip.hidden = true; });
+      dot.addEventListener('click', function (e) {          // a tap (or click) keeps it open; again closes it
+        e.stopPropagation();
+        if (pinned === dot) { hideTip(); return; }
+        hideTip(); pinned = dot; dot.classList.add('on'); showTip(dot, box);
+      });
+      dot.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dot.dispatchEvent(new MouseEvent('click')); } });
+    });
+    box.insertBefore(svg, box.firstChild);
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.className = 'tip'; tip.hidden = true; tip.setAttribute('role', 'tooltip');
+      box.appendChild(tip);
+    }
+    tip.hidden = true; pinned = null;
+  }
+  document.addEventListener('click', function (e) { if (pinned && !(e.target.closest && e.target.closest('.radar .pt'))) hideTip(); });
+  var lastWidth = 0;
+  window.addEventListener('resize', function () {
+    var box = document.getElementById('radar');
+    if (box && box.clientWidth !== lastWidth) { lastWidth = box.clientWidth; drawRadar(); }
   });
 
   document.addEventListener('DOMContentLoaded', function () {
     paint();
     year();
+    zoomable();
+    drawRadar();
     var forms = document.querySelectorAll('form.join');
     for (var i = 0; i < forms.length; i++) setup(forms[i]);
   });

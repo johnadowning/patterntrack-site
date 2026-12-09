@@ -19,6 +19,54 @@ Plain HTML and CSS, no build step, no tracking, no cookies. Hosted on GitHub Pag
 | `screenshots/` | Every page on phone (390 wide) and desktop (1440 wide), light and dark: 20 pictures |
 | `CNAME` | `patterntrackpro.com`, so GitHub Pages serves the site there |
 
+## 2026-12-09 refresh (tag `pre-153` in this repo and the app repo)
+
+**IMPORTANT, not pushed:** on 2026-12-09 GitHub still showed this repo as **public** with **GitHub Pages on**
+(built from `main`, custom domain patterntrackpro.com, and the domain already points at GitHub). Pushing `main`
+would publish this refresh on the internet, and you asked for the site to stay private. So the refresh is
+**committed on this computer only**. To keep it private: github.com > patterntrack-site > Settings > Pages >
+Unpublish / set Source to None, and Settings > General > Change visibility > Private. Then `git push` is safe.
+
+What changed (preview: double-click `index.html`):
+1. **Light by default.** The page no longer follows the computer's dark setting; it goes dark only when the visitor
+   clicks the moon button, and that choice is remembered in their browser (localStorage).
+2. **New "Light and dark" section** ("Easy on the eyes, day or night") with the app's Overview in light and in dark,
+   side by side (stacked on phones).
+3. **Top bar:** logo 34 -> 64 px and the PatternTrack name 22 -> 42 px on computers (58 / 38 on tablets, 44 / 28 on
+   phones, where "Join the waitlist" becomes "Join" so nothing overlaps). Checked at 375, 768, 1440 and 2560 px:
+   nothing overlaps, no sideways scrolling. A jump from the menu leaves room for the sticky bar.
+4. The Overview picture at the top is unchanged.
+5. **New sharp pictures** from the app with test data, at 150% (`tools/crop_app_shots.py`, never scaled down):
+   Trade replay (real 1-minute candles with red pullbacks, two buys, two sells, the stop), Scanner (12 stocks with
+   risk lights and grades), Pattern AI (question and answer ending "Not financial advice."), Account and Cloud sync
+   settings, Tight stops cost you / Saved you. Click or tap a picture: it opens full size over the page (Esc,
+   the X or a click closes it; on phones it opens at full size, scroll to read).
+6. **Trader profile is a live chart** (`script.js`, no picture): nine traits with believable scores, this month
+   (solid) and lifetime (dashed), dots coloured Strong (70+ green), Okay (50-69 yellow), Work on this (under 50 red).
+7. **Hover pop-ups** on the chart's dots, worded like the app's ("Patience · 47 this month, 52 lifetime", Based on
+   36 trades, how it is worked out). Tap on a phone (tap again or elsewhere to close); keyboard Tab works too.
+8. **New "Exiting early cost you"** card under "What your habits cost you", directly above the Tight stops table,
+   styled like the app's card: 5 test trades sold too soon, how far each ran in the 15 minutes after the sell, in
+   dollars (net cost $410.00). The intro says bad habits cost you on both sides: stops too tight and selling too soon.
+9. **Check this trade: three cards** side by side (stacked on phones): All your rules pass (green), Share size cut
+   (yellow, 100 -> 60 shares, risk kept under $30.00), A rule is broken (red: a chase and the daily loss limit, with
+   the app's 10-second "Take a breath").
+
+Choices made without asking:
+- Your message stopped part-way through item 9, so the third card was my choice: a red "A rule is broken." card using
+  the two reasons the app itself gives. (The app's own window says "Not recommended"; the site says "A rule is broken."
+  to keep it to facts.) Anything after item 9 did not arrive.
+- "Exiting early cost you" is new on the site only. The app already measures how far a stock ran after your sell
+  (Trade history's After exit column and Trade details); it has no What-if card like this yet. The numbers are test data.
+- The colour bands (70 / 50) are the site's simple version; the app blends the colour by how a trait compares.
+- On phones the logo and name are about 1.5x (not 2x) bigger: 2x would push the buttons off a 375 px screen.
+- Phone screenshots: headless Edge will not draw a window under ~500 px, so `tools/site_shots.py` draws phone widths
+  inside a frame of the exact width.
+
+Screenshots: `screenshots/site-refresh-before` and `screenshots/site-refresh-after` (index at 375 / 768 / 1440 /
+2560, light and dark; privacy page at 375 and 1440 after). Make them again with
+`py -3.13 tools/site_shots.py screenshots/<name>`.
+
 ## What's on the site
 
 - **Home:** "Prove your edge." / "See exactly how much your bad habits cost you, in dollars." Join the waitlist box.
@@ -140,5 +188,6 @@ Fill in `[Northwest address]` (above) and have the legal pages reviewed.
 
 ## Updating screenshots
 
-From the app folder: `ONLY=overview-full,scanner-full,paper-replay-pc-middle,scanner-window-pass-laptop,performance-profile-full,performance-tight-full,pattern-ai-full,settings-cloud-on-laptop TIGHT_SAMPLE=1 py -3.13 tools/qt_screenshots.py <folder>`,
-then `py -3.13 tools/crop_app_shots.py <folder> images` (the crop boxes are in that file).
+From the app folder (test data only): `SITE_SAMPLE=1 EXPERIENCED=1 TIGHT_SAMPLE=1 SCALES=1.5 NO_100=1 ONLY=scanner-site,paper-replay-partial-laptop-end,pattern-ai-laptop,settings-cloud-on-laptop,performance-tight-half,overview-cloud-on-laptop py -3.13 tools/qt_screenshots.py <folder>`,
+then `py -3.13 tools/crop_app_shots.py <folder> images` here (the crop boxes are in that file). The top Overview
+picture is not remade (kept as it was).

@@ -26,13 +26,13 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="PatternTrack home">
-      <img src="images/logo.png" alt="" width="34" height="34">
+      <img src="images/logo.png" alt="" width="64" height="64">
       <span class="name"><span class="p">Pattern</span><span class="t">Track</span></span>
     </a>
     <nav aria-label="Main">
       <a class="hide-sm" href="#features">Features</a>
       <a class="hide-sm" href="#brokers">Brokers</a>
-      <a class="btn small" href="#waitlist">Join the waitlist</a>
+      <a class="btn small" href="#waitlist"><span class="long">Join the waitlist</span><span class="short">Join</span></a>
       <button class="theme" type="button" aria-label="Switch light or dark mode">&#9790;</button>
     </nav>
   </div>
@@ -70,23 +70,55 @@
   <section id="features">
     <div class="wrap">
       <h2>What PatternTrack does</h2>
-      <p class="section-lead">Six tools that turn your trade history into plain answers. Pictures below use test data.</p>
+      <p class="section-lead">Six tools that turn your trade history into plain answers. Pictures and numbers below use test data. Click or tap a picture to see it full size.</p>
 
-      <article class="feature wide">
+      <article class="feature wide" id="habits">
         <div>
           <span class="tag">Trader profile</span>
           <h3>What your habits cost you</h3>
-          <p>Your trading on one chart: discipline, entry timing, patience, risk control, loss control and more, each scored 0 to 100.</p>
-          <p>Then the dollars: how much moving your stop up cost you, how much chasing cost you, and what you would have made without it.</p>
+          <p>Bad habits cost you on both sides of a trade: stops set too tight, and selling too soon. PatternTrack puts a dollar figure on each, so you know which one to fix first.</p>
         </div>
-        <div class="shots">
-          <div class="shot">
-            <img class="only-light" src="images/habits-light.png" alt="Tight stops cost you: the trades where moving a stop cost money and where it saved money" width="1600" height="238" loading="lazy">
-            <img class="only-dark" src="images/habits-dark.png" alt="Tight stops cost you, dark mode" width="1600" height="238" loading="lazy">
+
+        <div class="app-card early" aria-labelledby="early-title">
+          <h4 id="early-title">Exiting early cost you</h4>
+          <p class="part">Sold too soon</p>
+          <p class="muted">Trades you sold for a small win while the stock kept going: the best price in the 15 minutes after you sold, and what staying in would have added.</p>
+          <p class="headline">About $410.00 on 5 trades, at best (selling at the top after you got out).</p>
+          <div class="table-wrap" tabindex="0" aria-label="Exiting early cost you, five trades">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Stock</th><th class="num">Sold at</th><th class="num">Shares</th><th class="num">Ran to</th><th class="num">Cost you</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Dec 4, 2026 9:42 AM ET</td><td>ABCD</td><td class="num">$4.95</td><td class="num">200</td><td class="num">$5.48</td><td class="num">Cost you $106.00 on ABCD</td></tr>
+                <tr><td>Dec 4, 2026 10:15 AM ET</td><td>JKLM</td><td class="num">$6.60</td><td class="num">150</td><td class="num">$7.12</td><td class="num">Cost you $78.00 on JKLM</td></tr>
+                <tr><td>Dec 5, 2026 9:51 AM ET</td><td>MNOP</td><td class="num">$3.40</td><td class="num">300</td><td class="num">$3.86</td><td class="num">Cost you $138.00 on MNOP</td></tr>
+                <tr><td>Dec 8, 2026 10:03 AM ET</td><td>QRST</td><td class="num">$7.22</td><td class="num">100</td><td class="num">$7.30</td><td class="num">Cost you $8.00 on QRST</td></tr>
+                <tr><td>Dec 8, 2026 10:40 AM ET</td><td>TUVW</td><td class="num">$9.15</td><td class="num">200</td><td class="num">$9.55</td><td class="num">Cost you $80.00 on TUVW</td></tr>
+              </tbody>
+            </table>
           </div>
-          <div class="shot">
-            <img class="only-light" src="images/profile-light.png" alt="Trader profile chart with eight traits scored 0 to 100" width="1600" height="785" loading="lazy">
-            <img class="only-dark" src="images/profile-dark.png" alt="Trader profile chart, dark mode" width="1600" height="785" loading="lazy">
+          <p class="muted">The best price comes from saved 1-minute candles, never a guess. Hindsight only: no one sells at the very top every time.</p>
+          <p class="net">Net: cost you $410.00</p>
+        </div>
+
+        <div class="shot">
+          <img class="only-light" src="images/habits-light.png" alt="Tight stops cost you: Cost you and Saved you tables. Two trades where moving the stop up cost money, two where it saved money; net saved you $54.00" width="1092" height="862" loading="lazy">
+          <img class="only-dark" src="images/habits-dark.png" alt="Tight stops cost you, dark mode" width="1092" height="862" loading="lazy">
+        </div>
+
+        <div class="app-card profile" aria-labelledby="profile-title">
+          <h4 id="profile-title">Trader profile</h4>
+          <p class="muted">Nine parts of your trading, each scored 0 to 100 from your own trades. The solid shape is this month; the dashed line is your lifetime. Hover over a dot (or tap it on a phone) to see how it is worked out.</p>
+          <ul class="key">
+            <li><span class="dot strong"></span>Strong</li>
+            <li><span class="dot okay"></span>Okay</li>
+            <li><span class="dot work"></span>Work on this</li>
+            <li><span class="line"></span>This month</li>
+            <li><span class="line dashed"></span>Lifetime</li>
+          </ul>
+          <div class="radar" id="radar">
+            <noscript><p class="muted">The Trader profile chart needs JavaScript.</p></noscript>
           </div>
         </div>
       </article>
@@ -99,32 +131,61 @@
           <p>Each stock gets a plain risk light and a grade, with the reason written out. Grades are a starting point, never a signal to trade.</p>
         </div>
         <div class="shot">
-          <img class="only-light" src="images/scanner-light.png" alt="The Scanner with scan types, a list of stocks, a risk light, a grade and the details" width="1600" height="406" loading="lazy">
-          <img class="only-dark" src="images/scanner-dark.png" alt="The Scanner, dark mode" width="1600" height="406" loading="lazy">
+          <img class="only-light" src="images/scanner-light.png" alt="The Scanner: twelve stocks with a risk light (low, medium, high), price, gain, volume, relative volume and a grade from A to C" width="1610" height="920" loading="lazy">
+          <img class="only-dark" src="images/scanner-dark.png" alt="The Scanner, dark mode" width="1610" height="920" loading="lazy">
         </div>
       </article>
 
-      <article class="feature">
+      <article class="feature wide" id="check">
         <div>
           <span class="tag">Check this trade</span>
           <h3>Check your plan before you click buy</h3>
-          <p>Type the stock, your entry and your stop. PatternTrack checks it against your own rules, works out your share size, and shows how you did the last times you traded it.</p>
+          <p>Type the stock, your entry and your stop. PatternTrack checks it against your own rules, works out your share size, and shows how you did the last times you traded it. Three things can happen:</p>
         </div>
-        <div class="shot narrow">
-          <img class="only-light" src="images/check-light.png" alt="Check this trade: all your rules pass, 100 shares, risk to stop and your past trades in the stock" width="580" height="422" loading="lazy">
-          <img class="only-dark" src="images/check-dark.png" alt="Check this trade, dark mode" width="580" height="422" loading="lazy">
+        <div class="checks">
+          <div class="check pass">
+            <p class="verdict">All your rules pass.</p>
+            <p class="meta">ABCD · Long · entry $4.85 · stop $4.60</p>
+            <p class="size">100 shares</p>
+            <p class="muted">Risk to stop: $25.00 (0.25% of the account) · your max risk: $30.00</p>
+            <ul class="marks">
+              <li><span aria-hidden="true">✓</span> Green light: not a chase.</li>
+              <li><span aria-hidden="true">✓</span> Daily loss limit not reached.</li>
+            </ul>
+            <p class="past">Last 3 times in ABCD: 2 wins, +$64.00.</p>
+          </div>
+          <div class="check cut">
+            <p class="verdict">Share size cut.</p>
+            <p class="meta">QRST · Long · entry $7.20 · stop $6.70</p>
+            <div class="cutbox">
+              <p class="size"><s>100</s> <span aria-hidden="true">→</span><span class="sr"> cut to</span> 60 shares</p>
+              <p>Lowered to keep your risk under $30.00. Enter 60 in your broker.</p>
+            </div>
+            <p class="muted">Risk to stop: $30.00 (0.30% of the account) · your max risk: $30.00</p>
+            <p class="past">First time trading this stock.</p>
+          </div>
+          <div class="check stop">
+            <p class="verdict">A rule is broken.</p>
+            <p class="meta">FGHI · Long · entry $2.95 · stop $2.80</p>
+            <ul class="marks">
+              <li><span aria-hidden="true">✗</span> Red light: the stock had already run too far (a chase).</li>
+              <li><span aria-hidden="true">✗</span> Daily loss limit reached: 3 of 3 losing trades today.</li>
+            </ul>
+            <p class="muted">Take a breath. You can close this in 10 s.</p>
+          </div>
         </div>
+        <p class="note">It only checks your own rules. It is not advice or a recommendation to trade, and PatternTrack never places orders.</p>
       </article>
 
-      <article class="feature flip">
+      <article class="feature wide">
         <div>
           <span class="tag">Trade replay</span>
           <h3>Watch your trade again, candle by candle</h3>
           <p>Replay any trade at real speed or faster, with your buys, sells and stop on the chart, and see where the stock went after you got out.</p>
         </div>
         <div class="shot">
-          <img class="only-light" src="images/replay-light.png" alt="Trade replay: a 1-minute chart with the buy, the sell, the stop and the best price after the exit" width="1320" height="768" loading="lazy">
-          <img class="only-dark" src="images/replay-dark.png" alt="Trade replay, dark mode" width="1320" height="768" loading="lazy">
+          <img class="only-light" src="images/replay-light.png" alt="Trade replay: 1-minute candles with red pullback candles, two buys at $9.79 and $9.81, two sells at $10.10 and $10.15, the stop as purple dashes, VWAP and the 9 EMA" width="1590" height="730" loading="lazy">
+          <img class="only-dark" src="images/replay-dark.png" alt="Trade replay, dark mode" width="1590" height="730" loading="lazy">
         </div>
       </article>
 
@@ -136,22 +197,40 @@
           <p>No account numbers or balances are sent.</p>
         </div>
         <div class="shot">
-          <img class="only-light" src="images/ai-light.png" alt="Pattern AI answering: your best hour is 10:00 to 10:59 New York time" width="1600" height="335" loading="lazy">
-          <img class="only-dark" src="images/ai-dark.png" alt="Pattern AI, dark mode" width="1600" height="335" loading="lazy">
+          <img class="only-light" src="images/ai-light.png" alt="Pattern AI: the question 'What's my best time of day?' and the answer: your best hour is 10:00 to 10:59 New York time, your worst is 9:00 to 9:59, one thing to try, Not financial advice" width="1580" height="690" loading="lazy">
+          <img class="only-dark" src="images/ai-dark.png" alt="Pattern AI, dark mode" width="1580" height="690" loading="lazy">
         </div>
       </article>
 
-      <article class="feature flip">
+      <article class="feature wide">
         <div>
           <span class="tag">Cloud sync</span>
           <h3>The same journal on every computer</h3>
           <p>Sign in with your email and your trades, notes, rules and debriefs stay the same on your desktop and your laptop. Your broker sign-ins stay on each computer.</p>
         </div>
-        <div class="shot narrow">
-          <img class="only-light" src="images/cloud-light.png" alt="Settings, Account: signed in, Cloud sync on, synced 2 minutes ago" width="945" height="450" loading="lazy">
-          <img class="only-dark" src="images/cloud-dark.png" alt="Cloud sync settings, dark mode" width="945" height="450" loading="lazy">
+        <div class="shot fit">
+          <img class="only-light" src="images/cloud-light.png" alt="Settings, Account: signed in as trader@example.com; Cloud sync on, synced 2 minutes ago, Sync now" width="940" height="720" loading="lazy">
+          <img class="only-dark" src="images/cloud-dark.png" alt="Account and Cloud sync settings, dark mode" width="940" height="720" loading="lazy">
         </div>
       </article>
+    </div>
+  </section>
+
+  <section id="dark-mode">
+    <div class="wrap">
+      <span class="tag">Light and dark</span>
+      <h2>Easy on the eyes, day or night</h2>
+      <p class="section-lead">Every page of PatternTrack comes in light and dark. Switch with one click in the sidebar; your choice is remembered. Paper and live trading look the same in both.</p>
+      <div class="pair">
+        <figure class="shot">
+          <img src="images/darkmode-light.png" alt="PatternTrack's Overview in light mode" width="1280" height="720" loading="lazy">
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/darkmode-dark.png" alt="PatternTrack's Overview in dark mode" width="1280" height="720" loading="lazy">
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 

@@ -47,8 +47,8 @@ Plain HTML and CSS, no build step, no tracking, no cookies. Hosted on GitHub Pag
 5. **The private repo:** GitHub Pages from a private repo needs a paid GitHub plan (Pro, about $4 a month). If Pages
    is not available on your plan, the simplest fix is to make this repo public (Settings > General > Danger Zone >
    Change visibility): everything in it is on the public website anyway and it holds no keys or personal data.
-   **Tried 2026-12-08:** GitHub answered "Your current plan does not support GitHub Pages for this repository", so
-   the site is **not online yet**. I left the repo private as you asked; step 1 below has the two ways forward.
+   **Done 2026-12-08:** the free plan refused Pages on a private repo, so at John's yes the repo was made
+   **public** (checked first: no keys, secrets or personal data in any commit) and Pages was turned on.
 6. Brokers' names appear with "PatternTrack is not affiliated with or endorsed by any of them." No broker logos are
    used.
 
@@ -68,16 +68,11 @@ with the registered-agent / business address (Northwest), in: `index.html`, `pri
 
 ## John to do
 
-### 1. Turn on GitHub Pages (once)
+### 1. GitHub Pages: DONE (2026-12-08)
 
-First pick one (GitHub Pages does not serve a private repo on the free plan):
-- **Make this repo public (free, simplest):** github.com > patterntrack-site > Settings > General > scroll to Danger
-  Zone > Change repository visibility > Public. It holds only the website's own files (no keys, no personal data).
-- **Or keep it private:** github.com > your picture > Settings > Billing and plans > upgrade to **GitHub Pro**.
-
-Then:
-github.com > patterntrack-site > Settings > Pages > Source: **Deploy from a branch**, Branch: **main**, folder
-**/ (root)** > Save. Then under Custom domain type `patterntrackpro.com` > Save (the CNAME file already says it).
+The repo is public, Pages serves `main` (root) and the custom domain is set to `patterntrackpro.com`; the first
+build finished. Until step 2 is done, the site cannot be seen: GitHub already sends
+johnadowning.github.io/patterntrack-site to patterntrackpro.com, which does not point anywhere yet.
 Optional but recommended: github.com > your picture > Settings > Pages > **Add a domain** > `patterntrackpro.com`:
 GitHub shows one TXT record (`_github-pages-challenge-johnadowning`) to add at Namecheap the same way as below;
 it stops anyone else from using your domain on GitHub.
@@ -131,9 +126,7 @@ Fill in `[Northwest address]` (above) and have the legal pages reviewed.
 ## How to see it
 
 - **Now, on this computer:** double-click `index.html` in this folder (the waitlist opens an email until step 3).
-- **Online, after step 1:** `https://johnadowning.github.io/patterntrack-site/` works within a few minutes (until the
-  domain is set, some links to the logo on the 404 page may not show there), then `https://patterntrackpro.com`
-  after step 2.
+- **Online:** `https://patterntrackpro.com` once the Namecheap records (step 2) have spread, usually within an hour.
 
 ## Checks done
 

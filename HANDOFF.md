@@ -21,6 +21,28 @@ Plain HTML and CSS, no build step, no tracking, no cookies. Hosted on GitHub Pag
 | `tools/check_site.py` | Run before every push: CNAME right, replay clip files under 3 MB, no keys or secrets |
 | `images/replay-demo.*` | The Trade replay demo clip (MP4 + WebM) and its poster (JPEG), made-up trade on DEMO |
 
+## 2026-12-09 item 163 (tag `pre-163` in this repo and the app repo)
+
+**The Trade replay demo clip, redone again** (John: the item 162 move looked like a slow staircase). Same spot,
+caption and reduced-motion still picture; the three clip files and the video's size (1920x1032) and description in
+`index.html` changed. Made by the app repo's `tools/replay_clip.py` (its HANDOFF item 163): a small first push at the open ($4.64 to $5.01), a 3-candle pullback on light volume holding well
+above VWAP (low $4.81, VWAP $4.59), **buy 200 @ $4.84** on the 3rd pullback candle as it turns up (stop $4.79, just
+under the low), two candles, then a **fast run**: four big green candles on volume 3 to 9 times the pullback's, through
+the first push's high to $5.76; **sell 200 @ $5.72** into strength, 4 cents under the top of the run; then the stock
+keeps running to $6.61. The Best price lines are short and show the dollars left for 200 shares: **"5m best $6.27 ·
++$110"** and **"15m best $6.61 · +$178"** (clip only, `best_labels`; the app's own replay keeps its wording). Each
+line shows once its window has played (the 15m one at the end), so the run after the sell is seen first.
+**"Replay speed: 5×"** is now a bigger pill under the chart (19 pt), readable at phone width (it was 10 pt gray and too
+small to see on a phone). 15.0 s, 30 fps, 1920x1032: MP4 0.48 MB, WebM 0.51 MB, poster 0.20 MB. `check()` asserts
+the whole story each run; `tests/test_replay_clip.py` now 4 tests (story, the +$ labels, tick-by-tick, labels never
+overlap).
+
+Frames looked at before finishing: the small first push, the pullback buy, the fast run, the sell near the top, the
+stock running higher after, the +$ labels and the 5× label are all there. `py -3.13 tools/check_site.py` OK.
+Screenshots `screenshots/item163-before` / `-after` (index at 375 / 768 / 1440 / 2560, light and dark, and
+`index-1440-light-reduced-motion.png`): the clip fits at every width, the 5× label reads at 375 px.
+**Choice:** the label says 5× as asked although the clip plays about 96x real time (`SPEED_LABEL` in the script).
+
 ## 2026-12-09 item 162 (tag `pre-162` in this repo and the app repo)
 
 **The Trade replay demo clip, redone** (John: the old one bought the top of one huge green candle out of a flat line,

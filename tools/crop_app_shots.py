@@ -14,8 +14,9 @@ app = QGuiApplication(sys.argv)
 src, out = sys.argv[1], sys.argv[2]
 P = 'scale1.5-'
 crops = {
-    # Scan types, then the list (the status box with this computer's sign-in line is left out)
-    'scanner': ('scanner-site', [(295, 0, 1610, 240), (295, 415, 1610, 680)], None),
+    # item 169: the one scanner: the buttons with the rules label and Market sweep, then the list (the status box with
+    # this computer's sign-in line is left out)
+    'scanner': ('scanner-site', [(295, 0, 1610, 200), (295, 375, 1610, 650)], None),
     # item 164: the replay still is no longer cropped from the app: it is the demo clip's DEMO trade, made by the app
     # folder's tools/replay_clip.py with STILLS=1 (replay-light.png, replay-dark.png)
     'ai': ('pattern-ai-laptop', [(300, 110, 1580, 812)], None),   # item 164: the ten questions, the answer and the box
@@ -30,10 +31,10 @@ crops = {
     # running P/L line (shot: BACKTEST_SAMPLE=1 SCALES=1.5 NO_100=1 ONLY=backtest-site)
     'backtest': ('backtest-site', [(137, 448, 1091, 542), (137, 1012, 1091, 614)], None),
 }
-# Item 165: the scanner shot's News column is emptied (the app writes the headline there); the site draws a news icon
-# over each A stock's row instead, with the made-up headline on hover (index.html, .news-pin). (x0, y0, x1, y1, the x
-# whose colour fills each line) in the shot's own pixels.
-blank = {'scanner': [(1452, 535, 1874, 1085, 1420)]}
+# Item 169: the app now draws its own news icon in the News column; the site puts its news pin (index.html, .news-pin,
+# the made-up headline on hover) over each A stock's icon. Blanked: the corner clock (this computer's own time, which
+# would not match the ET sweep time). (x0, y0, x1, y1, the x whose colour fills each line) in the shot's own pixels.
+blank = {'scanner': [(1480, 10, 1910, 95, 1450)]}
 for mode in ('light', 'dark'):
     for name, (shot, parts, width) in crops.items():
         im = QImage(f'{src}/{P}{mode}-{shot}.png')

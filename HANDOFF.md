@@ -21,6 +21,26 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `tools/check_site.py` | Run before every push: CNAME right, replay clip files under 3 MB, no keys or secrets |
 | `images/replay-demo.*` | The Trade replay demo clip (MP4 + WebM) and its poster (JPEG), made-up trade on DEMO |
 
+## 2026-12-10 item 169: the one scanner (tag `pre-169` in this repo and the app repo)
+
+**John to do:** nothing for the website.
+
+1. **Scanner section** (`index.html`, "Find the stocks that are moving"): the text now describes the one scanner: it
+   sweeps every common stock on NYSE, Nasdaq and AMEX every 15 to 30 seconds and switches its rules by itself
+   (Premarket rules 4:00 to 9:30 a.m. ET: up 10%+ on 300,000+ premarket shares; Open rules to the close: up 10%+ on
+   5x the usual volume by that time of day), stocks found premarket stay after the open, a stock that passes is never
+   hidden, a news icon shows fresh headlines and an A keeps its news.
+2. **Scanner picture** (`images/scanner-light.png` / `-dark.png`, now 1610 x 850): no scan-type buttons; the "Open
+   rules" label and "Market sweep" time; columns Stock, Price, Gain %, Volume, Rel Vol, Float (under 10M highlighted),
+   News, Grade, Risk, Halt; FGHI shows "Resumed" after a halt. Made-up tickers and headlines only (the app's
+   `tools/site_sample.py`). The app's own news icon now shows in the News column, so it is no longer blanked; the
+   site's news pins sit over ABCD's and JKLM's icons (inline `left`/`top` in `index.html`). The corner clock (the
+   shooting computer's own time) is blanked so it does not clash with the ET sweep time. Shot: in the app folder
+   `SITE_SAMPLE=1 EXPERIENCED=1 SCALES=1.5 NO_100=1 ONLY=scanner-site py -3.13 tools/qt_screenshots.py <folder>`, then
+   `py -3.13 tools/crop_app_shots.py <folder> images` here (new crop boxes).
+3. Backtest section and Pricing from item 167 checked: still there.
+4. Checked at 375, 768, 1440 and 2560 px, light and dark (`screenshots/item169-after`); `tools/check_site.py` OK.
+
 ## 2026-12-10 item 167 (tag `pre-167` in this repo and the app repo)
 
 **John to do:** nothing new for the website.

@@ -141,6 +141,25 @@ a:hover { color: var(--purple-strong); }
 .small-print { color: var(--text2); font-size: 14px; margin-top: 12px; }
 
 .shot img { cursor: zoom-in; }
+
+/* Item 165: news icons over the scanner picture's News column, the made-up headline on hover, focus or tap */
+.shot.has-pins { position: relative; overflow: visible; }
+.shot.has-pins > img { border-radius: inherit; }
+.news-pin {
+  position: absolute; left: 74%; width: 2.6%; min-width: 16px; aspect-ratio: 1; transform: translate(-50%, -50%);
+  padding: 0; border: 0; border-radius: 6px; background: var(--purple); color: #fff; cursor: help; font: inherit;
+  display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.news-pin svg { width: 72%; height: 72%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.news-pin:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.news-tip {
+  position: absolute; right: 0; top: calc(100% + 8px); width: max-content; max-width: min(320px, 78vw);
+  padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  box-shadow: var(--shadow); font-size: 14px; line-height: 1.35; text-align: left; white-space: normal;
+  opacity: 0; visibility: hidden; transition: opacity 0.12s; pointer-events: none; z-index: 5;
+}
+.news-pin:hover .news-tip, .news-pin:focus .news-tip { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .news-tip { transition: none; } }
 .shot {
   border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);
   box-shadow: var(--shadow); background: var(--surface);

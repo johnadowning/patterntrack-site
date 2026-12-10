@@ -21,6 +21,30 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `tools/check_site.py` | Run before every push: CNAME right, replay clip files under 3 MB, no keys or secrets |
 | `images/replay-demo.*` | The Trade replay demo clip (MP4 + WebM) and its poster (JPEG), made-up trade on DEMO |
 
+## 2026-12-10 item 165 (tag `pre-165` in this repo and the app repo)
+
+**John to do:** nothing new for the website. (Still open from item 164: the waitlist daily email steps, and a lawyer
+read of `terms.html` and `privacy.html`.)
+
+1. **Scanner picture keeps its A grades.** ABCD and JKLM are A again. Each has a made-up news item: a small purple
+   newspaper icon in the News column (`button.news-pin` over the picture in `index.html`, styles `.news-pin` /
+   `.news-tip` in `styles.css`). Hover (or tap / tab to it) shows the headline: "ABCD signs supply deal" and "JKLM wins
+   FDA clearance for its test kit". The app's own News column in the picture is blanked by `tools/crop_app_shots.py`
+   (`blank`), so the icons are the only thing there. The rule "an A needs news" is kept.
+2. **Tight stops picture** (`images/habits-*.png`): the new nine columns (Date, Stock, Shares, Bought at, Original stop,
+   Moved stop, Stopped out, Ran to / Fell to, Cost you / Saved you), "Missed $85.00 on the run" kept.
+3. **No shaded band in the replay:** the top demo clip (MP4 0.48 MB, WebM 0.52 MB, poster) and the "Watch your trade
+   again" pictures (`replay-light/dark.png`) were made again from the app without the band for the time held.
+4. **Terms of Service, section 8:** refunds within 7 days of your first charge (14 days on a yearly plan); after that,
+   cancel anytime and keep access to the end of the paid period, no part-month refunds; a free month or a refund if
+   PatternTrack stops working or shows wrong numbers and we can't fix it; trading losses never refunded; your rights
+   by law still apply. The "Draft for lawyer review." note is still in the page source.
+5. **Pricing:** Pro now lists "Backtest your rules on past data" (the app's new Pro page).
+
+Checked at 375, 768, 1440 and 2560 px, light and dark (`screenshots/item165-before` and `-after`); the news headlines
+checked with forced-visible tips at 375 and 1440. `tools/check_site.py`: OK (CNAME kept, clip files under 3 MB, no
+secrets).
+
 ## 2026-12-09 item 164 (tag `pre-164` in this repo and the app repo)
 
 **John to do (click by click):**

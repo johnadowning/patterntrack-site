@@ -27,12 +27,21 @@ crops = {
     # the whole window, light and dark, for the dark mode section (side by side, so made smaller)
     'darkmode': ('overview-cloud-on-laptop', [None], 1280),
 }
+# Item 165: the scanner shot's News column is emptied (the app writes the headline there); the site draws a news icon
+# over each A stock's row instead, with the made-up headline on hover (index.html, .news-pin). (x0, y0, x1, y1, the x
+# whose colour fills each line) in the shot's own pixels.
+blank = {'scanner': [(1452, 535, 1874, 1085, 1420)]}
 for mode in ('light', 'dark'):
     for name, (shot, parts, width) in crops.items():
         im = QImage(f'{src}/{P}{mode}-{shot}.png')
         if im.isNull():                    # item 164: only the pictures whose shots are in the folder are remade
             print('skipped (no shot):', f'{P}{mode}-{shot}.png')
             continue
+        for x0, y0, x1, y1, fill_x in blank.get(name, ()):
+            for y in range(y0, y1):
+                ink = im.pixel(fill_x, y)
+                for x in range(x0, x1):
+                    im.setPixel(x, y, ink)
         pieces = [im if p is None else im.copy(QRect(*p)) for p in parts]
         w = max(p.width() for p in pieces); h = sum(p.height() for p in pieces)
         canvas = QImage(w, h, QImage.Format.Format_RGB32); canvas.fill(pieces[-1].pixel(5, pieces[-1].height() - 5))

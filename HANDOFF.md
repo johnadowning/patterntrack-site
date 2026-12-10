@@ -21,6 +21,28 @@ Plain HTML and CSS, no build step, no tracking, no cookies. Hosted on GitHub Pag
 | `tools/check_site.py` | Run before every push: CNAME right, replay clip files under 3 MB, no keys or secrets |
 | `images/replay-demo.*` | The Trade replay demo clip (MP4 + WebM) and its poster (JPEG), made-up trade on DEMO |
 
+## 2026-12-09 item 162 (tag `pre-162` in this repo and the app repo)
+
+**The Trade replay demo clip, redone** (John: the old one bought the top of one huge green candle out of a flat line,
+then sold on the dip). Same spot, same caption, same reduced-motion still picture; only the three files and the
+video's size / description in `index.html` changed (1920x1000 now: a strip under the chart holds the label).
+- Made by the app repo's `tools/replay_clip.py` (its HANDOFF item 162 has the details): a made-up small-cap morning
+  on the made-up ticker DEMO, played through the app's own live replay, so each 1-minute candle builds tick by tick
+  (price moving, wicks stretching, volume growing). Premarket news gap, a base, the 9:30 push on rising volume, the
+  first pullback on lighter volume holding above VWAP, **buy 200 @ $5.01** on the pullback's first green candle
+  breaking the one before it (stop $4.89 just under the $4.91 low), the continuation, **sell 200 @ $5.55** into a
+  still-rising candle a few cents under the $5.64 high, then a fade and "Best price 5 and 15 min after exit: $5.64".
+  VWAP and 9 EMA lines, volume bars, Dark mode, "Replay speed: 5×" under the chart.
+- No real trade, dollar amount or account anywhere. 15.0 s, 30 fps, silent, looping: MP4 (H.264) 0.33 MB, WebM (VP9)
+  0.39 MB, poster 0.19 MB.
+- Frames looked at before finishing: the buy sits mid-candle ($4.95 - $5.08 candle), not at a big candle's top; the
+  sell is into strength; the Sell label no longer covers the Best price label (an app chart bug, fixed there too).
+- **Speed label (choice):** the clip really plays about 100x (20 minutes in 12 s); the label says 5× as asked. One
+  line in the script (`SPEED_LABEL`) changes it.
+
+Checked: `py -3.13 tools/check_site.py` OK (CNAME, clip sizes, no secrets). Screenshots `screenshots/item162-before`
+and `-after` (index at 375 / 768 / 1440 / 2560, light and dark): the clip fits at every width, no sideways scrolling; `index-1440-light-reduced-motion.png` shows the still picture with reduce motion on.
+
 ## 2026-12-09 item 161 (tag `pre-161` in this repo and the app repo)
 
 **Pushed.** What changed:

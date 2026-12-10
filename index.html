@@ -51,8 +51,18 @@
       </form>
       <p class="msg" role="status" aria-live="polite"></p>
       <p class="small-print">A trading journal for Windows. Read-only broker access: it never places a trade.</p>
-      <div class="shot">
-        <img class="only-light" src="images/overview-light.png" alt="PatternTrack's Overview page: net profit, win rate, your edge in R, average winner and loser" width="1600" height="494">
+      <figure class="demo">
+        <div class="shot">
+          <video class="demo-video" autoplay muted loop playsinline preload="auto" poster="images/replay-demo-poster.jpg" width="1920" height="940" aria-label="Trade replay: candles build in, a buy arrow on the breakout, a pullback, a sell arrow, then the best price after the exit">
+            <source src="images/replay-demo.webm" type="video/webm">
+            <source src="images/replay-demo.mp4" type="video/mp4">
+          </video>
+          <img class="demo-still" src="images/replay-demo-poster.jpg" alt="Trade replay of a made-up trade: a buy on the breakout, a sell on the pullback, and the best price after the exit" width="1920" height="940" loading="lazy">
+        </div>
+        <figcaption>Watch every trade again, candle by candle.</figcaption>
+      </figure>
+      <div class="shot overview-shot">
+        <img class="only-light" src="images/overview-light.png" alt="PatternTrack's Overview page: net profit, win rate, your edge in R, average winner and loser" width="1600" height="494" loading="lazy">
         <img class="only-dark" src="images/overview-dark.png" alt="PatternTrack's Overview page in dark mode" width="1600" height="494" loading="lazy">
       </div>
     </div>
@@ -284,7 +294,7 @@
         <div class="plan pro">
           <h3>Pro <span class="soon trial">14-day free trial</span></h3>
           <p class="price"><span class="big">$29</span>/month <span class="or">or</span> <span class="big">$249</span>/year</p>
-          <p class="founder"><strong>Founder price: $19/month</strong>, locked in for the first 100 people on the waitlist.</p>
+          <p class="founder"><strong>Founder price: $19/month</strong>, locked in for the first 100 people on the waitlist.<span class="founder-keep">Locked in as long as you stay active.</span></p>
           <ul class="ticks">
             <li>Everything in Free</li>
             <li>Live scanner</li>

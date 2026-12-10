@@ -30,11 +30,25 @@ def trim(path, width):
     im.copy(QRect(0, 0, im.width(), min(im.height(), y + 24))).save(str(path))
 
 
+def wait_for(path, seconds=90):
+    """Item 161: Edge can return before it has written the picture (when another Edge is running); wait until the
+    file is there and has stopped growing."""
+    import time
+    last, end = -1, time.time() + seconds
+    while time.time() < end:
+        size = path.stat().st_size if path.exists() else -1
+        if size > 0 and size == last:
+            return
+        last = size
+        time.sleep(1)
+
+
 height = int(os.environ.get('HEIGHT', 14000))
 for page in pages:
     for theme in ('light', 'dark'):
         for w in widths:
             target = out / f'{page}-{w}-{theme}.png'
+            target.unlink(missing_ok=True)
             url = (site / f'{page}.html').as_uri() + f'?theme={theme}&shot=1'
             if w < MIN_WINDOW:       # a phone: the page in a frame exactly w wide, so it lays out as on the phone
                 frame = pathlib.Path(profile) / f'frame-{w}.html'
@@ -46,5 +60,6 @@ for page in pages:
                             '--force-device-scale-factor=1', f'--window-size={max(w, MIN_WINDOW)},{height}',
                             '--allow-file-access-from-files', '--virtual-time-budget=4000', f'--screenshot={target}', url],
                            check=True, capture_output=True, timeout=120)
+            wait_for(target)
             trim(target, w)
             print(target.name, QImage(str(target)).height())

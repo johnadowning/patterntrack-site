@@ -127,6 +127,17 @@ a:hover { color: var(--purple-strong); }
 .hero h1 span { color: var(--purple); }
 .hero .lead { font-size: clamp(19px, 2.6vw, 24px); color: var(--text2); max-width: 680px; margin: 0 auto 28px; }
 .hero .shot { margin-top: 48px; }
+/* Item 161: the Trade replay clip under the top section, the Overview picture just below it */
+.demo { margin: 48px 0 0; }
+.hero .demo .shot { margin-top: 0; background: #0f1220; }
+.demo video, .demo .demo-still { display: block; width: 100%; height: auto; }
+.demo .demo-still { display: none; }
+.demo figcaption { margin-top: 14px; color: var(--text2); font-size: 17px; font-weight: 600; }
+.hero .overview-shot { margin-top: 32px; }
+@media (prefers-reduced-motion: reduce) {
+  .demo video { display: none; }
+  .demo .demo-still { display: block; }
+}
 .small-print { color: var(--text2); font-size: 14px; margin-top: 12px; }
 
 .shot img { cursor: zoom-in; }
@@ -312,6 +323,7 @@ footer .fine { font-size: 13px; }
 .plan .price { margin: 0 0 10px; color: var(--text2); font-size: 16px; }
 .plan .price .big { font-size: 34px; font-weight: 700; color: var(--text); }
 .plan .price .or { margin: 0 6px; }
+.plan .founder .founder-keep { display: block; margin-top: 4px; font-weight: 600; }
 .plan .founder { background: color-mix(in srgb, var(--purple) 12%, transparent); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; font-size: 15px; }
 .ticks { list-style: none; padding: 0; margin: 0 0 18px; }
 .ticks li { padding: 5px 0 5px 28px; position: relative; }

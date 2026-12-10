@@ -17,7 +17,38 @@ Plain HTML and CSS, no build step, no tracking, no cookies. Hosted on GitHub Pag
 | `supabase/waitlist.sql` | The waitlist table and its rules (`waitlist-check.sql` checks them) |
 | `supabase/functions/waitlist/index.ts` | The small server function the form posts to (spam checks, then adds the email) |
 | `screenshots/` | Every page on phone (390 wide) and desktop (1440 wide), light and dark: 20 pictures |
-| `CNAME` | `patterntrackpro.com`, so GitHub Pages serves the site there |
+| `CNAME` | `patterntrackpro.com`, so GitHub Pages serves the site there. **Never delete it** (`tools/check_site.py` checks it) |
+| `tools/check_site.py` | Run before every push: CNAME right, replay clip files under 3 MB, no keys or secrets |
+| `images/replay-demo.*` | The Trade replay demo clip (MP4 + WebM) and its poster (JPEG), made-up trade on DEMO |
+
+## 2026-12-09 item 161 (tag `pre-161` in this repo and the app repo)
+
+**Pushed.** What changed:
+1. **Founder price:** under "Founder price: $19/month, locked in for the first 100 people on the waitlist." a second
+   line "Locked in as long as you stay active." (same box, bold).
+2. **Domain:** `CNAME` was already in the repo with exactly `patterntrackpro.com` and GitHub Pages showed the domain
+   connected (certificate approved, HTTPS on). Why it dropped before: on Dec 9 two commits named "Delete CNAME" were
+   made **on GitHub's website** (13:56 and 15:20); GitHub does that by itself when the custom domain box in Settings >
+   Pages is cleared or changed, and re-adding the domain made "Create CNAME". There is no build step here, so nothing
+   in a push removes it. To keep it: never clear the custom domain in Settings > Pages, and run
+   `py -3.13 tools/check_site.py` before each push (it stops if CNAME is missing or wrong, if a clip file is over 3 MB,
+   or if anything looks like a key, token or password). Pages settings were only read, not changed.
+3. **Trade replay demo clip** right under the top section (where the Overview picture was), the Overview picture
+   just below it, caption "Watch every trade again, candle by candle." `<video autoplay muted loop playsinline>`, no
+   controls, WebM first then MP4, poster `images/replay-demo-poster.jpg`. With "reduce motion" on (Windows: Settings >
+   Accessibility > Visual effects > Animation effects off) the still picture shows instead and the video is stopped
+   (`styles.css` media query + `calmVideo()` in `script.js`).
+   - Made by the app repo's `tools/replay_clip.py` (details in the app's HANDOFF item 161): the app's own replay
+     chart drawn offscreen, frame by frame, Dark mode, 1920x940; a made-up trade on the made-up ticker DEMO (buy 200
+     @ $5.22 on the breakout, sell 200 @ $5.36 on the pullback, best price 5 / 15 min after exit $5.59 / $5.86).
+     No real trade, dollar amount or account. 15.2 s at 30 fps, silent: MP4 (H.264) 0.26 MB, WebM (VP9) 0.32 MB,
+     poster 0.20 MB.
+4. **`tools/site_shots.py` fix:** Edge sometimes returns before it has written the picture (when another Edge is
+   open), so only the first width was saved; it now waits for each file.
+
+Screenshots: `screenshots/item161-before` and `-after` (index at 375 / 768 / 1440 / 2560, light and dark;
+`index-1440-dark-reduced-motion.png` shows the still picture). Checked: the clip and the Overview picture fit at every
+width, no sideways scrolling, the founder line inside its box.
 
 ## 2026-12-09 item 159 (job 155; tag `pre-155` in this repo and the app repo)
 

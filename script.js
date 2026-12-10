@@ -244,7 +244,24 @@
     if (box && box.clientWidth !== lastWidth) { lastWidth = box.clientWidth; drawRadar(); }
   });
 
+  // ---- the Trade replay clip (item 161): with "reduce motion" on, the still picture shows instead (styles.css) and
+  // the video is stopped so it never plays or keeps downloading
+  function calmVideo() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    function apply() {
+      var videos = document.querySelectorAll('video.demo-video');
+      for (var i = 0; i < videos.length; i++) {
+        var v = videos[i];
+        if (reduce && reduce.matches) { v.removeAttribute('autoplay'); v.pause(); v.preload = 'none'; }
+        else if (v.paused) { v.play().catch(function () {}); }
+      }
+    }
+    apply();
+    if (reduce && reduce.addEventListener) reduce.addEventListener('change', apply);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    calmVideo();
     paint();
     year();
     zoomable();

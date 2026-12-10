@@ -26,6 +26,9 @@ crops = {
     'habits': ('performance-tight-half', [(140, 422, 1092, 862)], None),
     # the whole window, light and dark, for the dark mode section (side by side, so made smaller)
     'darkmode': ('overview-cloud-on-laptop', [None], 1280),
+    # item 167: Backtest (Pro) on the app's made-up sample (BKTA to BKTK): the rules card, then the results with the
+    # running P/L line (shot: BACKTEST_SAMPLE=1 SCALES=1.5 NO_100=1 ONLY=backtest-site)
+    'backtest': ('backtest-site', [(137, 448, 1091, 542), (137, 1012, 1091, 614)], None),
 }
 # Item 165: the scanner shot's News column is emptied (the app writes the headline there); the site draws a news icon
 # over each A stock's row instead, with the made-up headline on hover (index.html, .news-pin). (x0, y0, x1, y1, the x

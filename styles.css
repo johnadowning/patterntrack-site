@@ -354,3 +354,6 @@ footer .fine { font-size: 13px; }
 .radar { --fill-strong: color-mix(in srgb, var(--strong) 50%, transparent); --fill-okay: color-mix(in srgb, var(--okay) 50%, transparent); --fill-work: color-mix(in srgb, var(--work) 50%, transparent); }
 .radar .fill { position: absolute; left: 0; top: 0; pointer-events: none; }
 .radar svg { position: relative; z-index: 1; }
+
+/* item 167: the small Pro label beside a feature's tag (Backtest) */
+.pro-pill { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #fff; background: var(--purple); vertical-align: 1px; }

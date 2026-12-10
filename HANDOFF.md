@@ -21,6 +21,27 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `tools/check_site.py` | Run before every push: CNAME right, replay clip files under 3 MB, no keys or secrets |
 | `images/replay-demo.*` | The Trade replay demo clip (MP4 + WebM) and its poster (JPEG), made-up trade on DEMO |
 
+## 2026-12-10 item 167 (tag `pre-167` in this repo and the app repo)
+
+**John to do:** nothing new for the website.
+
+1. **Backtest section (Pro)** in `index.html` (`#backtest`, after Pattern AI): the tag "Backtest" with a small purple
+   Pro label (`.pro-pill` in `styles.css`), the heading "Try your rules before you risk real money", John's line "Test
+   your rules on recent trades and scanner stocks before you risk real money.", a short how-it-works line, and the
+   hindsight disclaimer in small print ("Hindsight test on past data. Results don't guarantee future results. Not
+   financial advice.").
+2. **Demo picture** (`images/backtest-light.png` / `-dark.png`, 1091 x 1156): made by the app from its made-up test
+   data (`tools/backtest_sample.py`, fake tickers BKTA to BKTK, never real trades): the rules picked (grade A and B,
+   every risk light, first pullback above VWAP, stop under the setup's low, 2R target, $250 risk), the results (6 trades,
+   66.7% win rate, +1.00R average, $1,499.91 net) and the running P/L line. Shot: in the app folder
+   `BACKTEST_SAMPLE=1 SCALES=1.5 NO_100=1 ONLY=backtest-site py -3.13 tools/qt_screenshots.py <folder>`, then
+   `py -3.13 tools/crop_app_shots.py <folder> images` here (new `backtest` crop). It sits in a `shot fit` frame (its
+   own width), so there is no empty strip beside it.
+3. **Pricing:** the Pro list says "Backtest" (was "Backtest your rules on past data").
+
+Checked at 375, 768, 1440 and 2560 px, light and dark (`screenshots/item167-before` and `-after`). `tools/check_site.py`:
+OK (CNAME kept, clip files under 3 MB, no secrets).
+
 ## 2026-12-10 item 165 (tag `pre-165` in this repo and the app repo)
 
 **John to do:** nothing new for the website. (Still open from item 164: the waitlist daily email steps, and a lawyer

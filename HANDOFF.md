@@ -20,6 +20,52 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `CNAME` | `patterntrackpro.com`, so GitHub Pages serves the site there. **Never delete it** (`tools/check_site.py` checks it) |
 | `tools/check_site.py` | Run before every push: CNAME right, replay clip files under 3 MB, no keys or secrets |
 | `images/replay-demo.*` | The Trade replay demo clip (MP4 + WebM) and its poster (JPEG), made-up trade on DEMO |
+| `images/og-image.png` | The link-preview picture (1200 x 630), made by `tools/make_preview.py` from `tools/og_image.html` (item 174) |
+| `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
+
+## 2026-12-10 item 174: tables as text on phones, news icons in their rows, link preview (tag `pre-174` in this repo)
+
+**John to do:** nothing required. Link previews are cached by iMessage, Facebook, X, Slack and LinkedIn: an old preview
+(the Overview screenshot) can show for a while. To refresh: Facebook's Sharing Debugger
+(developers.facebook.com/tools/debug, paste the address, "Scrape Again"), LinkedIn's Post Inspector, or share a fresh
+link such as `https://patterntrackpro.com/?v=2`.
+
+1. **Every table is real text now, one size.** The Tight stops picture and the scanner picture (`images/habits-*.png`,
+   `images/scanner-*.png`, removed) are now HTML `<table>`s in `index.html`, like the "Exiting early cost you" table
+   that already was. All three use one style (`.data-table` in `styles.css`): 16 px cells, 14 px headings. Pricing,
+   Privacy, Terms, Not financial advice and 404 have no tables (Pricing is two plan cards). The Backtest, Overview,
+   Pattern AI, cloud, replay and dark-mode pictures are app screens (forms and charts), not tables, so they stay pictures.
+2. **Phones and tablets (860 px wide or less):** each table row becomes a card of "label  value" lines (the
+   `data-label` pattern), so nothing is cut off and nothing scrolls sideways; at tablet width the cards sit two across.
+   Scanner cards: the stock is the card's title and the other items sit three to a line, label above value, so the
+   twelve stocks stay shorter (the Halt line shows only when there is one: FGHI "Resumed 11:17").
+3. **Tight stops table:** nine columns (Date, Stock, Shares, Bought at, Original stop, Moved stop, Stopped out, Ran to /
+   Fell to, Cost you / Saved you), "Missed $85.00 on the run" kept, each stock in one table only, totals add up
+   ($85.00 cost, $11.00 + $60.00 = $71.00 saved, net cost $14.00). **Choice:** the picture used BIAF, SMX and KZIA,
+   which are real listed tickers, so they are now made-up CDEF, HIJK and LMNO (not used anywhere else on the site);
+   every number is the same.
+4. **Scanner:** the same twelve made-up stocks, columns Stock, Price, Gain %, Volume, Rel Vol, Float (under 10M in
+   purple), News, Grade, Risk, Halt; the Open rules label and Market sweep time above. ABCD and JKLM are A, each with
+   its news icon **inside its own row** (no more pins floated over a picture), headline on hover, tap or Tab: "ABCD
+   signs supply deal", "JKLM wins FDA clearance for its test kit". **Choices:** plain rows with a coloured risk dot
+   (the app's item 172 dropped the risk-tinted rows); the app's Scan now / Scanner guide / Check this trade buttons are
+   left out (they would do nothing on a website).
+5. **Link preview** on every page (index, privacy, terms, disclaimer, 404): og:type, og:site_name, og:title,
+   og:description, og:url (the page's own address), og:image `https://patterntrackpro.com/images/og-image.png` with
+   width 1200 / height 630 and alt text, twitter:card `summary_large_image`, twitter:title / description / image. The
+   picture: the P logo, "PatternTrack", "Prove your edge.", "The trading journal that shows what your habits cost you."
+   and the web address on the site's dark navy and purple, no tickers or numbers, 167 KB. Remake it with
+   `py -3.13 tools/make_preview.py` (headless Edge draws `tools/og_image.html`; it also makes the icons).
+6. **Icons:** `favicon.ico` (32 px) and `images/favicon-32.png` for browser tabs, `images/apple-touch-icon.png`
+   (180 x 180, logo on a full square because iPhone rounds the corners itself). There is no SVG logo, so no SVG icon.
+7. **`tools/check_site.py` now also checks link previews** the way a preview checker does: it reads each page's
+   `<head>` and fails if any of the tags above is missing, og:url is not the page's own https address, og:image or
+   twitter:image is not a full https address of a file in the site, the picture is not exactly 1200 x 630 or is over
+   300 KB, or a favicon / 180 x 180 apple-touch icon is missing.
+8. Screenshots at 375, 768, 1440 and 2560 px, light and dark, every page: `screenshots/item174-before` and `-after`
+   (`HEIGHT=20000`: the phone home page is now about 17,800 px tall, longer than the tool's old 14,000 px window,
+   because the table cards stack). The 404 shots are tiny in both folders: its `/styles.css` address only works on the
+   real site, not from a file on disk (not a bug on the live site).
 
 ## 2026-12-10 item 169: the one scanner (tag `pre-169` in this repo and the app repo)
 

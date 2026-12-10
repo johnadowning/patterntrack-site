@@ -5,10 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PatternTrack: Prove your edge</title>
 <meta name="description" content="PatternTrack is a trading journal for day traders. See exactly how much your bad habits cost you, in dollars.">
-<link rel="icon" type="image/png" href="images/logo.png">
+<!-- item 174: link preview (checked by tools/check_site.py) and icons -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PatternTrack">
 <meta property="og:title" content="PatternTrack: Prove your edge">
-<meta property="og:description" content="See exactly how much your bad habits cost you, in dollars.">
-<meta property="og:image" content="https://patterntrackpro.com/images/overview-dark.png">
+<meta property="og:description" content="See exactly how much your bad habits cost you, in dollars. A trading journal for day traders.">
+<meta property="og:url" content="https://patterntrackpro.com/">
+<meta property="og:image" content="https://patterntrackpro.com/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PatternTrack: Prove your edge. The trading journal that shows what your habits cost you.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PatternTrack: Prove your edge">
+<meta name="twitter:description" content="See exactly how much your bad habits cost you, in dollars. A trading journal for day traders.">
+<meta name="twitter:image" content="https://patterntrackpro.com/images/og-image.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <script>
   (function () {
     var t = new URLSearchParams(location.search).get('theme');
@@ -96,16 +109,16 @@
           <p class="muted">Trades you sold for a small win while the stock kept going: the best price in the 15 minutes after you sold, and what staying in would have added.</p>
           <p class="headline">About $410.00 on 5 trades, at best (selling at the top after you got out).</p>
           <div class="table-wrap" tabindex="0" aria-label="Exiting early cost you, five trades">
-            <table>
+            <table class="data-table bad">
               <thead>
-                <tr><th>Date</th><th>Stock</th><th class="num">Sold at</th><th class="num">Shares</th><th class="num">Ran to</th><th class="num">Cost you</th></tr>
+                <tr><th scope="col">Date</th><th scope="col">Stock</th><th class="num" scope="col">Sold at</th><th class="num" scope="col">Shares</th><th class="num" scope="col">Ran to</th><th class="num" scope="col">Cost you</th></tr>
               </thead>
               <tbody>
-                <tr><td>Dec 4, 2026 9:42 AM ET</td><td>ABCD</td><td class="num">$4.95</td><td class="num">200</td><td class="num">$5.48</td><td class="num">Cost you $106.00 on ABCD</td></tr>
-                <tr><td>Dec 4, 2026 10:15 AM ET</td><td>JKLM</td><td class="num">$6.60</td><td class="num">150</td><td class="num">$7.12</td><td class="num">Cost you $78.00 on JKLM</td></tr>
-                <tr><td>Dec 5, 2026 9:51 AM ET</td><td>MNOP</td><td class="num">$3.40</td><td class="num">300</td><td class="num">$3.86</td><td class="num">Cost you $138.00 on MNOP</td></tr>
-                <tr><td>Dec 8, 2026 10:03 AM ET</td><td>QRST</td><td class="num">$7.22</td><td class="num">100</td><td class="num">$7.30</td><td class="num">Cost you $8.00 on QRST</td></tr>
-                <tr><td>Dec 8, 2026 10:40 AM ET</td><td>TUVW</td><td class="num">$9.15</td><td class="num">200</td><td class="num">$9.55</td><td class="num">Cost you $80.00 on TUVW</td></tr>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 4, 2026</span> <span class="nw">9:42 AM ET</span></span></td><td data-label="Stock">ABCD</td><td class="num" data-label="Sold at">$4.95</td><td class="num" data-label="Shares">200</td><td class="num" data-label="Ran to">$5.48</td><td class="num" data-label="Cost you">Cost you $106.00 on ABCD</td></tr>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 4, 2026</span> <span class="nw">10:15 AM ET</span></span></td><td data-label="Stock">JKLM</td><td class="num" data-label="Sold at">$6.60</td><td class="num" data-label="Shares">150</td><td class="num" data-label="Ran to">$7.12</td><td class="num" data-label="Cost you">Cost you $78.00 on JKLM</td></tr>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 5, 2026</span> <span class="nw">9:51 AM ET</span></span></td><td data-label="Stock">MNOP</td><td class="num" data-label="Sold at">$3.40</td><td class="num" data-label="Shares">300</td><td class="num" data-label="Ran to">$3.86</td><td class="num" data-label="Cost you">Cost you $138.00 on MNOP</td></tr>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 8, 2026</span> <span class="nw">10:03 AM ET</span></span></td><td data-label="Stock">QRST</td><td class="num" data-label="Sold at">$7.22</td><td class="num" data-label="Shares">100</td><td class="num" data-label="Ran to">$7.30</td><td class="num" data-label="Cost you">Cost you $8.00 on QRST</td></tr>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 8, 2026</span> <span class="nw">10:40 AM ET</span></span></td><td data-label="Stock">TUVW</td><td class="num" data-label="Sold at">$9.15</td><td class="num" data-label="Shares">200</td><td class="num" data-label="Ran to">$9.55</td><td class="num" data-label="Cost you">Cost you $80.00 on TUVW</td></tr>
               </tbody>
             </table>
           </div>
@@ -113,9 +126,38 @@
           <p class="net">Net: cost you $410.00</p>
         </div>
 
-        <div class="shot">
-          <img class="only-light" src="images/habits-light.png" alt="Tight stops cost you, test data. Columns: Date, Stock, Shares, Bought at, Original stop, Moved stop, Stopped out, Ran to (or Fell to), Cost you (or Saved you). Cost you: BIAF, 500 shares bought at $2.77, original stop $2.71, moved stop $2.77, stopped out at $2.77, ran to $2.94: Missed $85.00 on the run. Saved you: SMX, 100 shares, $11.00, and KZIA, 200 shares, $60.00. Each stock is in one table only. Net: cost you $14.00" width="1092" height="862" loading="lazy">
-          <img class="only-dark" src="images/habits-dark.png" alt="Tight stops cost you, dark mode" width="1092" height="862" loading="lazy">
+        <!-- item 174: Tight stops as a real table (was a picture), made-up test data and tickers -->
+        <div class="app-card stops" aria-labelledby="stops-title">
+          <h4 id="stops-title">Tight stops cost you</h4>
+          <p class="part">Cost you</p>
+          <p class="muted">Trades where you moved your stop up and got stopped out near breakeven: how far the stock went afterwards without touching your first stop.</p>
+          <p class="headline">About $85.00 on 1 trade, at best (selling at the top before your first stop).</p>
+          <div class="table-wrap" tabindex="0" aria-label="Tight stops cost you, one trade">
+            <table class="data-table bad">
+              <thead>
+                <tr><th scope="col">Date</th><th scope="col">Stock</th><th class="num" scope="col">Shares</th><th class="num" scope="col">Bought at</th><th class="num" scope="col">Original stop</th><th class="num" scope="col">Moved stop</th><th class="num" scope="col">Stopped out</th><th class="num" scope="col">Ran to</th><th class="num" scope="col">Cost you</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 3, 2026</span> <span class="nw">9:57 AM ET</span></span></td><td data-label="Stock">CDEF</td><td class="num" data-label="Shares">500</td><td class="num" data-label="Bought at">$2.77</td><td class="num" data-label="Original stop">$2.71</td><td class="num" data-label="Moved stop">$2.77</td><td class="num" data-label="Stopped out">$2.77</td><td class="num" data-label="Ran to">$2.94</td><td class="num" data-label="Cost you">Missed $85.00 on the run</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted">Only Schwab trades have saved stop orders; Webull trades are not checked.</p>
+          <p class="part">Saved you</p>
+          <p class="muted">Trades where you moved your stop up, got stopped out, and the stock then fell to your first stop or lower: the difference you kept.</p>
+          <p class="headline">About $71.00 on 2 trades.</p>
+          <div class="table-wrap" tabindex="0" aria-label="Tight stops saved you, two trades">
+            <table class="data-table good">
+              <thead>
+                <tr><th scope="col">Date</th><th scope="col">Stock</th><th class="num" scope="col">Shares</th><th class="num" scope="col">Bought at</th><th class="num" scope="col">Original stop</th><th class="num" scope="col">Moved stop</th><th class="num" scope="col">Stopped out</th><th class="num" scope="col">Fell to</th><th class="num" scope="col">Saved you</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 3, 2026</span> <span class="nw">10:45 AM ET</span></span></td><td data-label="Stock">HIJK</td><td class="num" data-label="Shares">200</td><td class="num" data-label="Bought at">$4.00</td><td class="num" data-label="Original stop">$3.80</td><td class="num" data-label="Moved stop">$4.10</td><td class="num" data-label="Stopped out">$4.10</td><td class="num" data-label="Fell to">$3.60</td><td class="num" data-label="Saved you">Saved you $60.00</td></tr>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 3, 2026</span> <span class="nw">11:08 AM ET</span></span></td><td data-label="Stock">LMNO</td><td class="num" data-label="Shares">100</td><td class="num" data-label="Bought at">$3.00</td><td class="num" data-label="Original stop">$2.90</td><td class="num" data-label="Moved stop">$3.01</td><td class="num" data-label="Stopped out">$3.01</td><td class="num" data-label="Fell to">$2.85</td><td class="num" data-label="Saved you">Saved you $11.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="net">Net: cost you $14.00</p>
         </div>
 
         <div class="app-card profile" aria-labelledby="profile-title">
@@ -141,18 +183,33 @@
           <p>One scanner sweeps every common stock on NYSE, Nasdaq and AMEX every 15 to 30 seconds, and switches its rules by itself. Premarket rules (4:00 to 9:30 a.m. ET): up 10% or more on 300,000+ premarket shares. Open rules (9:30 to the close): up 10% or more on five times the volume the stock usually trades by that time of day. Stocks found premarket stay on the list after the open, and a stock that passes is never hidden.</p>
           <p>Each stock gets a plain risk light and a grade, with the reason written out. A news icon shows fresh headlines, and an A keeps its news: with no news, B is the best grade. Grades are a starting point, never a signal to trade.</p>
         </div>
-        <div class="shot has-pins">
-          <img class="only-light" src="images/scanner-light.png" alt="The one scanner under its Open rules label ($1 to $20, up 10%+, Rel Vol 5x+, float under 20M) with the Market sweep time: twelve made-up stocks sorted by gain, with price, volume, relative volume, float, news, grade, risk light and halt. ABCD and JKLM are graded A, each with a news icon; the others have no news, so B at best. FGHI shows Resumed after a halt" width="1610" height="850" loading="lazy">
-          <img class="only-dark" src="images/scanner-dark.png" alt="The Scanner, dark mode" width="1610" height="850" loading="lazy">
-          <!-- item 165/169: a news pin over each A stock's news icon (an A needs news); the made-up headline shows on hover or tap -->
-          <button type="button" class="news-pin" style="top: 54.7%; left: 57.6%" aria-label="ABCD news: ABCD signs supply deal">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg>
-            <span class="news-tip" role="tooltip">ABCD signs supply deal</span>
-          </button>
-          <button type="button" class="news-pin" style="top: 59.8%; left: 57.6%" aria-label="JKLM news: JKLM wins FDA clearance for its test kit">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg>
-            <span class="news-tip" role="tooltip">JKLM wins FDA clearance for its test kit</span>
-          </button>
+        <!-- item 174: the scanner as a real table (was a picture), made-up stocks; each A's news icon sits in its own row -->
+        <div class="app-card scanner" aria-labelledby="scanner-title">
+          <h4 id="scanner-title">Scanner</h4>
+          <p class="scan-meta"><span class="rules">Open rules: $1–$20, up 10%+, Rel Vol 5x+, float under 20M</span> <span class="sweep">Market sweep: 11:23:38 AM ET</span></p>
+          <p class="muted">Biggest gain first. Float under 10M in purple. Hover over (or tap) a news icon to read the headline.</p>
+          <div class="table-wrap" tabindex="0" aria-label="Scanner, twelve made-up stocks">
+            <table class="data-table scan">
+              <thead>
+                <tr><th scope="col">Stock</th><th class="num" scope="col">Price</th><th class="num" scope="col">Gain % <span aria-hidden="true">▼</span></th><th class="num" scope="col">Volume</th><th class="num" scope="col">Rel Vol</th><th class="num" scope="col">Float</th><th class="mid" scope="col">News</th><th class="mid" scope="col">Grade</th><th scope="col">Risk</th><th scope="col">Halt</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" data-label="Stock">FGHI</th><td class="num" data-label="Price">$2.71</td><td class="num" data-label="Gain %">+88.00%</td><td class="num" data-label="Volume">34,500,000</td><td class="num" data-label="Rel Vol">60.0×</td><td class="num" data-label="Float">10.5M</td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gC">C</span></td><td data-label="Risk"><span class="risk high"><span class="rdot" aria-hidden="true"></span>High risk</span></td><td class="halt" data-label="Halt">Resumed 11:17</td></tr>
+                <tr><th scope="row" data-label="Stock">MNOP</th><td class="num" data-label="Price">$3.36</td><td class="num" data-label="Gain %">+61.00%</td><td class="num" data-label="Volume">21,800,000</td><td class="num" data-label="Rel Vol">42.0×</td><td class="num" data-label="Float"><span class="small-float" title="Float under 10M">6.6M</span></td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gB">B</span></td><td data-label="Risk"><span class="risk medium"><span class="rdot" aria-hidden="true"></span>Medium risk</span></td><td class="halt" data-label="Halt"></td></tr>
+                <tr><th scope="row" data-label="Stock">RSTU</th><td class="num" data-label="Price">$3.92</td><td class="num" data-label="Gain %">+45.60%</td><td class="num" data-label="Volume">12,300,000</td><td class="num" data-label="Rel Vol">36.0×</td><td class="num" data-label="Float">15.7M</td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gC">C</span></td><td data-label="Risk"><span class="risk high"><span class="rdot" aria-hidden="true"></span>High risk</span></td><td class="halt" data-label="Halt"></td></tr>
+                <tr><th scope="row" data-label="Stock">ABCD</th><td class="num" data-label="Price">$4.82</td><td class="num" data-label="Gain %">+38.50%</td><td class="num" data-label="Volume">9,400,000</td><td class="num" data-label="Rel Vol">31.0×</td><td class="num" data-label="Float"><span class="small-float" title="Float under 10M">4.0M</span></td><td class="mid news" data-label="News"><button type="button" class="news-pin" aria-label="ABCD news: ABCD signs supply deal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg><span class="news-tip" role="tooltip">ABCD signs supply deal</span></button></td><td class="mid grade" data-label="Grade"><span class="g gA">A</span></td><td data-label="Risk"><span class="risk low"><span class="rdot" aria-hidden="true"></span>Low risk</span></td><td class="halt" data-label="Halt"></td></tr>
+                <tr><th scope="row" data-label="Stock">JKLM</th><td class="num" data-label="Price">$6.47</td><td class="num" data-label="Gain %">+33.10%</td><td class="num" data-label="Volume">7,800,000</td><td class="num" data-label="Rel Vol">25.0×</td><td class="num" data-label="Float">14.4M</td><td class="mid news" data-label="News"><button type="button" class="news-pin" aria-label="JKLM news: JKLM wins FDA clearance for its test kit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg><span class="news-tip" role="tooltip">JKLM wins FDA clearance for its test kit</span></button></td><td class="mid grade" data-label="Grade"><span class="g gA">A</span></td><td data-label="Risk"><span class="risk medium"><span class="rdot" aria-hidden="true"></span>Medium risk</span></td><td class="halt" data-label="Halt"></td></tr>
+                <tr><th scope="row" data-label="Stock">NOPQ</th><td class="num" data-label="Price">$7.30</td><td class="num" data-label="Gain %">+31.70%</td><td class="num" data-label="Volume">2,200,000</td><td class="num" data-label="Rel Vol">20.0×</td><td class="num" data-label="Float">18.3M</td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gC">C</span></td><td data-label="Risk"><span class="risk medium"><span class="rdot" aria-hidden="true"></span>Medium risk</span></td><td class="halt" data-label="Halt"></td></tr>
+                <tr><th scope="row" data-label="Stock">TUVW</th><td class="num" data-label="Price">$9.08</td><td class="num" data-label="Gain %">+29.30%</td><td class="num" data-label="Volume">2,700,000</td><td class="num" data-label="Rel Vol">17.0×</td><td class="num" data-label="Float">11.8M</td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gB">B</span></td><td data-label="Risk"><span class="risk low"><span class="rdot" aria-hidden="true"></span>Low risk</span></td><td class="halt" data-label="Halt"></td></tr>
+                <tr><th scope="row" data-label="Stock">BCDE</th><td class="num" data-label="Price">$8.66</td><td class="num" data-label="Gain %">+28.00%</td><td class="num" data-label="Volume">3,900,000</td><td class="num" data-label="Rel Vol">18.0×</td><td class="num" data-label="Float">17.0M</td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gB">B</span></td><td data-label="Risk"><span class="risk low"><span class="rdot" aria-hidden="true"></span>Low risk</span></td><td class="halt" data-label="Halt"></td></tr>
+                <tr><th scope="row" data-label="Stock">QRST</th><td class="num" data-label="Price">$7.15</td><td class="num" data-label="Gain %">+27.20%</td><td class="num" data-label="Volume">5,100,000</td><td class="num" data-label="Rel Vol">18.5×</td><td class="num" data-label="Float"><span class="small-float" title="Float under 10M">5.3M</span></td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gB">B</span></td><td data-label="Risk"><span class="risk low"><span class="rdot" aria-hidden="true"></span>Low risk</span></td><td class="halt" data-label="Halt"></td></tr>
+                <tr><th scope="row" data-label="Stock">WXYZ</th><td class="num" data-label="Price">$8.40</td><td class="num" data-label="Gain %">+26.40%</td><td class="num" data-label="Volume">3,300,000</td><td class="num" data-label="Rel Vol">19.0×</td><td class="num" data-label="Float"><span class="small-float" title="Float under 10M">7.9M</span></td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gB">B</span></td><td data-label="Risk"><span class="risk low"><span class="rdot" aria-hidden="true"></span>Low risk</span></td><td class="halt" data-label="Halt"></td></tr>
+                <tr><th scope="row" data-label="Stock">EFGH</th><td class="num" data-label="Price">$9.25</td><td class="num" data-label="Gain %">+25.40%</td><td class="num" data-label="Volume">1,900,000</td><td class="num" data-label="Rel Vol">16.5×</td><td class="num" data-label="Float">13.1M</td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gC">C</span></td><td data-label="Risk"><span class="risk low"><span class="rdot" aria-hidden="true"></span>Low risk</span></td><td class="halt" data-label="Halt"></td></tr>
+                <tr><th scope="row" data-label="Stock">KLMN</th><td class="num" data-label="Price">$5.94</td><td class="num" data-label="Gain %">+24.80%</td><td class="num" data-label="Volume">4,600,000</td><td class="num" data-label="Rel Vol">15.5×</td><td class="num" data-label="Float"><span class="small-float" title="Float under 10M">9.2M</span></td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gC">C</span></td><td data-label="Risk"><span class="risk medium"><span class="rdot" aria-hidden="true"></span>Medium risk</span></td><td class="halt" data-label="Halt"></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted">Made-up stocks. ABCD and JKLM are graded A, each with news; with no news, B is the best grade.</p>
         </div>
       </article>
 

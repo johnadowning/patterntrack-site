@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- Item 174: the link-preview picture (images/og-image.png, 1200 x 630). Made by: py -3.13 tools/make_preview.py
+     No real tickers and no numbers: only the name, the tagline and what PatternTrack is. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", system-ui, Arial, sans-serif; color: #e8ecf5;
+    background: radial-gradient(900px 520px at 88% 8%, rgba(155, 107, 255, 0.32), transparent 62%),
+                radial-gradient(700px 420px at 0% 100%, rgba(155, 107, 255, 0.16), transparent 60%), #0b1020;
+    display: flex; flex-direction: column; justify-content: center; padding: 0 96px; box-sizing: border-box;
+  }
+  .brand { display: flex; align-items: center; gap: 28px; }
+  .brand img { width: 132px; height: 132px; border-radius: 28px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45); }
+  .name { font-weight: 700; font-size: 104px; letter-spacing: -0.02em; line-height: 1; }
+  .name .t { color: #9b6bff; }
+  h1 { font-size: 66px; line-height: 1.1; margin: 52px 0 14px; letter-spacing: -0.015em; font-weight: 700; }
+  h1 span { color: #9b6bff; }
+  p { font-size: 34px; margin: 0; color: #b9c2d8; }
+  .url { position: absolute; left: 96px; bottom: 46px; font-size: 26px; color: #8d97b3; font-weight: 600; letter-spacing: 0.01em; }
+  .bar { position: absolute; left: 0; right: 0; top: 0; height: 10px; background: linear-gradient(90deg, #5b3fd1, #9b6bff); }
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="brand"><img src="../images/logo.png" alt=""><span class="name">Pattern<span class="t">Track</span></span></div>
+  <h1>Prove your <span>edge.</span></h1>
+  <p>The trading journal that shows what your habits cost you.</p>
+  <div class="url">patterntrackpro.com</div>
+</body>
+</html>

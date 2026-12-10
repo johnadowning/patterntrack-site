@@ -142,24 +142,6 @@ a:hover { color: var(--purple-strong); }
 
 .shot img { cursor: zoom-in; }
 
-/* Item 165: news icons over the scanner picture's News column, the made-up headline on hover, focus or tap */
-.shot.has-pins { position: relative; overflow: visible; }
-.shot.has-pins > img { border-radius: inherit; }
-.news-pin {
-  position: absolute; left: 74%; width: 2.6%; min-width: 16px; aspect-ratio: 1; transform: translate(-50%, -50%);
-  padding: 0; border: 0; border-radius: 6px; background: var(--purple); color: #fff; cursor: help; font: inherit;
-  display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-}
-.news-pin svg { width: 72%; height: 72%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.news-pin:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-.news-tip {
-  position: absolute; right: 0; top: calc(100% + 8px); width: max-content; max-width: min(320px, 78vw);
-  padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
-  box-shadow: var(--shadow); font-size: 14px; line-height: 1.35; text-align: left; white-space: normal;
-  opacity: 0; visibility: hidden; transition: opacity 0.12s; pointer-events: none; z-index: 5;
-}
-.news-pin:hover .news-tip, .news-pin:focus .news-tip { opacity: 1; visibility: visible; }
-@media (prefers-reduced-motion: reduce) { .news-tip { transition: none; } }
 .shot {
   border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);
   box-shadow: var(--shadow); background: var(--surface);
@@ -245,13 +227,7 @@ footer .fine { font-size: 13px; }
 .app-card .muted { font-size: 15px; margin: 2px 0 10px; }
 .app-card .headline { font-size: 18px; font-weight: 600; margin: 4px 0 12px; }
 .app-card .net { font-size: 19px; font-weight: 600; margin: 6px 0 0; color: var(--bad); }
-.table-wrap { overflow-x: auto; margin: 0 -6px 10px; }
 .table-wrap:focus-visible { outline: 2px solid var(--purple); }
-.early table { width: 100%; border-collapse: collapse; font-size: 16px; white-space: nowrap; }
-.early th { text-align: left; font-size: 14px; font-weight: 600; color: var(--text2); padding: 8px 10px; border-bottom: 1px solid var(--border); }
-.early td { padding: 9px 10px; color: var(--bad); }
-.early tbody tr:nth-child(odd) td { background: var(--row); }
-.early .num { text-align: right; }
 
 /* Trader profile: the live chart */
 .profile .key { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; padding: 0; margin: 0 0 4px; font-size: 15px; color: var(--text2); }
@@ -317,7 +293,6 @@ footer .fine { font-size: 13px; }
 .zoom button { position: fixed; top: 12px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; font-size: 26px; line-height: 1; cursor: pointer; background: #fff; color: #141a3c; }
 @media (min-width: 900px) { .zoom img { max-width: 100%; } }   /* phones: full size, scroll to read */
 .shot.fit { width: fit-content; max-width: 100%; }
-.early table { font-size: 17px; }
 .app-card .muted { font-size: 16px; }
 .app-card .headline { font-size: 19px; }
 @media (max-width: 560px) {
@@ -357,3 +332,83 @@ footer .fine { font-size: 13px; }
 
 /* item 167: the small Pro label beside a feature's tag (Backtest) */
 .pro-pill { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #fff; background: var(--purple); vertical-align: 1px; }
+
+/* ---- 2026-12-10 item 174: every table is real text, one size (16px cells, 14px headings and labels) ----
+   Wide screens: a normal table. Up to 860px wide: each row becomes a card of "label  value" lines (data-label),
+   so nothing is cut off and nothing scrolls sideways on a phone. */
+.table-wrap { overflow-x: auto; margin: 0 -6px 12px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
+.data-table th[scope="col"] { text-align: left; font-size: 14px; font-weight: 600; color: var(--text2); padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: bottom; }
+.data-table td, .data-table th[scope="row"] { padding: 9px 10px; text-align: left; font-weight: 400; vertical-align: middle; }
+.data-table tbody tr:nth-child(odd) > * { background: var(--row); }
+.data-table .num { text-align: right; }
+.data-table th.num { text-align: right; }
+.data-table .mid { text-align: center; }
+.data-table .nw { white-space: nowrap; }
+.data-table.bad td, .data-table.bad th[scope="row"] { color: var(--bad); }
+.data-table.good td, .data-table.good th[scope="row"] { color: var(--good); }
+.data-table td.num { white-space: nowrap; }
+.app-card .part + .muted { margin-top: 2px; }
+.app-card .table-wrap + .muted + .part { margin-top: 18px; }
+
+/* the scanner */
+.scanner .scan-meta { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 4px; font-size: 16px; }
+.scanner .rules { color: var(--purple); font-weight: 600; }
+.scanner .sweep { color: var(--text2); }
+.data-table.scan th[scope="row"] { font-weight: 600; }
+.data-table.scan .small-float { color: var(--purple); font-weight: 600; }
+.data-table.scan .none { color: var(--text2); }
+.data-table.scan .g { display: inline-block; min-width: 2em; text-align: center; font-weight: 700; }
+.data-table.scan .gA { color: var(--good); }
+.data-table.scan .risk { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.data-table.scan .rdot { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+.risk.low .rdot { background: var(--good); } .risk.medium .rdot { background: var(--okay); } .risk.high .rdot { background: var(--bad); }
+.data-table.scan .halt { white-space: nowrap; }
+
+/* a news icon sits in its own row; the made-up headline shows on hover, focus or tap */
+.news-pin {
+  position: relative; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 6px; vertical-align: middle;
+  background: var(--purple); color: #fff; cursor: help; font: inherit; display: inline-grid; place-items: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.news-pin svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.news-pin:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.news-tip {
+  position: absolute; right: 0; top: calc(100% + 8px); width: max-content; max-width: min(300px, 70vw);
+  padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  box-shadow: var(--shadow); font-size: 14px; font-weight: 400; line-height: 1.35; text-align: left; white-space: normal;
+  opacity: 0; visibility: hidden; transition: opacity 0.12s; pointer-events: none; z-index: 5;
+}
+.news-pin:hover .news-tip, .news-pin:focus .news-tip { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .news-tip { transition: none; } }
+.app-card.scanner .table-wrap { padding-bottom: 4px; }
+
+@media (max-width: 860px) {
+  .table-wrap { overflow: visible; margin: 0 0 12px; }
+  .data-table, .data-table tbody, .data-table tr, .data-table td, .data-table th[scope="row"] { display: block; width: auto; }
+  .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .data-table tbody { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .data-table tbody tr { border: 1px solid var(--border); border-radius: 10px; padding: 6px 12px; background: var(--surface); }
+  .data-table tbody tr:nth-child(odd) > * { background: none; }
+  .data-table td, .data-table th[scope="row"] {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: right;
+    padding: 6px 0; border-bottom: 1px solid var(--border); white-space: normal;
+  }
+  .data-table tr > :last-child { border-bottom: 0; }
+  .data-table td::before, .data-table th[scope="row"]::before {
+    content: attr(data-label); flex: none; text-align: left; font-size: 14px; font-weight: 600; color: var(--text2);
+  }
+  .data-table td.num, .data-table .mid { text-align: right; }
+  .data-table td > *:not(.news-pin) { min-width: 0; }
+  /* the scanner: the stock is the card's title, the other nine items three to a line */
+  .data-table.scan tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 10px; padding: 8px 12px 10px; }
+  .data-table.scan th[scope="row"] { grid-column: 1 / -1; font-size: 18px; justify-content: flex-start; padding: 2px 0 6px; }
+  .data-table.scan th[scope="row"]::before { content: none; }
+  .data-table.scan td { display: block; text-align: left; border-bottom: 0; padding: 4px 0; }
+  .data-table.scan td::before { display: block; }
+  .data-table.scan td.halt:empty { display: none; }
+  .data-table.scan td[data-label="Risk"] { grid-column: span 2; }
+  .data-table.scan .g { min-width: 0; text-align: left; }
+  .data-table.scan .news-tip { right: auto; left: 0; }
+  .data-table.scan td:nth-child(3n + 1) .news-tip { left: auto; right: 0; }
+}

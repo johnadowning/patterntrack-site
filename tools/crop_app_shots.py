@@ -16,10 +16,13 @@ P = 'scale1.5-'
 crops = {
     # Scan types, then the list (the status box with this computer's sign-in line is left out)
     'scanner': ('scanner-site', [(295, 0, 1610, 240), (295, 415, 1610, 680)], None),
-    # the replay window: title, candles, buys / sells / stop, and where it stopped
-    'replay': ('paper-replay-partial-laptop-end', [(0, 0, 1590, 730)], None),
-    'ai': ('pattern-ai-laptop', [(300, 110, 1580, 690)], None),
-    'cloud': ('settings-cloud-on-laptop', [(300, 215, 940, 720)], None),
+    # item 164: the replay still is no longer cropped from the app: it is the demo clip's DEMO trade, made by the app
+    # folder's tools/replay_clip.py with STILLS=1 (replay-light.png, replay-dark.png)
+    'ai': ('pattern-ai-laptop', [(300, 110, 1580, 812)], None),   # item 164: the ten questions, the answer and the box
+    # item 164: the account card, then the Cloud sync card's heading, switch, Synced and Sync now (its long paragraph
+    # and the Dropbox lines under it are left out)
+    'cloud': ('settings-cloud-on-laptop', [(300, 215, 940, 310), (300, 540, 940, 58), (300, 708, 940, 150),
+                                           (300, 910, 940, 22)], None),
     'habits': ('performance-tight-half', [(140, 422, 1092, 862)], None),
     # the whole window, light and dark, for the dark mode section (side by side, so made smaller)
     'darkmode': ('overview-cloud-on-laptop', [None], 1280),
@@ -27,8 +30,9 @@ crops = {
 for mode in ('light', 'dark'):
     for name, (shot, parts, width) in crops.items():
         im = QImage(f'{src}/{P}{mode}-{shot}.png')
-        if im.isNull():
-            sys.exit(f'missing shot: {P}{mode}-{shot}.png')
+        if im.isNull():                    # item 164: only the pictures whose shots are in the folder are remade
+            print('skipped (no shot):', f'{P}{mode}-{shot}.png')
+            continue
         pieces = [im if p is None else im.copy(QRect(*p)) for p in parts]
         w = max(p.width() for p in pieces); h = sum(p.height() for p in pieces)
         canvas = QImage(w, h, QImage.Format.Format_RGB32); canvas.fill(pieces[-1].pixel(5, pieces[-1].height() - 5))

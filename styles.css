@@ -252,16 +252,17 @@ footer .fine { font-size: 13px; }
 .radar .pt { stroke: var(--surface); stroke-width: 3; cursor: pointer; outline: none; }
 .radar .pt.strong { fill: var(--strong); } .radar .pt.okay { fill: var(--okay); } .radar .pt.work { fill: var(--work); }
 .radar .pt:hover, .radar .pt:focus-visible, .radar .pt.on { stroke: var(--text); }
+/* item 164: the Trader profile hover box sits in its own reserved space under the chart, never over it */
 .tip {
-  position: absolute; z-index: 3; max-width: 290px; pointer-events: none;
+  position: static; max-width: 560px; min-height: 6.2em; margin: 10px auto 0;
   background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(20, 26, 60, 0.18); padding: 10px 12px; font-size: 14px; line-height: 1.45;
+  padding: 10px 12px; font-size: 14px; line-height: 1.45;
 }
 .tip strong { display: block; font-size: 15px; }
-.tip .band { font-weight: 600; }
+.tip .band { font-weight: 700; }
 .tip .band.strong { color: var(--strong); } .tip .band.okay { color: var(--okay); } .tip .band.work { color: var(--work); }
 .tip span { display: block; color: var(--text2); }
-.tip[hidden] { display: none; }
+.tip[hidden] { display: block; visibility: hidden; }
 
 /* Check this trade: three cards side by side, stacked on phones */
 .checks { display: grid; gap: 18px; grid-template-columns: 1fr; }

@@ -117,17 +117,24 @@
 
   // ---- Trader profile: a live radar chart (test data), coloured like the app: Strong / Okay / Work on this.
   // Hover over a dot (tap on a phone, or Tab to it) for the details, as in the app's pop-up.
+  // Item 164: the hover box is the app's short one: name, score (and lifetime), what it means (with the trade count),
+  // and one way to improve. [name, this month, lifetime, trades, meaning, way to improve]
   var TRAITS = [
-    ['Discipline', 74, 68, 42, 'The share of trades with no rule breaks.'],
-    ['Entry timing', 58, 55, 36, 'The share of Entry coach ratings that are Good entry.'],
-    ['Patience', 47, 52, 36, 'The share of rated trades that were not chases.'],
-    ['Risk control', 86, 80, 42, 'The share of trades sized within your Max risk per trade.'],
-    ['Loss control', 79, 71, 16, 'The share of losing trades closed at or before the stop. A loss that gapped past the stop counts as bad luck, not a broken stop.'],
-    ['Composure', 53, 49, 42, 'The share of trades not taken within 10 minutes of a loss or during a cool-down warning.'],
-    ['Win rate', 62, 57, 42, 'The share of completed trades that made money.'],
-    ['Reward to risk', 66, 61, 42, 'Average winner compared with average loser: 1 to 1 scores 50, 2 to 1 scores 67, 3 to 1 scores 75.'],
-    ['Consistency', 44, 47, 14, 'Half the share of green days, half how steady your daily results are.']
+    ['Discipline', 74, 68, 42, 'Trades with no rule breaks.', 'To improve: check your rules before every entry.'],
+    ['Entry timing', 58, 55, 36, 'Entries the Entry coach rated Good.', 'To improve: wait for a pullback or a flat base, not a spike.'],
+    ['Patience', 47, 52, 36, 'Trades that were not chases.', 'To improve: skip a stock that already ran; wait for the next setup.'],
+    ['Risk control', 86, 80, 42, 'Trades sized within your max risk.', 'To improve: size every trade from your stop.'],
+    ['Loss control', 79, 71, 16, 'Losses closed at or before your stop.', 'To improve: place a stop order as soon as you buy.'],
+    ['Composure', 53, 49, 42, 'Trades not taken right after a loss.', 'To improve: take a 10-minute break after a loss.'],
+    ['Win rate', 62, 57, 42, 'Trades that made money.', 'To improve: take only your best setup.'],
+    ['Reward to risk', 66, 61, 42, 'Your average win compared with your average loss.', 'To improve: hold winners to your target; cut losers at your stop.'],
+    ['Consistency', 44, 47, 14, 'Green days, and how steady your daily results are.', 'To improve: keep your size the same every day.']
   ];
+  // 'Avg 1.9 to 1' from the Reward to risk score, as the app (score = ratio / (1 + ratio) x 100)
+  function ratioText(score) {
+    if (score >= 99.95) return 'Avg 99 to 1';
+    return 'Avg ' + (score / (100 - score)).toFixed(1).replace(/\.0$/, '') + ' to 1';
+  }
   function band(score) { return score >= 70 ? ['strong', 'Strong'] : score >= 50 ? ['okay', 'Okay'] : ['work', 'Work on this']; }
   var SVG = 'http://www.w3.org/2000/svg', tip = null, pinned = null;
 
@@ -145,23 +152,20 @@
   function showTip(dot, box) {
     var t = TRAITS[+dot.getAttribute('data-i')], b = band(t[1]);
     tip.innerHTML = '';
-    var head = document.createElement('strong');
-    head.textContent = t[0] + ' · ' + t[1] + ' this month, ' + t[2] + ' lifetime';
-    var tone = document.createElement('div');
-    tone.className = 'band ' + b[0]; tone.textContent = b[1];
-    var based = document.createElement('span');
-    based.textContent = 'Based on ' + t[3] + ' trades';
-    var how = document.createElement('span');
-    how.textContent = t[4];
-    tip.appendChild(head); tip.appendChild(tone); tip.appendChild(based); tip.appendChild(how);
+    var head = document.createElement('strong');      // 'Discipline · score 74 · Lifetime: 68'
+    head.appendChild(document.createTextNode(t[0] + ' · ' + (t[0] === 'Reward to risk' ? ratioText(t[1]) + ' · ' : '')));
+    var score = document.createElement('b');
+    score.className = 'band ' + b[0]; score.textContent = 'score ' + t[1];
+    head.appendChild(score);
+    head.appendChild(document.createTextNode(' · Lifetime: ' + t[2]));
+    var meaning = document.createElement('span');
+    meaning.textContent = t[4] + ' (' + t[3] + ' trades)';
+    var improve = document.createElement('span');
+    improve.textContent = t[5];
+    tip.appendChild(head); tip.appendChild(meaning); tip.appendChild(improve);
     tip.hidden = false;
-    var r = dot.getBoundingClientRect(), outer = box.getBoundingClientRect();
-    var x = r.left + r.width / 2 - outer.left, y = r.top - outer.top;
-    var w = tip.offsetWidth, h = tip.offsetHeight;
-    var left = Math.max(0, Math.min(outer.width - w, x - w / 2));
-    var top = y - h - 12;
-    if (top < 0) top = y + r.height + 12;           // no room above: below the dot
-    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+    // Item 164: the box has its own space under the chart (the chart fills its card, so there is no room beside it):
+    // it never covers the chart or its names, and nothing on the page moves when it appears.
   }
 
   function drawRadar() {

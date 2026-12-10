@@ -3,7 +3,7 @@
 *Built 2026-12-08 late night on the home PC. Tag `pre-website` is on the PatternTrack app repo (compass-pro), at the
 commit before this job; this repo is new.*
 
-Plain HTML and CSS, no build step, no tracking, no cookies. Hosted on GitHub Pages from `main` (folder `/`).
+Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: affiliate links may set one). Hosted on GitHub Pages from `main` (folder `/`).
 
 | File | What it is |
 |---|---|
@@ -20,6 +20,52 @@ Plain HTML and CSS, no build step, no tracking, no cookies. Hosted on GitHub Pag
 | `CNAME` | `patterntrackpro.com`, so GitHub Pages serves the site there. **Never delete it** (`tools/check_site.py` checks it) |
 | `tools/check_site.py` | Run before every push: CNAME right, replay clip files under 3 MB, no keys or secrets |
 | `images/replay-demo.*` | The Trade replay demo clip (MP4 + WebM) and its poster (JPEG), made-up trade on DEMO |
+
+## 2026-12-09 item 164 (tag `pre-164` in this repo and the app repo)
+
+**John to do (click by click):**
+1. **Waitlist daily email (9 PM Mountain):** follow `supabase/WAITLIST-DIGEST-STEPS.md`. In short: deploy the
+   `waitlist-digest` function (Verify JWT off), add two secrets in Supabase > Project Settings > Edge Functions >
+   Secrets (`DIGEST_KEY`, any long random text you make up; `RESEND_API_KEY` is already there), then Supabase > SQL
+   Editor > paste `supabase/waitlist-digest.sql`, replace `PASTE-YOUR-DIGEST-KEY-HERE` with the same DIGEST_KEY, Run.
+   It sends one email to john@patterntrackpro.com from noreply@patterntrackpro.com listing the new sign-ups (email and
+   time) and the total, only on days with new sign-ups. The job runs at 03:00 and 04:00 UTC and the function sends
+   only in the 9 PM Denver hour, once per Denver date, so it is right in both MST and MDT. The first email lists
+   everyone so far (a commented line in the SQL starts from new sign-ups only).
+2. **Have a lawyer review** `terms.html` and `privacy.html` (the page source starts with "Draft for lawyer review.").
+3. **Make support@patterntrackpro.com real** if it is not yet (a mailbox or a forward to your own inbox): the
+   footer, Privacy, Terms, Not financial advice and the waitlist welcome email's reply-to now use it.
+
+**What changed:**
+- **Tight stops picture:** columns Date, Stock, Bought at, First stop, Stopped at, Ran to / Fell to, Cost you / Saved
+  you; Cost you: BIAF "Missed $85.00 on the run"; Saved you: SMX $11.00 and KZIA $60.00; each stock in one table only;
+  "Net: cost you $14.00" (85 - 71).
+- **Trader profile chart:** the hover box is the app's short one (name · score · Lifetime, what it means with the trade
+  count, one way to improve; Reward to risk "Avg 1.9 to 1 · score 66"). It sits in its own space under the chart, so
+  it never covers the chart or its names, and nothing moves when it opens. Checked at 1440 and 375 px.
+- **Scanner picture:** made again from the app: no stock has news, so none is an A ("No news, so B at best."); the text
+  says an A needs a news catalyst.
+- **"Watch your trade again" still:** now the demo clip's DEMO trade at the end of its replay, light and dark (made by the
+  app's `tools/replay_clip.py` with `STILLS=1`); the "Second-by-second data not available" note is gone.
+- **Top clip** made again: "5m best $6.27 · left $110", "15m best $6.61 · left $178", orange dotted lines, a "Left on the
+  table" legend item. MP4 0.48 MB, WebM 0.52 MB, poster 0.20 MB.
+- **Pattern AI picture:** the ten one-click questions; the answer to "Am I cutting my winners too early?" (51 of 84
+  winners, 61%), ending "Not financial advice."
+- **Cloud sync:** "Sign in with your email to sync your journal across computers."; the picture no longer shows the
+  Dropbox lines (cropped out).
+- **support@patterntrackpro.com everywhere** (footer, Privacy, Terms, Not financial advice, the welcome email's
+  reply-to). The digest itself goes to john@ (your inbox), never shown to visitors.
+- **Terms section 8 Fees:** 14-day free trial, charged on day 15 unless cancelled; reminder email before it ends;
+  renews monthly or yearly; cancel anytime by emailing support (stops the next renewal, paid features to the end of
+  the period); refunds: email within 7 days of a forgotten charge, full refund if the paid features were barely used,
+  otherwise none except where the law requires.
+- **Privacy:** Stripe handles payments, PatternTrack never sees or stores the full card number; affiliate links may set
+  one cookie for referral credit; "no cookies" wording fixed (light/dark is kept in local storage, not a cookie).
+- `tools/crop_app_shots.py`: the replay is no longer cropped from the app; a missing shot is skipped, not an error.
+
+**Choices (rule 7):** "Cancel in the app" was left out of the Terms (there is no cancel button yet); the refund rule
+is the simplest fair one ("barely used" within 7 days). Screenshots: `screenshots/item164-before` / `-after` (index,
+privacy, terms at 375 / 768 / 1440 / 2560, light and dark). `tools/check_site.py` OK.
 
 ## 2026-12-09 item 163 (tag `pre-163` in this repo and the app repo)
 
@@ -210,7 +256,7 @@ Screenshots: `screenshots/site-refresh-before` and `screenshots/site-refresh-aft
   (Tight stops cost you), Live scanner, Check this trade, Trade replay, Pattern AI, Cloud sync. Brokers: one-click
   connect (Schwab, Webull, Interactive Brokers, E*TRADE, TradeStation, Tastytrade, Tradier, Alpaca, "rolling out
   broker by broker") and import a file (31 names, the app's list). A second waitlist box at the bottom. Footer:
-  Privacy, Terms, Not financial advice, john@patterntrackpro.com, "© 2026 PatternTrack LLC · [Northwest address]",
+  Privacy, Terms, Not financial advice, support@patterntrackpro.com (item 164), "© 2026 PatternTrack LLC · [Northwest address]",
   a one-line not-advice note.
 - **Screenshots are test data only:** taken with the app's own screenshot tool (`tools/qt_screenshots.py`, a
   temporary journal of made-up trades, demo email trader@example.com, demo server address). Cropped so nothing from

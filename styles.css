@@ -353,10 +353,8 @@ footer .fine { font-size: 13px; }
 
 /* the scanner */
 .scanner .scan-meta { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 4px; font-size: 16px; }
-.scanner .rules { color: var(--purple); font-weight: 600; }
 .scanner .sweep { color: var(--text2); }
 .data-table.scan th[scope="row"] { font-weight: 600; }
-.data-table.scan .small-float { color: var(--purple); font-weight: 600; }
 .data-table.scan .none { color: var(--text2); }
 .data-table.scan .g { display: inline-block; min-width: 2em; text-align: center; font-weight: 700; }
 .data-table.scan .gA { color: var(--good); }

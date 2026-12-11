@@ -23,6 +23,31 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `images/og-image.png` | The link-preview picture (1200 x 630), made by `tools/make_preview.py` from `tools/og_image.html` (item 174) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
+## 2026-12-11 item 177: a plain scanner description, no broker-specific notes
+
+**John to do:** nothing.
+
+1. **Scanner section** (`index.html`, "Find the stocks that are moving"): now a plain description: the scanner sweeps
+   every common stock and shows the stocks that are moving, biggest gain first; each gets a plain risk light, a grade
+   with the reason written out, and its news (grades are a starting point, never a signal to trade). Gone: the timing
+   (every 15 to 30 seconds), the Premarket and Open rules with their numbers, "stocks found premarket stay on the list"
+   and "a stock that passes is never hidden".
+2. **Scanner table:** the purple "Open rules: $1-$20, up 10%+, Rel Vol 5x+, float under 20M" line above it is gone
+   (Market sweep time kept), and so is "Float under 10M in purple" (those floats are plain now). Same twelve made-up
+   stocks and numbers. `styles.css` lost the two unused rules (`.rules`, `.small-float`).
+3. **Broker notes taken off:** "Only Schwab trades have saved stop orders; Webull trades are not checked." (Tight
+   stops); the Privacy Policy's "For Interactive Brokers, the Flex token you paste..." is now general: "If your broker
+   instead gives you a token to paste into PatternTrack, it stays on your computer and is sent only to that broker."
+   (Last updated: December 11, 2026). The Overview and dark mode pictures said "Connect to Schwab to see open P/L.":
+   remade without it (the app's `tools/qt_screenshots.py` with `SITE_SAMPLE=1` runs the app through a small wrapper
+   that leaves that note off; the app itself is unchanged). **Choice:** the Brokers section's list of broker names
+   stays: it says which brokers PatternTrack reads, it is not a note about one broker.
+4. Pictures remade offscreen (no window opened), test data only, made-up STUV: see `tools/crop_app_shots.py`'s header
+   (offscreen with a 2560 x 1440 virtual screen and the Windows fonts). The scanner crop is gone from that file: the
+   site's scanner is the HTML table, and the app's scanner shot shows the rules line.
+5. The app test `tests/test_item177_site.py` scans every page here for the timings, rule numbers and broker notes.
+6. Screenshots: `screenshots/item177-after` (375 and 1440, light and dark).
+
 ## 2026-12-10 item 176: made-up tickers only (tag `pre-176` in this repo)
 
 **John to do:** nothing.

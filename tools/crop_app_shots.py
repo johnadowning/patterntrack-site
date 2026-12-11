@@ -1,10 +1,14 @@
 # Crop the app screenshots for the site: py -3.13 tools/crop_app_shots.py <folder of app shots> images
 # The shots come from the app folder (test data only, at 150% so the words are big and sharp):
 #   SITE_SAMPLE=1 EXPERIENCED=1 SCALES=1.5 NO_100=1 \
-#   ONLY=scanner-site,paper-replay-partial-laptop-end,pattern-ai-laptop,settings-cloud-on-laptop,overview-cloud-on-laptop \
+#   ONLY=paper-replay-partial-laptop-end,pattern-ai-laptop,settings-cloud-on-laptop,overview-cloud-on-laptop \
 #   py -3.13 tools/qt_screenshots.py <folder>
 # (item 176: SITE_SAMPLE=1 EXPERIENCED=1 SCALES=1.5 ONLY=overview-full,overview-cloud-on-laptop, without NO_100, for the
 # Overview and dark mode pictures)
+# Item 177: SITE_SAMPLE=1 leaves Overview's 'Connect to Schwab to see open P/L.' off (no broker notes on the site). Never
+# open a window: QT_QPA_PLATFORM='offscreen:configfile=<json with one 2560 x 1440 screen>' (a relative path: the colon
+# of C: breaks the platform string) and QT_QPA_FONTDIR=C:/Windows/Fonts; the default offscreen screen is small, so
+# the sidebar would show icons only.
 # Each crop is (x, y, width, height) in the shot's own pixels; several crops are stacked. Nothing is scaled down
 # except the dark mode pair and the top Overview picture, so the words stay as sharp as in the app.
 # Item 176: the top Overview picture is made here again, from the 100% shot overview-full (add overview-full to ONLY and
@@ -17,9 +21,8 @@ app = QGuiApplication(sys.argv)
 src, out = sys.argv[1], sys.argv[2]
 P = 'scale1.5-'
 crops = {
-    # item 169: the one scanner: the buttons with the rules label and Market sweep, then the list (the status box with
-    # this computer's sign-in line is left out)
-    'scanner': ('scanner-site', [(295, 0, 1610, 200), (295, 375, 1610, 650)], None),
+    # item 177: no scanner picture any more: the scanner is an HTML table in index.html (item 174), and the app's shot
+    # shows the rules line with its numbers, which the site leaves out (John: a plain description, no rule numbers)
     # item 164: the replay still is no longer cropped from the app: it is the demo clip's DEMO trade, made by the app
     # folder's tools/replay_clip.py with STILLS=1 (replay-light.png, replay-dark.png)
     'ai': ('pattern-ai-laptop', [(300, 110, 1580, 812)], None),   # item 164: the ten questions, the answer and the box
@@ -40,7 +43,7 @@ crops = {
 # Item 169: the app now draws its own news icon in the News column; the site puts its news pin (index.html, .news-pin,
 # the made-up headline on hover) over each A stock's icon. Blanked: the corner clock (this computer's own time, which
 # would not match the ET sweep time). (x0, y0, x1, y1, the x whose colour fills each line) in the shot's own pixels.
-blank = {'scanner': [(1480, 10, 1910, 95, 1450)]}
+blank = {}   # item 177: (the scanner crop, the only one with a blanked box, is gone)
 for mode in ('light', 'dark'):
     for name, (shot, parts, width, *prefix) in crops.items():
         prefix = prefix[0] if prefix else P    # item 176: the Overview picture is from the 100% shot (no prefix)

@@ -3,9 +3,12 @@
 #   SITE_SAMPLE=1 EXPERIENCED=1 TIGHT_SAMPLE=1 SCALES=1.5 NO_100=1 \
 #   ONLY=scanner-site,paper-replay-partial-laptop-end,pattern-ai-laptop,settings-cloud-on-laptop,performance-tight-half,overview-cloud-on-laptop \
 #   py -3.13 tools/qt_screenshots.py <folder>
+# (item 176: SITE_SAMPLE=1 EXPERIENCED=1 SCALES=1.5 ONLY=overview-full,overview-cloud-on-laptop, without NO_100, for the
+# Overview and dark mode pictures)
 # Each crop is (x, y, width, height) in the shot's own pixels; several crops are stacked. Nothing is scaled down
-# except the dark mode pair, so the words stay as sharp as in the app. The top Overview picture is kept as it was
-# (item 4 of the 2026-12-09 refresh): it is not made here.
+# except the dark mode pair and the top Overview picture, so the words stay as sharp as in the app.
+# Item 176: the top Overview picture is made here again, from the 100% shot overview-full (add overview-full to ONLY and
+# leave out NO_100=1); its open position is the made-up STUV (it was APUS, a real listed stock).
 import sys
 from PySide6.QtGui import QImage, QPainter, QGuiApplication
 from PySide6.QtCore import Qt, QRect
@@ -30,16 +33,19 @@ crops = {
     # item 167: Backtest (Pro) on the app's made-up sample (BKTA to BKTK): the rules card, then the results with the
     # running P/L line (shot: BACKTEST_SAMPLE=1 SCALES=1.5 NO_100=1 ONLY=backtest-site)
     'backtest': ('backtest-site', [(137, 448, 1091, 542), (137, 1012, 1091, 614)], None),
+    # item 176: the top Overview picture: the 100% full-width shot down to the Today card, made 1600 wide
+    'overview': ('overview-full', [(0, 0, 2560, 650)], 1600, ''),
 }
 # Item 169: the app now draws its own news icon in the News column; the site puts its news pin (index.html, .news-pin,
 # the made-up headline on hover) over each A stock's icon. Blanked: the corner clock (this computer's own time, which
 # would not match the ET sweep time). (x0, y0, x1, y1, the x whose colour fills each line) in the shot's own pixels.
 blank = {'scanner': [(1480, 10, 1910, 95, 1450)]}
 for mode in ('light', 'dark'):
-    for name, (shot, parts, width) in crops.items():
-        im = QImage(f'{src}/{P}{mode}-{shot}.png')
+    for name, (shot, parts, width, *prefix) in crops.items():
+        prefix = prefix[0] if prefix else P    # item 176: the Overview picture is from the 100% shot (no prefix)
+        im = QImage(f'{src}/{prefix}{mode}-{shot}.png')
         if im.isNull():                    # item 164: only the pictures whose shots are in the folder are remade
-            print('skipped (no shot):', f'{P}{mode}-{shot}.png')
+            print('skipped (no shot):', f'{prefix}{mode}-{shot}.png')
             continue
         for x0, y0, x1, y1, fill_x in blank.get(name, ()):
             for y in range(y0, y1):

@@ -23,6 +23,31 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `images/og-image.png` | The link-preview picture (1200 x 630), made by `tools/make_preview.py` from `tools/og_image.html` (item 174) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
+## 2026-12-10 item 176: made-up tickers only (tag `pre-176` in this repo)
+
+**John to do:** nothing.
+
+Every picture in `images/` and every page (index, privacy, terms, disclaimer, 404, `script.js`, alt text) was checked
+for real tickers against Nasdaq's symbol directory (nasdaqlisted.txt and otherlisted.txt, read 2026-12-10).
+
+1. **Overview picture** (`images/overview-light.png` / `-dark.png`, top of the home page) said "1 open position: APUS";
+   APUS is a real listed stock. The app's screenshot data (`tools/qt_screenshots.py`, also `tools/page_screenshots.py`)
+   now opens the position on the made-up **STUV**, and the picture was remade: now 1600 x 406 (it ends under the Today
+   card; the old one was 1600 x 494 and also showed an 'Experienced mode earned' card, which this shot leaves
+   out). `index.html` has the new height.
+2. **Dark mode pair** (`images/darkmode-light.png` / `-dark.png`) showed the same APUS line: remade with STUV.
+3. **Scanner table** (`index.html`): **KLMN** is a real listed ETF (Invesco MSCI North America Climate ETF), so that
+   row is now the made-up **GHIJ** (every number the same). The app's `tools/site_sample.py` has GHIJ too.
+4. Checked and fine (not listed): ABCD, BCDE, CDEF, EFGH, FGHI, HIJK, JKLM, LMNO, MNOP, NOPQ, QRST, RSTU, TUVW, WXYZ,
+   DEMO (replay clip, poster and pictures). The Backtest, Pattern AI, cloud and og-image pictures show no tickers. The
+   app's Backtest sample (BKTA to BKTK) skips BKTI, which is real (BK Technologies).
+5. The app test `tests/test_item176_site_tickers.py` checks that the site's sample data uses only made-up tickers.
+6. `tools/crop_app_shots.py` makes the Overview picture again (from the 100% `overview-full` shot): from the app
+   folder `SITE_SAMPLE=1 EXPERIENCED=1 SCALES=1.5 ONLY=overview-full,overview-cloud-on-laptop py -3.13
+   tools/qt_screenshots.py <folder>`, then `py -3.13 tools/crop_app_shots.py <folder> images` here.
+7. Not changed: old before/after page shots in `screenshots/` (records of earlier items, not linked from any page)
+   still show APUS and KLMN. Screenshots of this change: `screenshots/item176-after` (375 and 1440, light and dark).
+
 ## 2026-12-10 item 174: tables as text on phones, news icons in their rows, link preview (tag `pre-174` in this repo)
 
 **John to do:** nothing required. Link previews are cached by iMessage, Facebook, X, Slack and LinkedIn: an old preview
@@ -483,4 +508,4 @@ Fill in `[Northwest address]` (above) and have the legal pages reviewed.
 
 From the app folder (test data only): `SITE_SAMPLE=1 EXPERIENCED=1 TIGHT_SAMPLE=1 SCALES=1.5 NO_100=1 ONLY=scanner-site,paper-replay-partial-laptop-end,pattern-ai-laptop,settings-cloud-on-laptop,performance-tight-half,overview-cloud-on-laptop py -3.13 tools/qt_screenshots.py <folder>`,
 then `py -3.13 tools/crop_app_shots.py <folder> images` here (the crop boxes are in that file). The top Overview
-picture is not remade (kept as it was).
+picture and the dark mode pair: see item 176 (add `overview-full` and leave out `NO_100=1`).

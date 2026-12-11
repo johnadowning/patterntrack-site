@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>PatternTrack</title>
+<meta name="description" content="Your broker sign-in is finished. Go back to PatternTrack.">
+<!-- item 179: the page the broker sign-in comes back to (https://patterntrackpro.com/connected.html?result=<word>).
+     Only four words are read: connected, denied, failed, expired. Nothing from the address is ever put on the page:
+     the script only picks one of the messages already written below. No other script, no analytics. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PatternTrack">
+<meta property="og:title" content="PatternTrack">
+<meta property="og:description" content="Your broker sign-in is finished. Go back to PatternTrack.">
+<meta property="og:url" content="https://patterntrackpro.com/connected.html">
+<meta property="og:image" content="https://patterntrackpro.com/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PatternTrack: Prove your edge. The trading journal that shows what your habits cost you.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PatternTrack">
+<meta name="twitter:description" content="Your broker sign-in is finished. Go back to PatternTrack.">
+<meta name="twitter:image" content="https://patterntrackpro.com/images/og-image.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+<script>
+  (function () {
+    var t = new URLSearchParams(location.search).get('theme');
+    try { t = t || localStorage.getItem('theme'); } catch (e) {}
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="PatternTrack home">
+      <img src="images/logo.png" alt="" width="64" height="64">
+      <span class="name"><span class="p">Pattern</span><span class="t">Track</span></span>
+    </a>
+  </div>
+</header>
+<main class="connected">
+  <div class="wrap">
+    <img class="logo" src="images/logo.png" alt="PatternTrack logo" width="88" height="88">
+
+    <div class="result" data-result="none">
+      <h1>Go back to <span class="t">PatternTrack</span>.</h1>
+      <p>You can close this window and go back to PatternTrack.</p>
+    </div>
+
+    <div class="result" data-result="connected" hidden>
+      <h1>PatternTrack is connected, read-only.</h1>
+      <p>You can close this window and go back to PatternTrack.</p>
+    </div>
+
+    <div class="result" data-result="denied" hidden>
+      <h1>Nothing was connected.</h1>
+      <p>You said no at your broker, so nothing was connected.</p>
+      <p>If you want to connect, click Connect again in PatternTrack.</p>
+    </div>
+
+    <div class="result" data-result="failed" hidden>
+      <h1>Something went wrong.</h1>
+      <p>Nothing was connected. Please try again from PatternTrack.</p>
+    </div>
+
+    <div class="result" data-result="expired" hidden>
+      <h1>The sign-in link expired.</h1>
+      <p>Nothing was connected. Please start again from PatternTrack.</p>
+    </div>
+
+    <p class="fine">PatternTrack only reads your trades. It never places, changes or cancels an order.</p>
+  </div>
+</main>
+<script>
+  // item 179: show the one message for ?result=; any other word (or none) keeps "Go back to PatternTrack".
+  (function () {
+    var ALLOWED = ['connected', 'denied', 'failed', 'expired'];
+    var word = null;
+    try { word = new URLSearchParams(location.search).get('result'); } catch (e) {}
+    if (ALLOWED.indexOf(word) < 0) return;
+    var all = document.querySelectorAll('.connected .result');
+    for (var i = 0; i < all.length; i++) all[i].hidden = all[i].getAttribute('data-result') !== word;
+  })();
+</script>
+</body>
+</html>

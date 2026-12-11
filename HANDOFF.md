@@ -10,6 +10,7 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `index.html` | Home: "Prove your edge." headline, waitlist box (top and bottom), 6 features with app screenshots, brokers, footer |
 | `privacy.html`, `terms.html`, `disclaimer.html` | Privacy Policy, Terms of Service, Not financial advice (**DRAFTS, see below**) |
 | `404.html` | Page not found |
+| `connected.html` | Where the broker sign-in comes back to (`?result=connected|denied|failed|expired`), not in search engines (item 179) |
 | `styles.css` | All styling. Brand: two-tone PatternTrack (Pattern ink `#141a3c` / white in dark, Track `#9b6bff`) |
 | `script.js` | Light / dark button (kept in the visitor's browser only), waitlist form, tap a screenshot to open it full size |
 | `config.js` | The waitlist function's address (not a key) |
@@ -22,6 +23,25 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `images/replay-demo.*` | The Trade replay demo clip (MP4 + WebM) and its poster (JPEG), made-up trade on DEMO |
 | `images/og-image.png` | The link-preview picture (1200 x 630), made by `tools/make_preview.py` from `tools/og_image.html` (item 174) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
+
+## 2026-12-11 item 179: grade A is blue, a grade note, and connected.html
+
+**John to do:** nothing.
+
+1. **Scanner demo grades** (`styles.css`): A is a calm blue (`--grade-a`: `#2563eb` light, `#7aa7ff` dark; was the
+   green `--good`), B the normal text colour, C grey, Avoid red (not in the demo). Under the table, in bold: "Grades
+   describe the setup, not a signal to buy." The app's scanner colours were changed in the app at the same time.
+2. **`connected.html`**: the page PatternTrack's broker sign-in comes back to,
+   `https://patterntrackpro.com/connected.html?result=<word>`. Four messages already written in the page (connected,
+   read-only / you said no / something went wrong / the link expired, each "nothing was connected" and what to do in
+   PatternTrack); a tiny inline script shows one of them only when the word is exactly connected, denied, failed or
+   expired. Anything else, or no word, or no JavaScript: "Go back to PatternTrack." Nothing from the address is ever
+   put on the page. No other script, no analytics, `noindex, nofollow`, no referrer sent. Logo, header and light / dark
+   like the rest of the site (same saved choice; no theme button). Relative links so it also opens from the folder.
+3. `tools/site_shots.py` takes `QUERIES=result=connected,result=denied,...` for one set of shots per address.
+4. The app test `tests/test_item179_site.py` checks the page (four messages, whitelist, no echo, no outside script,
+   noindex, logo, CNAME) and that A's colour is not green in light or dark. Screenshots (375 and 1440, light and dark,
+   each result + the scanner demo) are in the app folder's `screenshots/item179-site`.
 
 ## 2026-12-11 item 178: a believable demo, one set of dates, Pattern AI as text
 

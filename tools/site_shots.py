@@ -1,5 +1,6 @@
 # Whole-page screenshots of the site with headless Edge, at 375 / 768 / 1440 / 2560 px, light and dark.
 #   py -3.13 tools/site_shots.py screenshots/<job>-after   [PAGES=index,privacy]  [WIDTHS=375,1440]
+#   [QUERIES=result=connected,result=denied]  (item 179: one set of shots per query, named <page>-<value>-<width>-<theme>)
 # Edge draws a tall window; the empty space under the footer is trimmed off with Qt (no extra installs).
 import os, subprocess, sys, tempfile, pathlib
 from PySide6.QtGui import QImage, QGuiApplication
@@ -44,12 +45,14 @@ def wait_for(path, seconds=90):
 
 
 height = int(os.environ.get('HEIGHT', 14000))
-for page in pages:
+queries = [q for q in os.environ.get('QUERIES', '').split(',') if q] or ['']
+for page, query in [(p, q) for p in pages for q in queries]:
     for theme in ('light', 'dark'):
         for w in widths:
-            target = out / f'{page}-{w}-{theme}.png'
+            tag = f"-{query.split('=')[-1]}" if query else ''
+            target = out / f'{page}{tag}-{w}-{theme}.png'
             target.unlink(missing_ok=True)
-            url = (site / f'{page}.html').as_uri() + f'?theme={theme}&shot=1'
+            url = (site / f'{page}.html').as_uri() + f'?theme={theme}&shot=1' + (f'&{query}' if query else '')
             if w < MIN_WINDOW:       # a phone: the page in a frame exactly w wide, so it lays out as on the phone
                 frame = pathlib.Path(profile) / f'frame-{w}.html'
                 frame.write_text(f'<!DOCTYPE html><html><body style="margin:0;background:#fff">'

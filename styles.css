@@ -20,6 +20,7 @@
   --shadow: 0 10px 30px rgba(20, 26, 60, 0.08);
   --radius: 14px;
   --pattern: var(--ink);
+  --grade-a: #2563eb;   /* item 179: grade A is a calm blue, never green (a grade is not a buy signal) */
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -39,6 +40,7 @@
   --cut-border: #b7791f;
   --cut-ink: #fcd9a6;
   --row: #182038;
+  --grade-a: #7aa7ff;
   color-scheme: dark;
 }
 
@@ -357,7 +359,13 @@ footer .fine { font-size: 13px; }
 .data-table.scan th[scope="row"] { font-weight: 600; }
 .data-table.scan .none { color: var(--text2); }
 .data-table.scan .g { display: inline-block; min-width: 2em; text-align: center; font-weight: 700; }
-.data-table.scan .gA { color: var(--good); }
+/* item 179: A blue (not green: grades describe the setup, they are not a signal to buy), B the normal text colour,
+   C grey, Avoid red */
+.data-table.scan .gA { color: var(--grade-a); }
+.data-table.scan .gB { color: var(--text); }
+.data-table.scan .gC { color: var(--text2); }
+.data-table.scan .gAvoid { color: var(--bad); }
+.scanner .grade-note { margin-top: 2px; font-weight: 600; color: var(--text); }
 .data-table.scan .risk { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .data-table.scan .rdot { width: 11px; height: 11px; border-radius: 50%; flex: none; }
 .risk.low .rdot { background: var(--good); } .risk.medium .rdot { background: var(--okay); } .risk.high .rdot { background: var(--bad); }
@@ -434,3 +442,12 @@ footer .fine { font-size: 13px; }
   .ai-chat .bubble { max-width: 100%; }
   .ai-chat .bubble.you { max-width: 92%; }
 }
+
+/* ---- 2026-12-11 item 179: connected.html, the page the broker sign-in comes back to ---- */
+.connected { text-align: center; padding: 64px 0 72px; }
+.connected .logo { width: 88px; height: 88px; border-radius: 18px; margin: 0 auto 20px; }
+.connected h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.01em; }
+.connected h1 .t { color: var(--purple); }
+.connected p { font-size: clamp(18px, 2.4vw, 21px); color: var(--text2); max-width: 600px; margin: 0 auto 12px; }
+.connected .result[hidden] { display: none; }
+.connected .fine { font-size: 15px; margin-top: 28px; }

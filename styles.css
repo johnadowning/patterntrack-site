@@ -410,3 +410,27 @@ footer .fine { font-size: 13px; }
   .data-table.scan .news-tip { right: auto; left: 0; }
   .data-table.scan td:nth-child(3n + 1) .news-tip { left: auto; right: 0; }
 }
+
+/* ---- 2026-12-11 item 178: Pattern AI as real text (it was a picture, too small on a phone) ----
+   The ten one-click questions wrap as pills (a long one wraps inside its pill on a phone); the asked one is purple.
+   The answer is a chat bubble at the page's normal text size; the question sits in its own bubble on the right. */
+.ai-demo { max-width: 980px; }
+.ai-demo h4 { margin-bottom: 2px; }
+.ai-questions { list-style: none; padding: 0; margin: 6px 0 20px; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.ai-questions li {
+  border: 1px solid var(--border); border-radius: 10px; padding: 7px 13px; font-size: 15px; line-height: 1.35;
+  background: var(--surface); color: var(--text); max-width: 100%;
+}
+.ai-questions li.asked { border-color: var(--purple); background: color-mix(in srgb, var(--purple) 14%, var(--surface)); font-weight: 600; }
+.ai-chat { display: flex; flex-direction: column; gap: 14px; }
+.ai-chat .bubble { margin: 0; border-radius: 16px; padding: 12px 16px; font-size: 16px; line-height: 1.55; max-width: 82%; }
+.ai-chat .bubble.you { align-self: flex-end; background: color-mix(in srgb, var(--purple) 16%, var(--surface)); color: var(--text); border-bottom-right-radius: 4px; }
+.ai-chat .bubble.ai { align-self: flex-start; background: var(--row); color: var(--text); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+.ai-chat .bubble.ai p { margin: 0 0 10px; color: var(--text); }
+.ai-chat .bubble.ai p.ai-note { margin: 0; color: var(--text2); font-size: 15px; }
+.ai-demo .ai-sample { margin: 14px 0 0; color: var(--text2); font-size: 14px; }
+@media (max-width: 560px) {
+  .ai-questions li { font-size: 15px; padding: 7px 11px; }
+  .ai-chat .bubble { max-width: 100%; }
+  .ai-chat .bubble.you { max-width: 92%; }
+}

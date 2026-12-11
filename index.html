@@ -75,8 +75,8 @@
         <figcaption>Watch every trade again, candle by candle.</figcaption>
       </figure>
       <div class="shot overview-shot">
-        <img class="only-light" src="images/overview-light.png" alt="PatternTrack's Overview page: net profit, win rate, your edge in R, average winner and loser" width="1600" height="406" loading="lazy">
-        <img class="only-dark" src="images/overview-dark.png" alt="PatternTrack's Overview page in dark mode" width="1600" height="406" loading="lazy">
+        <img class="only-light" src="images/overview-light.png" alt="PatternTrack's Overview page on made-up trades: net profit $1,065.00 on 84 trades, a 60.7% win rate, your edge in R, average winner and loser, and the Running P/L from November 2 to December 10, 2026: winning and losing days, an uneven climb that ends up" width="1600" height="622" loading="lazy">
+        <img class="only-dark" src="images/overview-dark.png" alt="PatternTrack's Overview page in dark mode" width="1600" height="622" loading="lazy">
       </div>
     </div>
   </div>
@@ -116,7 +116,7 @@
               <tbody>
                 <tr><td data-label="Date"><span class="when"><span class="nw">Dec 4, 2026</span> <span class="nw">9:42 AM ET</span></span></td><td data-label="Stock">ABCD</td><td class="num" data-label="Sold at">$4.95</td><td class="num" data-label="Shares">200</td><td class="num" data-label="Ran to">$5.48</td><td class="num" data-label="Cost you">Cost you $106.00 on ABCD</td></tr>
                 <tr><td data-label="Date"><span class="when"><span class="nw">Dec 4, 2026</span> <span class="nw">10:15 AM ET</span></span></td><td data-label="Stock">JKLM</td><td class="num" data-label="Sold at">$6.60</td><td class="num" data-label="Shares">150</td><td class="num" data-label="Ran to">$7.12</td><td class="num" data-label="Cost you">Cost you $78.00 on JKLM</td></tr>
-                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 5, 2026</span> <span class="nw">9:51 AM ET</span></span></td><td data-label="Stock">MNOP</td><td class="num" data-label="Sold at">$3.40</td><td class="num" data-label="Shares">300</td><td class="num" data-label="Ran to">$3.86</td><td class="num" data-label="Cost you">Cost you $138.00 on MNOP</td></tr>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 7, 2026</span> <span class="nw">9:51 AM ET</span></span></td><td data-label="Stock">MNOP</td><td class="num" data-label="Sold at">$3.40</td><td class="num" data-label="Shares">300</td><td class="num" data-label="Ran to">$3.86</td><td class="num" data-label="Cost you">Cost you $138.00 on MNOP</td></tr>
                 <tr><td data-label="Date"><span class="when"><span class="nw">Dec 8, 2026</span> <span class="nw">10:03 AM ET</span></span></td><td data-label="Stock">QRST</td><td class="num" data-label="Sold at">$7.22</td><td class="num" data-label="Shares">100</td><td class="num" data-label="Ran to">$7.30</td><td class="num" data-label="Cost you">Cost you $8.00 on QRST</td></tr>
                 <tr><td data-label="Date"><span class="when"><span class="nw">Dec 8, 2026</span> <span class="nw">10:40 AM ET</span></span></td><td data-label="Stock">TUVW</td><td class="num" data-label="Sold at">$9.15</td><td class="num" data-label="Shares">200</td><td class="num" data-label="Ran to">$9.55</td><td class="num" data-label="Cost you">Cost you $80.00 on TUVW</td></tr>
               </tbody>
@@ -272,9 +272,34 @@
           <p>"What's my best time of day?" "Am I cutting my winners too early?" "Which rule break costs me the most money?" Ten one-click questions, or type your own. Pattern AI answers from a short summary of your trades, in plain words. It never tells you what to buy.</p>
           <p>No account numbers or balances are sent.</p>
         </div>
-        <div class="shot">
-          <img class="only-light" src="images/ai-light.png" alt="Pattern AI with ten one-click questions. The question 'Am I cutting my winners too early?' and the answer: 51 of 84 trades were winners (61%); in 29 of them the price went higher after the sell, about $42 a trade left on the table; one thing to try; Not financial advice" width="1580" height="812" loading="lazy">
-          <img class="only-dark" src="images/ai-dark.png" alt="Pattern AI, dark mode" width="1580" height="812" loading="lazy">
+        <!-- item 178: real text (it was a picture, too small to read on a phone): the ten one-click questions wrap,
+             and the sample answer is a chat bubble at normal text size. Made-up trades, no tickers. -->
+        <div class="app-card ai-demo" role="group" aria-labelledby="ai-demo-title">
+          <h4 id="ai-demo-title">Pattern AI</h4>
+          <p class="muted">Looking at your live trades. 38 of 50 questions left this month.</p>
+          <ul class="ai-questions" aria-label="One-click questions">
+            <li>What's my best time of day?</li>
+            <li>Which setup loses me the most?</li>
+            <li>What did I do wrong this week?</li>
+            <li class="asked">Am I cutting my winners too early?</li>
+            <li>What's my edge if I only take my best setup?</li>
+            <li>Which rule break costs me the most money?</li>
+            <li>How much would I have made by holding to my target?</li>
+            <li>What price and float range works best for me?</li>
+            <li>Where should my stop really be, based on my trades?</li>
+            <li>Which of my winning trades still had bad habits?</li>
+          </ul>
+          <div class="ai-chat">
+            <p class="bubble you"><span class="sr">You asked: </span>Am I cutting my winners too early?</p>
+            <div class="bubble ai">
+              <p class="sr">Pattern AI answered:</p>
+              <p>Often, yes. 51 of your 84 trades were winners (61%). In 29 of those 51, the price went higher after you sold: 15 minutes later it was on average 3.1% above your sell, about $42 a trade left on the table.</p>
+              <p>You held winners 4 minutes on average and losers 9 minutes.</p>
+              <p>One thing to try: on your next 10 winners, sell half at your first target and keep a stop at your entry on the rest, then compare.</p>
+              <p class="ai-note">Not financial advice.</p>
+            </div>
+          </div>
+          <p class="ai-sample">A sample answer on made-up trades.</p>
         </div>
       </article>
 

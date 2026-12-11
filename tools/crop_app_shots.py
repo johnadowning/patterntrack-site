@@ -5,6 +5,8 @@
 #   py -3.13 tools/qt_screenshots.py <folder>
 # (item 176: SITE_SAMPLE=1 EXPERIENCED=1 SCALES=1.5 ONLY=overview-full,overview-cloud-on-laptop, without NO_100, for the
 # Overview and dark mode pictures)
+# Item 178: SITE_SAMPLE=1 also gives the live book from the app's tools/site_sample.py (84 trades, Nov 2 - Dec 10, 2026,
+# an uneven climb), no open position, no 'trades have no 1-minute data' line and a fixed clock (Fri Dec 11, 8:05 AM ET).
 # Item 177: SITE_SAMPLE=1 leaves Overview's 'Connect to Schwab to see open P/L.' off (no broker notes on the site). Never
 # open a window: QT_QPA_PLATFORM='offscreen:configfile=<json with one 2560 x 1440 screen>' (a relative path: the colon
 # of C: breaks the platform string) and QT_QPA_FONTDIR=C:/Windows/Fonts; the default offscreen screen is small, so
@@ -38,7 +40,8 @@ crops = {
     # running P/L line (shot: BACKTEST_SAMPLE=1 SCALES=1.5 NO_100=1 ONLY=backtest-site)
     'backtest': ('backtest-site', [(137, 448, 1091, 542), (137, 1012, 1091, 614)], None),
     # item 176: the top Overview picture: the 100% full-width shot down to the Today card, made 1600 wide
-    'overview': ('overview-full', [(0, 0, 2560, 650)], 1600, ''),
+    # item 178: down to the end of the Running P/L chart (the new uneven demo book, Nov 2 - Dec 10, 2026)
+    'overview': ('overview-full', [(0, 0, 2560, 995)], 1600, ''),
 }
 # Item 169: the app now draws its own news icon in the News column; the site puts its news pin (index.html, .news-pin,
 # the made-up headline on hover) over each A stock's icon. Blanked: the corner clock (this computer's own time, which

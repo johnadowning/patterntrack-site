@@ -13,7 +13,7 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `styles.css` | All styling. Brand: two-tone PatternTrack (Pattern ink `#141a3c` / white in dark, Track `#9b6bff`) |
 | `script.js` | Light / dark button (kept in the visitor's browser only), waitlist form, tap a screenshot to open it full size |
 | `config.js` | The waitlist function's address (not a key) |
-| `images/` | `logo.png` (the P logo from the app) and the screenshots, light and dark |
+| `images/` | `logo.png` (the P logo from the app) and the screenshots, light and dark (Pattern AI is HTML text since item 178) |
 | `supabase/waitlist.sql` | The waitlist table and its rules (`waitlist-check.sql` checks them) |
 | `supabase/functions/waitlist/index.ts` | The small server function the form posts to (spam checks, then adds the email) |
 | `screenshots/` | Every page on phone (390 wide) and desktop (1440 wide), light and dark: 20 pictures |
@@ -22,6 +22,36 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `images/replay-demo.*` | The Trade replay demo clip (MP4 + WebM) and its poster (JPEG), made-up trade on DEMO |
 | `images/og-image.png` | The link-preview picture (1200 x 630), made by `tools/make_preview.py` from `tools/og_image.html` (item 174) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
+
+## 2026-12-11 item 178: a believable demo, one set of dates, Pattern AI as text
+
+**John to do:** nothing.
+
+1. **Running P/L demo.** The Overview and dark mode pictures came from the app's old test book (60 tiny trades from
+   Nov 2024: a perfectly straight climb). Now they use the made-up live book in the app's `tools/site_sample.py`
+   (`live_fills()`): 84 trades, three a day on every trading day from Mon Nov 2 to Thu Dec 10, 2026 (no weekends, no
+   Thanksgiving), 51 winners (61%), winning and losing days with small drawdowns, ending at $1,065.00. Made-up tickers
+   only (ABCD ... WXYZ, already checked in item 176). The top Overview picture now runs down to the end of the Running
+   P/L chart: 1600 x 622 (was 1600 x 406; `index.html` has the new size).
+2. **Dates.** The pictures' header now reads Friday, December 11, 2026, 8:05:12 AM, the same moment as the market clock
+   under it (8:05:12 AM ET, Pre-market): `tools/qt_screenshots.py`'s site wrapper fixes the clock and shows New York time
+   at the top. The Tight stops table's "Dec 5, 2026" (a Saturday) is now Dec 7, 2026. Backtest (Nov 30 - Dec 4, 2026) and
+   the cloud card (Dec 7, 2026) were already fine.
+3. **Warning-looking notes taken off the pictures:** "60 trades have no 1-minute data" (the site wrapper leaves that grey
+   line off) and the red "1 open position: STUV" line with its "I no longer hold these" button (no open position in the
+   site book). The app itself is unchanged. **Choice:** the open-position line went too, since it is red.
+4. **Pattern AI is real text now** (`images/ai-*.png` removed): an app-style card with the ten one-click questions as
+   pills that wrap (one per line on a phone), the question in a purple bubble on the right and the same sample answer
+   in a chat bubble at the page's normal 16 px text, "Not financial advice." under it, and "A sample answer on made-up
+   trades." Light and dark use the page's own colours (`styles.css`, item 178 block).
+5. Remake the pictures: from the app folder, `SITE_SAMPLE=1 EXPERIENCED=1 SCALES=1.5 ONLY=overview-full,overview-cloud-on-laptop
+   py -3.13 tools/qt_screenshots.py <folder>` (offscreen, see `tools/crop_app_shots.py`'s header), then
+   `py -3.13 tools/crop_app_shots.py <folder> images` here. (Item 178 fixed the site wrapper so the test data folder is
+   set before anything is imported.)
+6. The app test `tests/test_item178_site.py` checks: no "no 1-minute data" or other warning notes and no 2024 in the
+   pages, every demo date a weekday, Pattern AI is HTML text (no picture), the Overview pictures' sizes, and the live
+   book's dates, ups and downs and tickers. Screenshots (375 and 1440, light and dark) are in the app folder's
+   `screenshots/item178-site` (kept out of this repo, as item 176 asked).
 
 ## 2026-12-11 item 177: a plain scanner description, no broker-specific notes
 

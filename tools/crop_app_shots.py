@@ -1,7 +1,7 @@
 # Crop the app screenshots for the site: py -3.13 tools/crop_app_shots.py <folder of app shots> images
 # The shots come from the app folder (test data only, at 150% so the words are big and sharp):
-#   SITE_SAMPLE=1 EXPERIENCED=1 TIGHT_SAMPLE=1 SCALES=1.5 NO_100=1 \
-#   ONLY=scanner-site,paper-replay-partial-laptop-end,pattern-ai-laptop,settings-cloud-on-laptop,performance-tight-half,overview-cloud-on-laptop \
+#   SITE_SAMPLE=1 EXPERIENCED=1 SCALES=1.5 NO_100=1 \
+#   ONLY=scanner-site,paper-replay-partial-laptop-end,pattern-ai-laptop,settings-cloud-on-laptop,overview-cloud-on-laptop \
 #   py -3.13 tools/qt_screenshots.py <folder>
 # (item 176: SITE_SAMPLE=1 EXPERIENCED=1 SCALES=1.5 ONLY=overview-full,overview-cloud-on-laptop, without NO_100, for the
 # Overview and dark mode pictures)
@@ -27,7 +27,8 @@ crops = {
     # and the Dropbox lines under it are left out)
     'cloud': ('settings-cloud-on-laptop', [(300, 215, 940, 310), (300, 540, 940, 58), (300, 708, 940, 150),
                                            (300, 910, 940, 22)], None),
-    'habits': ('performance-tight-half', [(140, 422, 1092, 862)], None),
+    # item 176: no 'habits' picture any more: the Tight stops table is HTML in index.html (item 174), and the app's
+    # tools/tight_sample.py uses real tickers (BIAF, KZIA, SMX), so its shot must not come back to the site
     # the whole window, light and dark, for the dark mode section (side by side, so made smaller)
     'darkmode': ('overview-cloud-on-laptop', [None], 1280),
     # item 167: Backtest (Pro) on the app's made-up sample (BKTA to BKTK): the rules card, then the results with the

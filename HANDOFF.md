@@ -45,8 +45,17 @@ for real tickers against Nasdaq's symbol directory (nasdaqlisted.txt and otherli
 6. `tools/crop_app_shots.py` makes the Overview picture again (from the 100% `overview-full` shot): from the app
    folder `SITE_SAMPLE=1 EXPERIENCED=1 SCALES=1.5 ONLY=overview-full,overview-cloud-on-laptop py -3.13
    tools/qt_screenshots.py <folder>`, then `py -3.13 tools/crop_app_shots.py <folder> images` here.
-7. Not changed: old before/after page shots in `screenshots/` (records of earlier items, not linked from any page)
-   still show APUS and KLMN. Screenshots of this change: `screenshots/item176-after` (375 and 1440, light and dark).
+7. **Old page shots taken off the site.** `screenshots/` is served by GitHub Pages, and the earlier items' before/after
+   shots (and the first 20 page shots) showed the old pictures with APUS and KLMN (and BIAF, SMX, KZIA in the old
+   Tight stops picture). All of them were moved out of this repo to
+   `C:\Users\Johna\Documents\Codex\2026-11-17\ca\outputs\site-screenshots-archive\` (same folder and file names,
+   215 MB); they are still in git history and under tag `pre-176`. Only `screenshots/item176-after` (375 and 1440,
+   light and dark, made-up tickers only) stays. Future before/after shots: take them after the pictures are clean, or
+   keep them outside this repo.
+8. The app's `tools/tight_sample.py` (BIAF, KZIA, SMX) and `tools/phase5_sample.py` (SNAP, SPWR, EHGO paper trades)
+   still use real tickers, but nothing on the site comes from them any more (Tight stops is an HTML table; the replay
+   is DEMO from `tools/replay_clip.py`; the Overview and dark mode pictures are the live book, whose closed trades are
+   T00 to T59). `tools/crop_app_shots.py` no longer has the old 'habits' crop of the Tight stops shot.
 
 ## 2026-12-10 item 174: tables as text on phones, news icons in their rows, link preview (tag `pre-174` in this repo)
 

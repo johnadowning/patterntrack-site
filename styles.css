@@ -20,7 +20,7 @@
   --shadow: 0 10px 30px rgba(20, 26, 60, 0.08);
   --radius: 14px;
   --pattern: var(--ink);
-  --grade-a: #2563eb;   /* item 179: grade A is a calm blue, never green (a grade is not a buy signal) */
+  --grade-a: #4f46e5;   /* item 179: grade A is the app's indigo, never green (a grade is not a buy signal) */
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -40,7 +40,7 @@
   --cut-border: #b7791f;
   --cut-ink: #fcd9a6;
   --row: #182038;
-  --grade-a: #7aa7ff;
+  --grade-a: #818cf8;
   color-scheme: dark;
 }
 

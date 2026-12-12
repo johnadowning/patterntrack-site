@@ -64,6 +64,7 @@
       </form>
       <p class="msg" role="status" aria-live="polite"></p>
       <p class="small-print">A trading journal for Windows. Read-only broker access: it never places a trade.</p>
+      <p class="small-print paper-line">New to trading? Every feature works with <a href="#paper">paper trading</a> too, with no real money.</p>
       <figure class="demo">
         <div class="shot">
           <video class="demo-video only-light" muted loop playsinline preload="none" poster="images/replay-demo-light-poster.jpg" width="1920" height="1032" aria-label="Trade replay of a made-up trade: each candle builds tick by tick; a buy on a short pullback above VWAP, a fast run higher, a sell into strength, then the stock keeps running and the money left on the table shows">
@@ -78,6 +79,7 @@
           <img class="demo-still only-dark" src="images/replay-demo-poster.jpg" alt="Trade replay of a made-up trade: a buy on a short pullback above VWAP, a sell into strength near the top of a fast run, and the money left on the table as the stock kept running" width="1920" height="1032" loading="lazy">
         </div>
         <figcaption>Watch every trade again, candle by candle.</figcaption>
+        <p class="modes"><span class="mode paper">Paper</span><span class="mode live">Live</span><span>Works the same with both.</span></p>
         <button class="theme-try" type="button">Try dark mode</button>
       </figure>
       <div class="shot overview-shot">
@@ -185,14 +187,14 @@
         <div>
           <span class="tag">Live scanner</span>
           <h3>Find the stocks that are moving</h3>
-          <p>The scanner sweeps every common stock and shows the stocks that are moving, biggest gain first.</p>
+          <p>The scanner sweeps every common stock and shows the stocks that are moving. Sort the list your way: by grade, then relative volume, then gain, or any order you like.</p>
           <p>Each stock gets a plain risk light, a grade with the reason written out, and its news. Grades are a starting point, never a signal to trade.</p>
         </div>
         <!-- item 174: the scanner as a real table (was a picture), made-up stocks; each A's news icon sits in its own row -->
         <div class="app-card scanner" aria-labelledby="scanner-title">
           <h4 id="scanner-title">Scanner</h4>
           <p class="scan-meta"><span class="sweep">Market sweep: 11:23:38 AM ET</span></p>
-          <p class="muted">Biggest gain first. Hover over (or tap) a news icon to read the headline.</p>
+          <p class="muted">Sort the list your way; here it is by gain. Hover over (or tap) a news icon to read the headline.</p>
           <div class="table-wrap" tabindex="0" aria-label="Scanner, twelve made-up stocks">
             <table class="data-table scan">
               <thead>
@@ -276,7 +278,7 @@
         <div>
           <span class="tag">Pattern AI</span>
           <h3>Ask about your own trades</h3>
-          <p>"What's my best time of day?" "Am I cutting my winners too early?" "Which rule break costs me the most money?" Ten one-click questions, or type your own. Pattern AI answers from a short summary of your trades, in plain words. It never tells you what to buy.</p>
+          <p>"What's my best time of day?" "Am I cutting my winners too early?" "Which rule break costs me the most money?" Ten one-click questions, or type your own. Pattern AI looks up the trades your question needs, and the app does the counting, not the AI. Every answer lists the trades it used, so you can check it. It never tells you what to buy.</p>
           <p>No account numbers or balances are sent.</p>
         </div>
         <!-- item 178: real text (it was a picture, too small to read on a phone): the ten one-click questions wrap,
@@ -335,6 +337,27 @@
           <img class="only-dark" src="images/cloud-dark.png" alt="Account and Cloud sync settings, dark mode" width="940" height="540" loading="lazy">
         </div>
       </article>
+    </div>
+  </section>
+
+  <section id="paper">
+    <div class="wrap">
+      <span class="tag">Paper trading</span>
+      <h2>Paper trading: every feature, no real money.</h2>
+      <p class="section-lead">Practice with paper trades and get the same journal, the same scores and the same answers as with real ones.</p>
+      <ul class="paper-list">
+        <li>Journal and Trade history <span class="mode paper">Paper</span></li>
+        <li>Trade replay <span class="mode paper">Paper</span></li>
+        <li>Overview and Running P/L <span class="mode paper">Paper</span></li>
+        <li>What-If tests <span class="mode paper">Paper</span></li>
+        <li>2R/3R bracket test <span class="mode paper">Paper</span></li>
+        <li>Pattern AI <span class="mode paper">Paper</span></li>
+        <li>Setups and suggestions <span class="mode paper">Paper</span></li>
+        <li>Rules and scores <span class="mode paper">Paper</span></li>
+        <li>Backtest <span class="mode paper">Paper</span></li>
+        <li>Daily debriefs <span class="mode paper">Paper</span></li>
+      </ul>
+      <p class="note">Paper and live results stay separate. They are never added together.</p>
     </div>
   </section>
 
@@ -419,7 +442,6 @@
           <a class="btn" href="#waitlist">Join the waitlist</a>
         </div>
       </div>
-      <p class="note">Pricing at launch. Not financial advice.</p>
     </div>
   </section>
 

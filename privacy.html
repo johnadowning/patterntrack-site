@@ -54,7 +54,7 @@
 <main id="main">
   <div class="wrap legal">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 11, 2026</p>
+    <p class="updated">Last updated: December 12, 2026</p>
 
     <p>This policy explains what PatternTrack LLC ("PatternTrack", "we", "us"), a Colorado limited liability company,
     collects when you use the PatternTrack app and this website, why, and the choices you have. We wrote it in plain
@@ -93,9 +93,12 @@
     which broker it is and three dates (when you connected it, when you disconnected it, and when it last synced). We use
     it to count how many people use each broker. It holds nothing from the account itself: no sign-in tokens, no account
     numbers, no balances and no trades.</p>
-    <p><strong>Pattern AI (optional).</strong> When you ask Pattern AI a question, the app sends your question and a short
-    summary of your trades (for example counts, win rates and results by time of day) to our server, which asks an AI
-    model from Anthropic for an answer. Account numbers and balances are not sent. We count questions per month to apply
+    <p><strong>Pattern AI (optional).</strong> When you ask Pattern AI a question, the app sends your question, a short
+    summary of your trades (for example counts, win rates and results by time of day) and the details of the trades your
+    question needs to our server, which asks an AI model from Anthropic for an answer. Those details can include the
+    date, time, ticker, number of shares, prices, stops, profit or loss, setup, rules broken and your own notes on the
+    trade. The app looks them up on your computer and sends only what the question needs. Our server passes them on and
+    does not keep them. Account numbers and balances are not sent. We count questions per month to apply
     the monthly limit. Pattern AI gives analysis only, never trade advice.</p>
     <p><strong>Payments (when paid plans start).</strong> Payments are handled by Stripe. You type your card details
     into Stripe's own secure form, so PatternTrack never sees or stores your full card number. Stripe tells us only
@@ -108,10 +111,9 @@
     <p>We use a small number of service providers, only to run PatternTrack:</p>
     <ul>
       <li><strong>Supabase</strong> stores accounts, synced journals, the waitlist, the short-lived broker sign-in sessions and the record of which brokers you connected, and runs our server functions.</li>
-      <li><strong>Anthropic</strong> provides the AI model behind Pattern AI. It receives only your question and the trade summary described above.</li>
+      <li><strong>Anthropic</strong> provides the AI model behind Pattern AI. It receives only your question, the trade summary and the trade details described above.</li>
       <li><strong>Stripe</strong> handles payments for paid plans, under Stripe's own privacy policy.</li>
       <li><strong>An email delivery provider</strong> sends sign-in codes and waitlist emails.</li>
-      <li><strong>GitHub Pages</strong> hosts this website.</li>
       <li><strong>Your broker</strong>, when you connect it, under the broker's own privacy policy.</li>
     </ul>
     <p>We may also share information if the law requires it, to protect our rights or users' safety, or as part of a

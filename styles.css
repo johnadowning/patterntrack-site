@@ -458,3 +458,14 @@ footer .fine { font-size: 13px; }
 .connected p { font-size: clamp(18px, 2.4vw, 21px); color: var(--text2); max-width: 600px; margin: 0 auto 12px; }
 .connected .result[hidden] { display: none; }
 .connected .fine { font-size: 15px; margin-top: 28px; }
+
+/* item 182: Paper / Live badges and the paper trading checklist */
+.mode { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+.mode.paper { border-color: var(--purple); }
+.mode.live { border-color: var(--good); }
+.modes { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 10px 0 0; color: var(--text2); font-size: 15px; }
+#paper .tag { display: inline-block; font-size: 13px; font-weight: 600; color: var(--purple); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; }
+.paper-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.paper-list li { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 12px 40px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.paper-list li::before { content: "\2713"; position: absolute; left: 16px; color: var(--good); font-weight: 700; }
+@media (min-width: 700px) { .paper-list { grid-template-columns: 1fr 1fr; } }

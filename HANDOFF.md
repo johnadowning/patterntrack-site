@@ -24,6 +24,17 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `images/og-image.png` | The link-preview picture (1200 x 630), made by `tools/make_preview.py` from `tools/og_image.html` (item 174) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
+## 2026-12-12 item 182: paper trading section, sort, privacy
+
+**John to do:** nothing here (the Pattern AI server function is deployed from the app repo).
+
+1. **Paper trading** section (`#paper`): a checklist of features, each with a Paper badge; one line at the top; Paper and
+   Live badges under the demo chart. Every line was checked in the app (`tests/test_item182_paper_parity.py` there). There
+   is no "Exports" line: the app has no trade export, live or paper.
+2. Scanner: "Sort the list your way" instead of "Biggest gain first". Pricing: the note under the card is gone.
+3. **Privacy:** Pattern AI now reads the details of the trades a question needs. If `pattern_ai_trades.py` in the app sends
+   anything new, change this page too. The GitHub Pages line is gone (John asked).
+
 ## 2026-12-12 item 181: the demo chart follows the theme, plain grades
 
 **John to do:** nothing.

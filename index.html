@@ -66,13 +66,19 @@
       <p class="small-print">A trading journal for Windows. Read-only broker access: it never places a trade.</p>
       <figure class="demo">
         <div class="shot">
-          <video class="demo-video" autoplay muted loop playsinline preload="auto" poster="images/replay-demo-poster.jpg" width="1920" height="1032" aria-label="Trade replay of a made-up trade: each candle builds tick by tick; a buy on a short pullback above VWAP, a fast run higher, a sell into strength, then the stock keeps running and the money left on the table shows">
+          <video class="demo-video only-light" muted loop playsinline preload="none" poster="images/replay-demo-light-poster.jpg" width="1920" height="1032" aria-label="Trade replay of a made-up trade: each candle builds tick by tick; a buy on a short pullback above VWAP, a fast run higher, a sell into strength, then the stock keeps running and the money left on the table shows">
+            <source src="images/replay-demo-light.webm" type="video/webm">
+            <source src="images/replay-demo-light.mp4" type="video/mp4">
+          </video>
+          <video class="demo-video only-dark" muted loop playsinline preload="none" poster="images/replay-demo-poster.jpg" width="1920" height="1032" aria-label="Trade replay of a made-up trade: each candle builds tick by tick; a buy on a short pullback above VWAP, a fast run higher, a sell into strength, then the stock keeps running and the money left on the table shows">
             <source src="images/replay-demo.webm" type="video/webm">
             <source src="images/replay-demo.mp4" type="video/mp4">
           </video>
-          <img class="demo-still" src="images/replay-demo-poster.jpg" alt="Trade replay of a made-up trade: a buy on a short pullback above VWAP, a sell into strength near the top of a fast run, and the money left on the table as the stock kept running" width="1920" height="1032" loading="lazy">
+          <img class="demo-still only-light" src="images/replay-demo-light-poster.jpg" alt="Trade replay of a made-up trade: a buy on a short pullback above VWAP, a sell into strength near the top of a fast run, and the money left on the table as the stock kept running" width="1920" height="1032" loading="lazy">
+          <img class="demo-still only-dark" src="images/replay-demo-poster.jpg" alt="Trade replay of a made-up trade: a buy on a short pullback above VWAP, a sell into strength near the top of a fast run, and the money left on the table as the stock kept running" width="1920" height="1032" loading="lazy">
         </div>
         <figcaption>Watch every trade again, candle by candle.</figcaption>
+        <button class="theme-try" type="button">Try dark mode</button>
       </figure>
       <div class="shot overview-shot">
         <img class="only-light" src="images/overview-light.png" alt="PatternTrack's Overview page on made-up trades: net profit $1,065.00 on 84 trades, a 60.7% win rate, your edge in R, average winner and loser, and the Running P/L from November 2 to December 10, 2026: winning and losing days, an uneven climb that ends up" width="1600" height="622" loading="lazy">
@@ -313,8 +319,8 @@
           <p class="small-print">Hindsight test on past data. Results don't guarantee future results. Not financial advice.</p>
         </div>
         <div class="shot fit">
-          <img class="only-light" src="images/backtest-light.png" alt="Backtest on made-up test stocks: Scanner grade A and B, every risk light, entry on the first pullback above VWAP, stop under the setup's low, a 2R target and $250 risk per trade. Results: 6 trades, 66.7% win rate, +1.00R average, $1,499.91 net, and a running P/L line rising from $0" width="1091" height="1156" loading="lazy">
-          <img class="only-dark" src="images/backtest-dark.png" alt="Backtest, dark mode" width="1091" height="1156" loading="lazy">
+          <img class="only-light" src="images/backtest-light.png" alt="Backtest on made-up test stocks: Scanner grade A and B, every risk light, entry on a pullback above VWAP, stop under the setup's low, a 2R target and $250 risk per trade. Results: 6 trades, 66.7% win rate, +1.00R average, $1,499.91 net, and a running P/L line rising from $0" width="1091" height="1149" loading="lazy">
+          <img class="only-dark" src="images/backtest-dark.png" alt="Backtest, dark mode" width="1091" height="1149" loading="lazy">
         </div>
       </article>
 

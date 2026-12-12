@@ -7,18 +7,21 @@
     return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
   function paint() {
+    var dark = current() === 'dark';
+    var tries = document.querySelectorAll('.theme-try');          // item 181: the button by the demo chart
+    for (var i = 0; i < tries.length; i++) tries[i].textContent = dark ? 'Try light mode' : 'Try dark mode';
     var button = document.querySelector('.theme');
     if (!button) return;
-    var dark = current() === 'dark';
     button.textContent = dark ? '☀' : '☾';
     button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
   }
   document.addEventListener('click', function (e) {
-    if (!e.target.closest || !e.target.closest('.theme')) return;
+    if (!e.target.closest || !e.target.closest('.theme, .theme-try')) return;
     var next = current() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (err) { /* private mode: just this page */ }
     paint();
+    calmVideo();
   });
 
   // ---- the year in the footer
@@ -249,20 +252,25 @@
   });
 
   // ---- the Trade replay clip (item 161): with "reduce motion" on, the still picture shows instead (styles.css) and
-  // the video is stopped so it never plays or keeps downloading
+  // the video is stopped so it never plays or keeps downloading. Item 181: there is a light and a dark clip; only the
+  // one that matches the page plays (the other is not downloaded), and a switch carries on at the same moment.
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   function calmVideo() {
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-    function apply() {
-      var videos = document.querySelectorAll('video.demo-video');
-      for (var i = 0; i < videos.length; i++) {
-        var v = videos[i];
-        if (reduce && reduce.matches) { v.removeAttribute('autoplay'); v.pause(); v.preload = 'none'; }
-        else if (v.paused) { v.play().catch(function () {}); }
-      }
+    var videos = document.querySelectorAll('video.demo-video'), at = 0, i, v;
+    for (i = 0; i < videos.length; i++) {
+      v = videos[i];
+      if (reduce && reduce.matches) { v.pause(); continue; }
+      if (!v.classList.contains('only-' + current()) && !v.paused) { at = v.currentTime; v.pause(); }
     }
-    apply();
-    if (reduce && reduce.addEventListener) reduce.addEventListener('change', apply);
+    if (reduce && reduce.matches) return;
+    for (i = 0; i < videos.length; i++) {
+      v = videos[i];
+      if (!v.classList.contains('only-' + current()) || !v.paused) continue;
+      if (at) v.currentTime = at;
+      v.play().catch(function () {});
+    }
   }
+  if (reduce && reduce.addEventListener) reduce.addEventListener('change', calmVideo);
 
   document.addEventListener('DOMContentLoaded', function () {
     calmVideo();

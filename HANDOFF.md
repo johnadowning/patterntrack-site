@@ -20,9 +20,22 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `screenshots/` | Every page on phone (390 wide) and desktop (1440 wide), light and dark: 20 pictures |
 | `CNAME` | `patterntrackpro.com`, so GitHub Pages serves the site there. **Never delete it** (`tools/check_site.py` checks it) |
 | `tools/check_site.py` | Run before every push: CNAME right, replay clip files under 3 MB, no keys or secrets |
-| `images/replay-demo.*` | The Trade replay demo clip (MP4 + WebM) and its poster (JPEG), made-up trade on DEMO |
+| `images/replay-demo.*`, `images/replay-demo-light.*` | The Trade replay demo clip (MP4 + WebM) and its poster (JPEG), made-up trade on DEMO, dark and light (item 181) |
 | `images/og-image.png` | The link-preview picture (1200 x 630), made by `tools/make_preview.py` from `tools/og_image.html` (item 174) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
+
+## 2026-12-12 item 181: the demo chart follows the theme, plain grades
+
+**John to do:** nothing.
+
+1. **Demo chart**: a light clip (`images/replay-demo-light.*`, the same made-up DEMO trade, from the app's
+   `THEME=light py -3.13 tools/replay_clip.py <folder> <ffmpeg>`) in light mode, the old dark clip in dark mode. Only
+   the one shown plays and downloads (`calmVideo` in `script.js`); with reduced motion, the matching still picture.
+2. **"Try dark mode"** button under the chart (`.theme-try`): switches the whole page, as the round button at the top
+   does; it says "Try light mode" when the page is dark.
+3. **Grades**: A, B and C in the plain text colour (white in dark mode), Avoid amber (`--grade-avoid`, the app's hexes).
+   The note under the table stays. The Float column was already plain.
+4. **Backtest pictures** remade without the "Run backtest" button (the app no longer has it).
 
 ## 2026-12-11 item 179: grade A is blue, a grade note, and connected.html
 

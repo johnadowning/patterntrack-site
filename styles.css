@@ -20,7 +20,7 @@
   --shadow: 0 10px 30px rgba(20, 26, 60, 0.08);
   --radius: 14px;
   --pattern: var(--ink);
-  --grade-a: #4f46e5;   /* item 179: grade A is the app's indigo, never green (a grade is not a buy signal) */
+  --grade-avoid: #975a00;   /* item 181: grades A, B and C are plain text, only Avoid is amber (as in the app) */
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -40,7 +40,7 @@
   --cut-border: #b7791f;
   --cut-ink: #fcd9a6;
   --row: #182038;
-  --grade-a: #818cf8;
+  --grade-avoid: #fbbf24;
   color-scheme: dark;
 }
 
@@ -131,14 +131,21 @@ a:hover { color: var(--purple-strong); }
 .hero .shot { margin-top: 48px; }
 /* Item 161: the Trade replay clip under the top section, the Overview picture just below it */
 .demo { margin: 48px 0 0; }
-.hero .demo .shot { margin-top: 0; background: #0f1220; }
-.demo video, .demo .demo-still { display: block; width: 100%; height: auto; }
-.demo .demo-still { display: none; }
+.hero .demo .shot { margin-top: 0; }
+/* item 181: the clip and the still picture that match the page's light or dark mode */
+.demo video, .demo .demo-still, :root[data-theme="dark"] .demo video.only-light, :root[data-theme="dark"] .demo .demo-still { display: none; width: 100%; height: auto; }
+.demo video.only-light, :root[data-theme="dark"] .demo video.only-dark { display: block; }
+.theme-try {
+  margin-top: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+  border-radius: 999px; padding: 8px 18px; font: inherit; font-size: 15px; font-weight: 600;
+}
+.theme-try:hover { border-color: var(--purple); }
 .demo figcaption { margin-top: 14px; color: var(--text2); font-size: 17px; font-weight: 600; }
 .hero .overview-shot { margin-top: 32px; }
 @media (prefers-reduced-motion: reduce) {
-  .demo video { display: none; }
-  .demo .demo-still { display: block; }
+  .demo video.only-light, .demo video.only-dark, :root[data-theme="dark"] .demo video.only-dark { display: none; }
+  .demo .demo-still.only-light, :root[data-theme="dark"] .demo .demo-still.only-dark { display: block; }
+  :root[data-theme="dark"] .demo .demo-still.only-light { display: none; }
 }
 .small-print { color: var(--text2); font-size: 14px; margin-top: 12px; }
 
@@ -359,12 +366,12 @@ footer .fine { font-size: 13px; }
 .data-table.scan th[scope="row"] { font-weight: 600; }
 .data-table.scan .none { color: var(--text2); }
 .data-table.scan .g { display: inline-block; min-width: 2em; text-align: center; font-weight: 700; }
-/* item 179: A blue (not green: grades describe the setup, they are not a signal to buy), B the normal text colour,
-   C grey, Avoid red */
-.data-table.scan .gA { color: var(--grade-a); }
+/* item 181: A, B and C the plain text colour (white in dark mode), Avoid amber: grades describe the setup, they are
+   not a signal to buy */
+.data-table.scan .gA { color: var(--text); }
 .data-table.scan .gB { color: var(--text); }
-.data-table.scan .gC { color: var(--text2); }
-.data-table.scan .gAvoid { color: var(--bad); }
+.data-table.scan .gC { color: var(--text); }
+.data-table.scan .gAvoid { color: var(--grade-avoid); }
 .scanner .grade-note { margin-top: 2px; font-weight: 600; color: var(--text); }
 .data-table.scan .risk { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .data-table.scan .rdot { width: 11px; height: 11px; border-radius: 50%; flex: none; }

@@ -38,7 +38,7 @@ crops = {
     'darkmode': ('overview-cloud-on-laptop', [None], 1280),
     # item 167: Backtest (Pro) on the app's made-up sample (BKTA to BKTK): the rules card, then the results with the
     # running P/L line (shot: BACKTEST_SAMPLE=1 SCALES=1.5 NO_100=1 ONLY=backtest-site)
-    'backtest': ('backtest-site', [(137, 448, 1091, 542), (137, 1012, 1091, 614)], None),
+    'backtest': ('backtest-site', [(137, 492, 1091, 545), (137, 1057, 1091, 604)], None),
     # item 176: the top Overview picture: the 100% full-width shot down to the Today card, made 1600 wide
     # item 178: down to the end of the Running P/L chart (the new uneven demo book, Nov 2 - Dec 10, 2026)
     'overview': ('overview-full', [(0, 0, 2560, 995)], 1600, ''),

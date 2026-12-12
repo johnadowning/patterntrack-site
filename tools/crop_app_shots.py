@@ -41,7 +41,8 @@ crops = {
     'backtest': ('backtest-site', [(137, 492, 1091, 545), (137, 1057, 1091, 604)], None),
     # item 176: the top Overview picture: the 100% full-width shot down to the Today card, made 1600 wide
     # item 178: down to the end of the Running P/L chart (the new uneven demo book, Nov 2 - Dec 10, 2026)
-    'overview': ('overview-full', [(0, 0, 2560, 995)], 1600, ''),
+    # item 183: down to the end of the Daily P/L chart (the second row of cards and the chart are new)
+    'overview': ('overview-full', [(0, 0, 2560, 1030)], 1600, ''),
 }
 # Item 169: the app now draws its own news icon in the News column; the site puts its news pin (index.html, .news-pin,
 # the made-up headline on hover) over each A stock's icon. Blanked: the corner clock (this computer's own time, which

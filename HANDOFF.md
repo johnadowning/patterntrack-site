@@ -24,6 +24,16 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `images/og-image.png` | The link-preview picture (1200 x 630), made by `tools/make_preview.py` from `tools/og_image.html` (item 174) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
+## 2026-12-12 item 183: the new scanner layout and Overview
+
+**John to do:** nothing.
+
+1. **Scanner table** (`index.html`, HTML): the app's new column order (Rel Vol and Float before Volume), the news icon with
+   its age beside it, no Halt column; FGHI shows the red HALT badge on its name and a gray row (`.halt-badge`, `.halted`).
+2. **Overview and dark mode pictures** remade (second row of cards, Daily P/L; the Today box is gone). The Overview crop is
+   now 1600 x 644 (`tools/crop_app_shots.py`). Backtest and Cloud sync pictures show nothing that changed, so they stayed.
+3. The site never mentioned phone alerts.
+
 ## 2026-12-12 item 182: paper trading section, sort, privacy
 
 **John to do:** nothing here (the Pattern AI server function is deployed from the app repo).

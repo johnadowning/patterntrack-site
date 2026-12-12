@@ -376,7 +376,11 @@ footer .fine { font-size: 13px; }
 .data-table.scan .risk { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .data-table.scan .rdot { width: 11px; height: 11px; border-radius: 50%; flex: none; }
 .risk.low .rdot { background: var(--good); } .risk.medium .rdot { background: var(--okay); } .risk.high .rdot { background: var(--bad); }
-.data-table.scan .halt { white-space: nowrap; }
+/* item 183: a halted stock has a red badge on its name and a gray row; the news icon has its age beside it */
+.halt-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 6px; background: #c81e3a; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.03em; vertical-align: middle; }
+.data-table.scan .halted td, .data-table.scan .halted th, .data-table.scan .halted .g { color: var(--text2); }
+.data-table.scan td.news { white-space: nowrap; }
+.data-table.scan .age { margin-left: 6px; color: var(--text2); }
 
 /* a news icon sits in its own row; the made-up headline shows on hover, focus or tap */
 .news-pin {
@@ -413,13 +417,12 @@ footer .fine { font-size: 13px; }
   }
   .data-table td.num, .data-table .mid { text-align: right; }
   .data-table td > *:not(.news-pin) { min-width: 0; }
-  /* the scanner: the stock is the card's title, the other nine items three to a line */
+  /* the scanner: the stock is the card's title, the other eight items three to a line */
   .data-table.scan tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 10px; padding: 8px 12px 10px; }
   .data-table.scan th[scope="row"] { grid-column: 1 / -1; font-size: 18px; justify-content: flex-start; padding: 2px 0 6px; }
   .data-table.scan th[scope="row"]::before { content: none; }
   .data-table.scan td { display: block; text-align: left; border-bottom: 0; padding: 4px 0; }
   .data-table.scan td::before { display: block; }
-  .data-table.scan td.halt:empty { display: none; }
   .data-table.scan td[data-label="Risk"] { grid-column: span 2; }
   .data-table.scan .g { min-width: 0; text-align: left; }
   .data-table.scan .news-tip { right: auto; left: 0; }

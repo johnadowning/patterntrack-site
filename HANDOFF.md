@@ -593,3 +593,7 @@ Fill in `[Northwest address]` (above) and have the legal pages reviewed.
 From the app folder (test data only): `SITE_SAMPLE=1 EXPERIENCED=1 TIGHT_SAMPLE=1 SCALES=1.5 NO_100=1 ONLY=scanner-site,paper-replay-partial-laptop-end,pattern-ai-laptop,settings-cloud-on-laptop,performance-tight-half,overview-cloud-on-laptop py -3.13 tools/qt_screenshots.py <folder>`,
 then `py -3.13 tools/crop_app_shots.py <folder> images` here (the crop boxes are in that file). The top Overview
 picture and the dark mode pair: see item 176 (add `overview-full` and leave out `NO_100=1`).
+
+**Item 180 (2026-12-11):** `privacy.html` says the server keeps which broker a user connected and three dates
+(connected, disconnected, last synced), and nothing from the account itself. It matches the app repo's table
+`broker_connections` (`supabase/broker_connect.sql`): change both together.

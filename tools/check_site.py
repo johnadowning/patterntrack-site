@@ -7,6 +7,7 @@
 #      og:type, og:url (that page's own https address), og:image (a full https address of a picture that is in the
 #      site and exactly 1200 x 630, under 300 KB), og:image:width/height, the twitter: card tags, a favicon and the
 #      180 x 180 apple-touch icon
+#   5. (item 191) every page has exactly one canonical tag, its own https address (the home page: with the ending slash)
 # Prints what it finds and exits 1 when something is wrong. It never prints a secret, only the file and line.
 import pathlib, re, subprocess, sys
 
@@ -114,6 +115,9 @@ for page in pages:
     want_url = SITE_URL if name == 'index.html' else SITE_URL + name
     if m.get('og:url') and m['og:url'] != want_url:
         problems.append(f'{name}: og:url is {m["og:url"]}, should be {want_url}')
+    canonical = [l.get('href') for l in head.links if 'canonical' in (l.get('rel') or '').split()]
+    if canonical != [want_url]:
+        problems.append(f'{name}: the canonical tag is {canonical}, should be exactly one: {want_url}')
     if m.get('og:type') and m['og:type'] != 'website':
         problems.append(f'{name}: og:type should be website')
     if m.get('twitter:card') and m['twitter:card'] != 'summary_large_image':

@@ -24,9 +24,15 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `images/og-image.png` | The link-preview picture (1200 x 630), made by `tools/make_preview.py` from `tools/og_image.html` (item 174) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
+## 2026-12-14 item 191 (54): canonical tags
+
+Every page (`index`, `privacy`, `terms`, `disclaimer`, `connected`, `404`) has one `<link rel="canonical">` after its title: its own
+`https://patterntrackpro.com/...` address, the same as its `og:url`. Only the home page ends in a slash. `tools/check_site.py` checks it.
+
 ## 2026-12-14 item 190 (47): social links in the footer
 
-**Pushed** 2026-12-14 with all seven links; John stopped it, but the push had already gone through. The Instagram link was then taken out in a later commit that is **not pushed**: wait for John. Put it back (from `0f6cd1e`) only when John confirms the Instagram account is John's.
+**Live** since 2026-12-14 with six links. The Instagram link was published by mistake, then taken out and that **was pushed** the same day
+(`f14e0dc`, checked on all four pages). Put it back (from `0f6cd1e`) only when John confirms the Instagram account is John's.
 Check each account exists under the name PatternTrack first. Send the Discord invite link when there is one.
 
 1. Footer of `index.html`, `privacy.html`, `terms.html`, `disclaimer.html`: X, Instagram, YouTube, TikTok, Stocktwits, Reddit,

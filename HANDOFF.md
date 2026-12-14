@@ -26,7 +26,7 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 
 ## 2026-12-14 item 190 (47): social links in the footer
 
-**Pushed** 2026-12-14 (John said "Yes, go live").
+**Pushed** 2026-12-14 with all seven links; John stopped it, but the push had already gone through. The Instagram link was then taken out in a later commit that is **not pushed**: wait for John. Put it back (from `0f6cd1e`) only when John confirms the Instagram account is John's.
 Check each account exists under the name PatternTrack first. Send the Discord invite link when there is one.
 
 1. Footer of `index.html`, `privacy.html`, `terms.html`, `disclaimer.html`: X, Instagram, YouTube, TikTok, Stocktwits, Reddit,

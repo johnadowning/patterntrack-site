@@ -24,6 +24,20 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `images/og-image.png` | The link-preview picture (1200 x 630), made by `tools/make_preview.py` from `tools/og_image.html` (item 174) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
+## 2026-12-14 item 190 (47): social links in the footer
+
+**John to do:** the links are committed here but **not pushed** (this repo is public): they go live when it is pushed.
+Check each account exists under the name PatternTrack first. Send the Discord invite link when there is one.
+
+1. Footer of `index.html`, `privacy.html`, `terms.html`, `disclaimer.html`: X, Instagram, YouTube, TikTok, Stocktwits, Reddit,
+   Facebook (`nav.social`, drawn in the page as SVG, nothing loaded from those sites). One colour from the theme, each opens
+   in a new tab and has a label for screen readers. `404.html` and `connected.html` have no footer, so no links.
+2. The site has no contact or about area outside the legal pages, so the footer is the only place.
+3. **Discord** is a comment in each of the four footers: put the invite link in `href` and take away the comment marks.
+4. Stocktwits is a plain "ST" drawn here, not their logo.
+5. Pictures: `screenshots/item190-before`, `screenshots/item190-after`. `index` is now longer than 14,000 px on a phone: take it
+   with `HEIGHT=20000`, or the footer is cut off.
+
 ## 2026-12-12 item 183: the new scanner layout and Overview
 
 **John to do:** nothing.

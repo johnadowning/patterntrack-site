@@ -26,7 +26,7 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 
 ## 2026-12-14 item 190 (47): social links in the footer
 
-**John to do:** the links are committed here but **not pushed** (this repo is public): they go live when it is pushed.
+**Pushed** 2026-12-14 (John said "Yes, go live").
 Check each account exists under the name PatternTrack first. Send the Discord invite link when there is one.
 
 1. Footer of `index.html`, `privacy.html`, `terms.html`, `disclaimer.html`: X, Instagram, YouTube, TikTok, Stocktwits, Reddit,

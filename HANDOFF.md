@@ -29,11 +29,21 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 Every page (`index`, `privacy`, `terms`, `disclaimer`, `connected`, `404`) has one `<link rel="canonical">` after its title: its own
 `https://patterntrackpro.com/...` address, the same as its `og:url`. Only the home page ends in a slash. `tools/check_site.py` checks it.
 
+## 2026-12-15 item 192 (66): Paper section, Instagram back
+
+- `#paper` on the home page: one heading "Everything works in Paper too" with one Paper badge, the line "Practice with no real
+  money. Same tools as live.", the ten features as check-mark tiles (2 across on a phone, 3 on a tablet, 5 on a wide screen;
+  `.paper-list` in `styles.css`) with the shorter names, and "Paper and live results stay separate. They're never added
+  together." The ten repeated Paper badges are gone, and so is the small "PAPER TRADING" label over the heading (the heading
+  says it now).
+- Instagram is back in the four footers (above).
+- Pictures (phone and desktop, light and dark, before and after): `screenshots/item192-before`, `screenshots/item192-after`.
+
 ## 2026-12-14 item 190 (47): social links in the footer
 
-**Live** since 2026-12-14 with six links. The Instagram link was published by mistake, then taken out and that **was pushed** the same day
-(`f14e0dc`, checked on all four pages). Put it back (from `0f6cd1e`) only when John confirms the Instagram account is John's.
-Check each account exists under the name PatternTrack first. Send the Discord invite link when there is one.
+**Live** since 2026-12-14. The Instagram link was published by mistake, taken out the same day (`f14e0dc`), and **put back
+in item 192 (2026-12-15) at John's request**: `https://instagram.com/patterntrack`, after X, on all four pages. Seven links now.
+Send the Discord invite link when there is one.
 
 1. Footer of `index.html`, `privacy.html`, `terms.html`, `disclaimer.html`: X, Instagram, YouTube, TikTok, Stocktwits, Reddit,
    Facebook (`nav.social`, drawn in the page as SVG, nothing loaded from those sites). One colour from the theme, each opens

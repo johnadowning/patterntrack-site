@@ -75,11 +75,18 @@
     });
   }
 
-  // ---- a screenshot opens full size over the page when clicked or tapped; a click, Esc or the button closes it
+  // ---- item 196: only the five app pictures marked data-zoom (Overview, Trader profile, Scanner, Check this trade,
+  // Pattern AI) open full screen when clicked or tapped: the picture fills the screen edge to edge, in proportion, on a
+  // dark backdrop (the browser's own full screen where it allows it). A click, Esc or the X closes it. No other picture
+  // or video reacts to a click.
   var zoomed = null, before = null;
   function closeZoom() {
     if (!zoomed) return;
-    zoomed.remove(); zoomed = null;
+    var box = zoomed;
+    zoomed = null;
+    if (document.fullscreenElement === box && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    else if (document.webkitFullscreenElement === box && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    box.remove();
     document.body.style.overflow = '';
     if (before) before.focus();
   }
@@ -94,24 +101,32 @@
     big.src = img.currentSrc || img.src;
     big.alt = img.alt;
     var close = document.createElement('button');
-    close.type = 'button'; close.textContent = '×'; close.setAttribute('aria-label', 'Close the picture');
-    zoomed.appendChild(close); zoomed.appendChild(big);
+    close.type = 'button'; close.textContent = '\u00d7'; close.setAttribute('aria-label', 'Close the picture');
+    close.addEventListener('click', function (e) { e.stopPropagation(); closeZoom(); });
+    zoomed.appendChild(big); zoomed.appendChild(close);
     zoomed.addEventListener('click', closeZoom);
     document.body.appendChild(zoomed);
     document.body.style.overflow = 'hidden';
+    var full = zoomed.requestFullscreen || zoomed.webkitRequestFullscreen;
+    if (full) { try { var r = full.call(zoomed); if (r && r.catch) r.catch(function () {}); } catch (err) {} }
     close.focus();
   }
+  function leftFullscreen() {           // Esc in the browser's full screen leaves it first: close the picture too
+    if (zoomed && !document.fullscreenElement && !document.webkitFullscreenElement) closeZoom();
+  }
+  document.addEventListener('fullscreenchange', leftFullscreen);
+  document.addEventListener('webkitfullscreenchange', leftFullscreen);
   document.addEventListener('click', function (e) {
-    var img = e.target.closest && e.target.closest('.shot img');
+    var img = e.target.closest && e.target.closest('img[data-zoom]');
     if (img && !zoomed) openZoom(img);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { closeZoom(); hideTip(); }
-    var img = e.target.closest && e.target.closest('.shot img');
-    if (img && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openZoom(img); }
+    var img = e.target.closest && e.target.closest('img[data-zoom]');
+    if (img && !zoomed && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openZoom(img); }
   });
   function zoomable() {
-    var imgs = document.querySelectorAll('.shot img');
+    var imgs = document.querySelectorAll('img[data-zoom]');
     for (var i = 0; i < imgs.length; i++) {
       imgs[i].setAttribute('tabindex', '0');
       imgs[i].setAttribute('role', 'button');
@@ -272,7 +287,24 @@
   }
   if (reduce && reduce.addEventListener) reduce.addEventListener('change', calmVideo);
 
+  // ---- item 196: no picture-in-picture on any video (Edge and Chrome could pop the replay out on their own): the
+  // attribute is in the page too; this also covers any video added later, and puts one back if a browser pops it out.
+  function noPictureInPicture() {
+    var videos = document.querySelectorAll('video');
+    for (var i = 0; i < videos.length; i++) {
+      videos[i].disablePictureInPicture = true;
+      videos[i].setAttribute('disablepictureinpicture', '');
+      videos[i].setAttribute('controlslist', 'nopictureinpicture nodownload noremoteplayback');
+      videos[i].autoPictureInPicture = false;
+      videos[i].removeAttribute('autopictureinpicture');
+      videos[i].addEventListener('enterpictureinpicture', function () {
+        if (document.exitPictureInPicture) document.exitPictureInPicture().catch(function () {});
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    noPictureInPicture();
     calmVideo();
     paint();
     year();

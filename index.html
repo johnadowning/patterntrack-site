@@ -68,11 +68,11 @@
       <p class="small-print paper-line">New to trading? Every feature works with <a href="#paper">paper trading</a> too, with no real money.</p>
       <figure class="demo">
         <div class="shot">
-          <video class="demo-video only-light" muted loop playsinline preload="none" poster="images/replay-demo-light-poster.jpg" width="1920" height="1032" aria-label="Trade replay of a made-up trade: each candle builds tick by tick; a buy on a short pullback above VWAP, a fast run higher, a sell into strength, then the stock keeps running and the money left on the table shows">
+          <video class="demo-video only-light" muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture nodownload noremoteplayback" preload="none" poster="images/replay-demo-light-poster.jpg" width="1920" height="1032" aria-label="Trade replay of a made-up trade: each candle builds tick by tick; a buy on a short pullback above VWAP, a fast run higher, a sell into strength, then the stock keeps running and the money left on the table shows">
             <source src="images/replay-demo-light.webm" type="video/webm">
             <source src="images/replay-demo-light.mp4" type="video/mp4">
           </video>
-          <video class="demo-video only-dark" muted loop playsinline preload="none" poster="images/replay-demo-poster.jpg" width="1920" height="1032" aria-label="Trade replay of a made-up trade: each candle builds tick by tick; a buy on a short pullback above VWAP, a fast run higher, a sell into strength, then the stock keeps running and the money left on the table shows">
+          <video class="demo-video only-dark" muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture nodownload noremoteplayback" preload="none" poster="images/replay-demo-poster.jpg" width="1920" height="1032" aria-label="Trade replay of a made-up trade: each candle builds tick by tick; a buy on a short pullback above VWAP, a fast run higher, a sell into strength, then the stock keeps running and the money left on the table shows">
             <source src="images/replay-demo.webm" type="video/webm">
             <source src="images/replay-demo.mp4" type="video/mp4">
           </video>
@@ -84,8 +84,8 @@
         <button class="theme-try" type="button">Try dark mode</button>
       </figure>
       <div class="shot overview-shot">
-        <img class="only-light" src="images/overview-light.png" alt="PatternTrack's Overview page on made-up trades: twelve boxes in two rows (net P/L $1,065.00 on 84 trades, a 60.7% win rate, your edge +0.14R, profit factor 1.45, average winner $67.04 and loser -$71.33, $12.68 per trade, longest runs 6 wins and 5 losses, best and worst day in dollars and in R, best and worst trade in dollars and in R), the Running P/L from November 2 to December 10, 2026 (an uneven climb that ends up), and the Daily P/L: a green or red bar for each of the last 14 trading days" width="1600" height="644" loading="lazy">
-        <img class="only-dark" src="images/overview-dark.png" alt="PatternTrack's Overview page in dark mode" width="1600" height="644" loading="lazy">
+        <img class="only-light" src="images/overview-light.png" alt="PatternTrack's whole Overview window on made-up trades: the sidebar, twelve boxes (net P/L $2,173.00 on 84 trades, a 60.7% win rate, your edge +0.25R, profit factor 2.68, average winner $67.90 and loser -$39.09), the Running P/L climbing steadily from November 2 to December 10, 2026, the Daily P/L with mostly green bars and two small red ones, the last 5 trades with their setups (Micro pullback, Bull flag, Dip buy, ABCD), and the clock at 4:35 PM ET, After hours" width="2560" height="1600" loading="lazy" data-zoom>
+        <img class="only-dark" src="images/overview-dark.png" alt="PatternTrack's whole Overview window in dark mode, on made-up trades" width="2560" height="1600" loading="lazy" data-zoom>
       </div>
     </div>
   </div>
@@ -169,25 +169,16 @@
           <p class="net">Net: cost you $14.00</p>
         </div>
 
-        <div class="app-card profile" aria-labelledby="profile-title">
-          <h4 id="profile-title">Trader profile</h4>
-          <p class="muted">Nine parts of your trading, each scored 0 to 100 from your own trades. The solid shape is this month; the dashed line is your lifetime. Hover over a dot (or tap it on a phone) to see how it is worked out.</p>
-          <ul class="key">
-            <li><span class="dot strong"></span>Strong</li>
-            <li><span class="dot okay"></span>Okay</li>
-            <li><span class="dot work"></span>Work on this</li>
-            <li><span class="line"></span>This month</li>
-            <li><span class="line dashed"></span>Lifetime</li>
-          </ul>
-          <div class="radar" id="radar">
-            <noscript><p class="muted">The Trader profile chart needs JavaScript.</p></noscript>
-          </div>
+        <!-- item 196: Performance > Trader profile, the whole window, made-up trades (it was an HTML radar chart) -->
+        <div class="shot">
+          <img class="only-light" src="images/trader-profile-light.png" alt="Performance, Trader profile, the whole window on made-up trades: nine parts of your trading scored 0 to 100 (Discipline, Entry timing, Patience, Risk control, Loss control, Composure, Win rate, Reward to risk, Consistency), mostly green for Strong with Loss control in yellow for Okay; the solid shape is this week, the dashed line your lifetime" width="2560" height="1600" loading="lazy" data-zoom>
+          <img class="only-dark" src="images/trader-profile-dark.png" alt="Performance, Trader profile, dark mode, on made-up trades" width="2560" height="1600" loading="lazy" data-zoom>
         </div>
 
-        <!-- item 195: Performance > Charts > Improving / weakening, made-up trades -->
+        <!-- item 195: Performance > Charts > Improving / weakening, made-up trades (item 196: the whole window) -->
         <div class="shot">
-          <img class="only-light" src="images/improving-weakening-light.png" alt="Performance chart Improving / weakening on made-up trades: average R per trade for all days and for Monday to Friday, the last 3 weeks in purple against the 3 weeks before in light purple. Average R went down from +0.2R to +0.1R, and trades that kept your rules from 100% to 85%" width="1600" height="585" loading="lazy">
-          <img class="only-dark" src="images/improving-weakening-dark.png" alt="Improving / weakening chart, dark mode" width="1600" height="585" loading="lazy">
+          <img class="only-light" src="images/improving-weakening-light.png" alt="Performance, Charts, Improving / weakening, the whole window on made-up trades: average R per trade for all days and for Monday to Friday, the last 3 weeks in purple against the 3 weeks before in light purple (average R went up from +0.2R to +0.3R), and the share of trades that kept your rules" width="2560" height="1600" loading="lazy">
+          <img class="only-dark" src="images/improving-weakening-dark.png" alt="Improving / weakening chart, dark mode" width="2560" height="1600" loading="lazy">
         </div>
       </article>
 
@@ -229,17 +220,15 @@
           <p class="muted grade-note">Grades describe the setup, not a signal to buy.</p>
         </div>
 
-        <!-- item 195: the alert card and Scanner (Beta), made-up stocks and test numbers -->
-        <div class="shot fit">
-          <img class="only-light" src="images/alert-card-light.png" alt="The alert card for a new Scanner hit on the made-up stock TUVW, grade B at $9.08: traded TUVW 8 times before, $131.00 in all, 5 of 8 wins; your trades on grade B hits: 6, 83% wins; and a share size from your rules of 100 shares, risking $45.00 to a stop at $8.63" width="570" height="362" loading="lazy">
-          <img class="only-dark" src="images/alert-card-dark.png" alt="The alert card for a new Scanner hit, dark mode" width="570" height="362" loading="lazy">
-        </div>
-        <div>
-          <p><strong>Scanner (Beta), in testing:</strong> the same list with three more columns. Setup now says what each stock's 1-minute chart is doing, Win rate is how often your own trades with that setup won, and Run odds is the chance the stock goes 10% higher within 30 minutes before it drops 5%. A description, not a signal.</p>
-        </div>
+        <!-- item 196: the regular Scanner, the whole window, made-up stocks (no Scanner (Beta) on the site) -->
         <div class="shot">
-          <img class="only-light" src="images/scanner-beta-light.png" alt="Scanner (Beta) on twelve made-up stocks with test numbers: price, gain, Rel Vol, float, Setup now (for example Bull flag, Pullback, VWAP reclaim, Micro pullback, Chase, Fading or Quiet), your Win rate on that setup (for example 58% on Bull flag and 62% on Micro pullback), Run odds from 12% to 46%, grade and risk light" width="1600" height="845" loading="lazy">
-          <img class="only-dark" src="images/scanner-beta-dark.png" alt="Scanner (Beta), dark mode" width="1600" height="845" loading="lazy">
+          <img class="only-light" src="images/scanner-light.png" alt="The whole Scanner window at 10:05 AM ET, market Open, on twelve made-up stocks: price, gain, Rel Vol, float, volume, news, grade and risk light, sorted by gain; FGHI +88% with a high risk light, ABCD and JKLM graded A with news, TUVW, BCDE, QRST and WXYZ graded B with low risk" width="2560" height="1600" loading="lazy" data-zoom>
+          <img class="only-dark" src="images/scanner-dark.png" alt="The whole Scanner window in dark mode, on made-up stocks" width="2560" height="1600" loading="lazy" data-zoom>
+        </div>
+        <!-- item 196: the alert card for a new hit, at the bottom right of the whole window, made-up stock -->
+        <div class="shot">
+          <img class="only-light" src="images/alert-card-light.png" alt="The Scanner window with the alert card for a new hit at the bottom right: TUVW, grade B at $9.08; traded TUVW 8 times before, 4 of 8 wins; your trades on grade B hits; and a share size from your rules of 100 shares, risking $45.00 to a stop at $8.63. Made-up stock and trades" width="2560" height="1600" loading="lazy">
+          <img class="only-dark" src="images/alert-card-dark.png" alt="The Scanner window with a new hit's alert card, dark mode" width="2560" height="1600" loading="lazy">
         </div>
       </article>
 
@@ -281,6 +270,11 @@
             <p class="muted">Take a breath. You can close this in 10 s.</p>
           </div>
         </div>
+        <!-- item 196: the three result windows over the dimmed Scanner window, made-up stocks -->
+        <div class="shot">
+          <img class="only-light" src="images/check-trade-light.png" alt="Check this trade in PatternTrack: three result windows side by side over the dimmed Scanner. ABCD: All your rules pass, 100 shares, risk to stop $25.00, traded ABCD 8 times before. QRST: the share size cut from 100 to 60 to keep the risk at $30.00. FGHI: Rules failed, a red light chase and the daily loss limit reached, with a 10 second wait. Made-up stocks" width="2560" height="1600" loading="lazy" data-zoom>
+          <img class="only-dark" src="images/check-trade-dark.png" alt="Check this trade's three result windows over the Scanner, dark mode, made-up stocks" width="2560" height="1600" loading="lazy" data-zoom>
+        </div>
         <p class="note">It only checks your own rules. It is not advice or a recommendation to trade, and PatternTrack never places orders.</p>
       </article>
 
@@ -291,10 +285,10 @@
           <p>Replay any trade at real speed or faster, with your buys, sells and stop on the chart, and see where the stock went after you got out.</p>
           <p>Every trade is in Trade history, with its R, any rule it broke, and a Replay button.</p>
         </div>
-        <!-- item 195: Trade history, made-up trades -->
+        <!-- item 195: Trade history, made-up trades (item 196: the whole window) -->
         <div class="shot">
-          <img class="only-light" src="images/trade-history-light.png" alt="Trade history on made-up trades: 84 closed trades, average winner $67.04 and loser -$71.33; for each trade a red flag when a rule was broken, the stock, shares, entry and exit times, average exit, net after fees, R and a Replay button" width="1360" height="612" loading="lazy">
-          <img class="only-dark" src="images/trade-history-dark.png" alt="Trade history, dark mode" width="1360" height="612" loading="lazy">
+          <img class="only-light" src="images/trade-history-light.png" alt="The whole Trade history window on made-up trades: 84 closed trades, average winner $67.90 and loser -$39.09; for each trade any rule flag, the stock, shares, entry and exit times, how long it was held, average entry and exit, net after fees, R, a Replay button and its setup (Micro pullback, Bull flag, Dip buy, VWAP reclaim, ABCD)" width="2560" height="1600" loading="lazy">
+          <img class="only-dark" src="images/trade-history-dark.png" alt="Trade history, dark mode" width="2560" height="1600" loading="lazy">
         </div>
         <div class="shot">
           <img class="only-light" src="images/replay-light.png" alt="Trade replay of a made-up trade on DEMO: 1-minute candles, a buy of 200 at $4.84 on a pullback above VWAP, the stop at $4.79, a sell at $5.72 into a fast run, and orange dotted lines for the money left on the table: 5m best $6.27, left $110; 15m best $6.61, left $178" width="1920" height="940" loading="lazy">
@@ -338,6 +332,11 @@
           </div>
           <p class="ai-sample">A sample answer on made-up trades.</p>
         </div>
+        <!-- item 196: the Pattern AI page, the whole window, made-up trades (the HTML text above stays, so it reads on a phone) -->
+        <div class="shot">
+          <img class="only-light" src="images/pattern-ai-chat-light.png" alt="The whole Pattern AI window on made-up trades: the ten one-click questions, then two questions and answers. What's my best time of day? 10:00 to 10:30 AM made the most, 34 trades, 62% winners, +$831. Am I cutting my winners too early? Often, yes: 51 of 84 trades were winners. Not financial advice" width="2560" height="1600" loading="lazy" data-zoom>
+          <img class="only-dark" src="images/pattern-ai-chat-dark.png" alt="The Pattern AI window, dark mode, made-up trades" width="2560" height="1600" loading="lazy" data-zoom>
+        </div>
       </article>
 
       <article class="feature wide" id="backtest">
@@ -349,14 +348,14 @@
           <p>On your own trades, pick a Risk light (green, yellow, red or not rated) to see what you would have made taking only those.</p>
           <p class="small-print">Hindsight test on past data. Results don't guarantee future results. Not financial advice.</p>
         </div>
-        <div class="shot fit">
-          <img class="only-light" src="images/backtest-light.png" alt="Backtest on made-up test stocks: Scanner grade A and B, risk light Any, entry on a pullback above VWAP, stop under the setup's low, a 2R target and $250 risk per trade. Results: 6 trades, 66.7% win rate, +1.00R average, $1,499.91 net, and a running P/L line rising from $0" width="1091" height="1160" loading="lazy">
-          <img class="only-dark" src="images/backtest-dark.png" alt="Backtest, dark mode" width="1091" height="1160" loading="lazy">
+        <div class="shot">
+          <img class="only-light" src="images/backtest-light.png" alt="The whole Backtest window, Scanner stocks, on made-up test stocks: Scanner grade A and B, risk light Any, entry on a pullback above VWAP, stop under the setup's low, a 2R target and $250 risk per trade. Results: 6 trades, 66.7% win rate, +1.00R average, $1,499.91 net, and a running P/L line rising from $0" width="2560" height="1600" loading="lazy">
+          <img class="only-dark" src="images/backtest-dark.png" alt="Backtest, dark mode" width="2560" height="1600" loading="lazy">
         </div>
         <!-- item 195: Backtest > My trades with the Risk light drop-down open, made-up trades -->
-        <div class="shot fit">
-          <img class="only-light" src="images/backtest-risk-light.png" alt="Backtest, My trades, on made-up trades with the Risk light drop-down open (Any, Green, Yellow, Red, Not rated) and Green picked: as you traded, 63 trades, 60.3% win rate, +0.12R, $803.00 net; green lights only, 40 trades, 55.0%, +0.04R, $325.00 net; both running P/L lines and each trade's grade, risk light and whether the rules kept it" width="1562" height="1052" loading="lazy">
-          <img class="only-dark" src="images/backtest-risk-dark.png" alt="Backtest with the Risk light drop-down open, dark mode" width="1562" height="1052" loading="lazy">
+        <div class="shot">
+          <img class="only-light" src="images/backtest-risk-light.png" alt="The whole Backtest window, My trades, on made-up trades with the Risk light drop-down open (Any, Green, Yellow, Red, Not rated) and Green picked: what you did, 66 trades, 60.6% win rate, +0.30R, $1,723.00 net; with these rules, 41 trades, 56.1%, +0.18R, $626.00 net; both running P/L lines and each trade's setup, grade, risk light and whether the rules kept it" width="2560" height="1600" loading="lazy">
+          <img class="only-dark" src="images/backtest-risk-dark.png" alt="Backtest with the Risk light drop-down open, dark mode" width="2560" height="1600" loading="lazy">
         </div>
       </article>
 
@@ -366,9 +365,9 @@
           <h3>The same journal on every computer</h3>
           <p>Sign in with your email to sync your journal across computers.</p>
         </div>
-        <div class="shot fit">
-          <img class="only-light" src="images/cloud-light.png" alt="Settings, Account: signed in as trader@example.com; Cloud sync on, synced 2 minutes ago, Sync now" width="940" height="466" loading="lazy">
-          <img class="only-dark" src="images/cloud-dark.png" alt="Account and Cloud sync settings, dark mode" width="940" height="466" loading="lazy">
+        <div class="shot">
+          <img class="only-light" src="images/cloud-light.png" alt="The whole Settings window, Account: signed in as trader@example.com; Cloud sync on, synced 2 minutes ago, Sync now" width="2560" height="1600" loading="lazy">
+          <img class="only-dark" src="images/cloud-dark.png" alt="Account and Cloud sync settings, dark mode" width="2560" height="1600" loading="lazy">
         </div>
         <div>
           <p><strong>On your phone, in testing:</strong> the same trades with their R and setup tags, and the Scanner's list. Like the desktop app, it never connects to a broker.</p>
@@ -415,11 +414,11 @@
       <p class="section-lead">Every page of PatternTrack comes in light and dark. Switch with one click in the sidebar; your choice is remembered. Paper and live trading look the same in both.</p>
       <div class="pair">
         <figure class="shot">
-          <img src="images/darkmode-light.png" alt="PatternTrack's Overview in light mode" width="1280" height="720" loading="lazy">
+          <img src="images/overview-light.png" alt="PatternTrack's whole Overview window in light mode, on made-up trades" width="2560" height="1600" loading="lazy" data-zoom>
           <figcaption>Light</figcaption>
         </figure>
         <figure class="shot">
-          <img src="images/darkmode-dark.png" alt="PatternTrack's Overview in dark mode" width="1280" height="720" loading="lazy">
+          <img src="images/overview-dark.png" alt="PatternTrack's whole Overview window in dark mode, on made-up trades" width="2560" height="1600" loading="lazy" data-zoom>
           <figcaption>Dark</figcaption>
         </figure>
       </div>

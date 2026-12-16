@@ -149,7 +149,7 @@ a:hover { color: var(--purple-strong); }
 }
 .small-print { color: var(--text2); font-size: 14px; margin-top: 12px; }
 
-.shot img { cursor: zoom-in; }
+.shot img[data-zoom] { cursor: zoom-in; }   /* item 196: only the five full-screen pictures */
 
 .shot {
   border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);
@@ -302,10 +302,6 @@ footer .fine { font-size: 13px; }
 .pair figcaption { text-align: center; font-weight: 600; padding: 8px; color: var(--text2); }
 
 /* Click a picture: it opens full size over the page */
-.zoom { position: fixed; inset: 0; z-index: 20; background: rgba(8, 12, 28, 0.86); overflow: auto; display: flex; padding: 56px 16px 24px; }
-.zoom img { margin: auto; max-width: none; width: auto; cursor: zoom-out; border-radius: 8px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
-.zoom button { position: fixed; top: 12px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; font-size: 26px; line-height: 1; cursor: pointer; background: #fff; color: #141a3c; }
-@media (min-width: 900px) { .zoom img { max-width: 100%; } }   /* phones: full size, scroll to read */
 .shot.fit { width: fit-content; max-width: 100%; }
 .app-card .muted { font-size: 16px; }
 .app-card .headline { font-size: 19px; }
@@ -480,3 +476,13 @@ footer .fine { font-size: 13px; }
 .paper-list li::before { content: "\2713"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--good); font-weight: 700; }
 @media (min-width: 700px) { .paper-list { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 1000px) { .paper-list { grid-template-columns: repeat(5, 1fr); } .paper-list li { font-size: 16px; } }
+
+/* item 196: a data-zoom picture fills the whole screen edge to edge, in proportion, on a dark backdrop */
+.zoom { position: fixed; inset: 0; z-index: 50; background: #05070f; display: flex; align-items: center;
+        justify-content: center; padding: 0; margin: 0; cursor: zoom-out; }
+.zoom img { width: 100vw; height: 100vh; max-width: none; max-height: none; object-fit: contain; border-radius: 0;
+            box-shadow: none; image-rendering: auto; display: block; }
+.zoom button { position: fixed; top: 14px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0;
+               font-size: 26px; line-height: 1; cursor: pointer; background: rgba(255, 255, 255, 0.92); color: #141a3c;
+               box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); z-index: 1; }
+.zoom button:focus-visible { outline: 3px solid #8b7cff; outline-offset: 2px; }

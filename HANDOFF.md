@@ -24,6 +24,67 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `images/og-image.png` | The link-preview picture (1200 x 630), made by `tools/make_preview.py` from `tools/og_image.html` (item 174) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
+## 2026-12-15 item 196: whole-window app pictures from a nicer demo book
+
+**John to do:** look at the page (light and dark), then commit and push (not done here). Tag `before-196` is the
+state before, in this repo and the app repo. `script.js`, `styles.css` and the `<video>` tags were changed at the same
+time by another job (the `data-zoom` full-screen pictures); this job only touched `images/`, `tools/crop_app_shots.py`,
+the `<img>` tags in `index.html` and this file.
+
+- **Every app picture is now the whole PatternTrack window**, 2560 x 1600 (a 2560 x 1600 screen at 125%), PNG, each
+  under 600 KB: full sidebar (no Scanner (Beta)), Paper trading and Dark mode switches, Settings, Help, the ET clock
+  and its market badge. No crops any more. No "Update and restart" note. The account is the made-up
+  "Demo · Account …0000"; the only email is trader@example.com; the Scanner's prep and Schwab sign-in lines are
+  made-up too (no real sign-in date).
+- **The demo book** (app `tools/site_sample.py`): 84 trades Nov 2 - Dec 10, 2026, 51 winners (61%), 23 green days and 5
+  small red ones, +$2,173, +0.25R, profit factor 2.68, a setup on every trade (Bull flag, VWAP reclaim, Micro pullback,
+  ABCD, Dip buy), 1-minute bars for every trade (so Trader profile, Entry coach and After exit are filled), rules
+  from before the book. Made-up tickers only.
+- **Pictures and where they are** (light and dark each):
+  - `overview-*`: the top picture and both pictures in "Easy on the eyes" (`darkmode-*` are gone). After hours.
+  - `trader-profile-*`: "What your habits cost you", in place of the HTML radar chart (the radar's code in
+    script.js finds no `#radar` and does nothing).
+  - `scanner-*` (the regular Scanner, full list, Open) and `alert-card-*` (the same window with the new-hit card at
+    the bottom right): the scanner section. `scanner-beta-*` and the Beta paragraph are gone.
+  - `check-trade-*`: "Check your plan before you click buy", under the HTML cards: the three result windows (ABCD
+    passes, QRST share size cut 100 -> 60, FGHI rules failed) side by side over the dimmed Scanner window.
+  - `pattern-ai-chat-*`: under the HTML Pattern AI card (kept, so the text reads on a phone): two questions and answers.
+  - `trade-history-*`, `improving-weakening-*`, `backtest-*` (Scanner stocks), `backtest-risk-*` (My trades with the
+    Risk light drop-down open), `cloud-*` (Settings > Account): remade as whole windows. Phone pictures unchanged.
+- **`data-zoom`** is on exactly: both Overview pictures at the top and both in "Easy on the eyes", Trader profile,
+  Scanner, Check this trade and Pattern AI (light and dark). No other picture.
+
+**To remake them** (from the app folder `TradeAnalyzer-qt`, never a visible window, test data only):
+
+1. Put `{"screens":[{"name":"big","x":0,"y":0,"width":2560,"height":1600,"logicalDpi":96,"logicalBaseDpi":96,"dpr":1}]}`
+   in `screenshots/item196-site/offscreen1600.json` (screenshots/ is git-ignored).
+2. `QT_QPA_PLATFORM='offscreen:configfile=screenshots/item196-site/offscreen1600.json' QT_QPA_FONTDIR=C:/Windows/Fonts
+   SITE_SAMPLE=1 SITE_GRADES=1 EXPERIENCED=1 SCALES=1.25 NO_100=1
+   ONLY=site-full-overview,site-full-profile,site-full-scanner,site-full-check,site-full-alert,site-full-ai,site-full-history,site-full-weeks,site-full-risk,site-full-cloud
+   py -3.13 tools/qt_screenshots.py screenshots/item196-site/full`
+3. The Backtest picture without SITE_GRADES (its made-up grades would count as Scanner flags):
+   the same with `SITE_SAMPLE=1 BACKTEST_SAMPLE=1 EXPERIENCED=1 SCALES=1.25 NO_100=1 ONLY=site-full-backtest`.
+4. A shot sometimes crashes offscreen (the run prints `<name> exit <code>`): run the same line again with `KEEP=1`.
+5. Here: `py -3.13 tools/crop_app_shots.py ../TradeAnalyzer-qt/screenshots/item196-site/full images`, then
+   `py -3.13 tools/check_site.py`, and the app's site tests (`test_item176_site_tickers test_item177_site
+   test_item178_site test_item179_site test_item181_site`).
+
+
+### Full screen and picture-in-picture (item 196, done in the main session)
+- `script.js`: only `img[data-zoom]` opens (Overview top + both "Easy on the eyes", Trader profile, Scanner, Check this
+  trade, Pattern AI; light and dark = 12 tags). The picture fills the screen edge to edge (`object-fit: contain`, dark
+  `#05070f` backdrop, `styles.css` item 196 block) and asks for the browser's own full screen. A click, Esc (also leaving
+  the browser's full screen) or the X closes it. Other pictures no longer zoom (no zoom cursor, no button role).
+- Videos: `disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture ..."` in the page, and
+  `noPictureInPicture()` sets `disablePictureInPicture`, `autoPictureInPicture = false` on every video and leaves
+  picture-in-picture at once if a browser ever enters it, so the replay stays in its place.
+- Checked in a browser (local server): only those images open; X, click and Esc close; no sideways scroll at 375 px; light
+  and dark site themes; both videos report picture-in-picture off.
+- **Not changed:** the replay clip, its posters and `replay-*.png` (made by the app's `tools/replay_clip.py`, not a window
+  capture).
+- **No "Share size cut" window exists in the app:** a cut is the green "All your rules pass." with the 100 → 60 shares
+  box, so the middle window of the composite is that.
+
 ## 2026-12-15 item 195 (#84): fresh app pictures
 
 **John to do:** look at the page, then commit and push (not done here). Tag `before-195` is the state before.

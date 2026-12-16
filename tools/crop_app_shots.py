@@ -30,19 +30,36 @@ crops = {
     'ai': ('pattern-ai-laptop', [(300, 110, 1580, 812)], None),   # item 164: the ten questions, the answer and the box
     # item 164: the account card, then the Cloud sync card's heading, switch, Synced and Sync now (its long paragraph
     # and the Dropbox lines under it are left out)
-    'cloud': ('settings-cloud-on-laptop', [(300, 215, 940, 310), (300, 540, 940, 58), (300, 708, 940, 150),
-                                           (300, 910, 940, 22)], None),
+    # item 195: from the taller site-cloud shot (the card now has the Weekly recap email line, and Sync now fell
+    # below the laptop shot's bottom): the account card down to Sign out, then Cloud sync's heading, switch, Synced
+    # and Sync now, and the card's bottom
+    'cloud': ('site-cloud', [(300, 215, 940, 262), (300, 712, 940, 44), (300, 870, 940, 142),
+                             (300, 1073, 940, 18)], None),
     # item 176: no 'habits' picture any more: the Tight stops table is HTML in index.html (item 174), and the app's
     # tools/tight_sample.py uses real tickers (BIAF, KZIA, SMX), so its shot must not come back to the site
     # the whole window, light and dark, for the dark mode section (side by side, so made smaller)
     'darkmode': ('overview-cloud-on-laptop', [None], 1280),
     # item 167: Backtest (Pro) on the app's made-up sample (BKTA to BKTK): the rules card, then the results with the
     # running P/L line (shot: BACKTEST_SAMPLE=1 SCALES=1.5 NO_100=1 ONLY=backtest-site)
-    'backtest': ('backtest-site', [(137, 492, 1091, 545), (137, 1057, 1091, 604)], None),
+    # item 195: the card now has the Risk light drop-down (item 192), so it starts higher
+    'backtest': ('backtest-site', [(137, 448, 1091, 554), (137, 1024, 1091, 606)], None),
     # item 176: the top Overview picture: the 100% full-width shot down to the Today card, made 1600 wide
     # item 178: down to the end of the Running P/L chart (the new uneven demo book, Nov 2 - Dec 10, 2026)
     # item 183: down to the end of the Daily P/L chart (the second row of cards and the chart are new)
     'overview': ('overview-full', [(0, 0, 2560, 1030)], 1600, ''),
+    # item 195: new pictures, from the SITE_SAMPLE shots named site-* in the app's tools/qt_screenshots.py (1920 wide at
+    # 150%). Scanner (Beta): the title, buttons and clock, then the list with Setup now, Win rate and Run odds (the
+    # status card between them is left out: it shows this computer's own prep and Schwab sign-in lines)
+    'scanner-beta': ('site-beta', [(300, 0, 1600, 205), (300, 415, 1600, 640)], None),
+    # the alert card at the bottom right of the window (exactly its border: the big market clock is behind it)
+    'alert-card': ('site-alert', [(1323, 1412, 570, 362)], None),
+    # Trade history: the Completed trades line, then the table up to Replay (the Setup column says 'no chart yet')
+    'trade-history': ('site-history', [(300, 235, 1360, 72), (300, 410, 1360, 540)], None),
+    # Performance > Charts > Improving / weakening: the heading, the chart picker and the weekday chart
+    'improving-weakening': ('site-weeks', [(300, 300, 1600, 585)], None),
+    # Backtest > My trades with the Risk light drop-down open (Green picked): the rules card, the results, the running
+    # P/L and the first trades (shot with SITE_GRADES=1, so the trades have made-up grades and lights)
+    'backtest-risk': ('site-backtest-risk', [(300, 380, 1562, 1052)], None),
 }
 # Item 169: the app now draws its own news icon in the News column; the site puts its news pin (index.html, .news-pin,
 # the made-up headline on hover) over each A stock's icon. Blanked: the corner clock (this computer's own time, which

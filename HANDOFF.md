@@ -24,6 +24,42 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `images/og-image.png` | The link-preview picture (1200 x 630), made by `tools/make_preview.py` from `tools/og_image.html` (item 174) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
+## 2026-12-15 item 195 (#84): fresh app pictures
+
+**John to do:** look at the page, then commit and push (not done here). Tag `before-195` is the state before.
+
+1. **Remade from the current app** (made-up live book in the app's `tools/site_sample.py`, test data folder only):
+   `overview-*` (the 12 boxes in two rows, Running P/L and Daily P/L, 1600 x 644), `darkmode-*` (1280 x 720),
+   `backtest-*` (now with the Risk light drop-down, 1091 x 1160), `cloud-*` (with the new Weekly recap card layout, from a
+   taller shot, 940 x 466). Daily P/L now ends on Fri Dec 11 (the pictures' date) instead of the day they are remade.
+2. **New pictures** (light and dark, `index.html` has their sizes and alt text saying made-up trades / stocks):
+   - `improving-weakening-*` (1600 x 585): Performance > Charts > Improving / weakening, under the Trader profile in
+     "What your habits cost you".
+   - `alert-card-*` (570 x 362) and `scanner-beta-*` (1600 x 845): under the scanner table in "Find the stocks that are
+     moving", with a line for each. Scanner (Beta) is owner only in the app; the page calls it "in testing". Its Setup now,
+     Win rate and Run odds are made-up numbers (`site_sample.BETA_SETUPS`, `BETA_ODDS`, `SETUP_RECORD`).
+   - `trade-history-*` (1360 x 612): above the replay still in "Watch your trade again".
+   - `backtest-risk-*` (1562 x 1052): Backtest > My trades with the Risk light drop-down open and Green picked, under the
+     Backtest picture in "Try your rules before you risk real money".
+   - `phone-trades-*`, `phone-scanner-*` (390 x 844, 2x files): the phone app's sample mode (`npm run sample`: made-up
+     trades, no sign-in), in "The same journal on every computer", called "in testing". Its Settings tab was not used
+     (it shows sample@example.com).
+3. **Remake them** (from the app folder; offscreen, never a window: `QT_QPA_PLATFORM='offscreen:configfile=<json with one
+   2560 x 1440 screen>'` as a relative path, `QT_QPA_FONTDIR=C:/Windows/Fonts`):
+   - `SITE_SAMPLE=1 EXPERIENCED=1 BACKTEST_SAMPLE=1 SCALES=1.5 ONLY=overview-full,overview-cloud-on-laptop,backtest-site,site-cloud,site-beta,site-alert,site-history,site-weeks py -3.13 tools/qt_screenshots.py <folder>`
+   - `SITE_SAMPLE=1 SITE_GRADES=1 EXPERIENCED=1 SCALES=1.5 NO_100=1 ONLY=site-backtest-risk py -3.13 tools/qt_screenshots.py <folder>`
+     (a separate run: SITE_GRADES gives the live trades made-up grades and lights, which would also show up as Scanner
+     flags in `backtest-site`)
+   - then here: `py -3.13 tools/crop_app_shots.py <folder> images`. The first Backtest shot of a run sometimes comes out
+     missing: run it again with `KEEP=1`.
+   - The new `site-*` shots and their extras (fixed 10:05:12 AM ET clock for the scanner pictures, Beta page shown without
+     owner.json, an empty scan cache, the drop-down drawn into the picture) live only in `tools/qt_screenshots.py`'s
+     `SITE_WRAP`; normal runs are unchanged.
+   - Phone: `npm run sample` in `PatternTrack-mobile`, then headless Edge at 390 x 844, 2x (the script used is kept in the
+     app folder's `screenshots/item195-site/phone_shots.py`); save as `images/phone-<tab>-<mode>.png`.
+4. **Skipped:** the replay clip and its posters (unchanged). Pictures of the page (1440 and 375, light and dark) and every
+   shot and crop: the app folder's `screenshots/item195-site` (kept out of this repo).
+
 ## 2026-12-14 item 191 (54): canonical tags
 
 Every page (`index`, `privacy`, `terms`, `disclaimer`, `connected`, `404`) has one `<link rel="canonical">` after its title: its own

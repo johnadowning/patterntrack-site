@@ -505,5 +505,23 @@ footer .fine { font-size: 13px; }
 .profile-dots .tip[hidden] { display: none; }
 .profile-hint { margin: 4px 0 10px; }
 @media (max-width: 640px) { .profile-dots .tip { max-width: 78%; font-size: 12px; } .profile-dots .tip strong { font-size: 13px; } }
-/* item 198: the launch line by the waitlist buttons */
-.launch { margin: 10px 0 0; font-weight: 700; color: var(--purple); font-size: 15px; }
+/* item 200: the launch bar across the very top (it replaced item 198's purple line by the waitlist buttons). Bright
+   green with dark ink in light and dark (high contrast both ways); it scrolls away, the menu bar below stays */
+.launch-bar {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+  padding: 10px 16px; background: #22c55e; color: #052e16; text-decoration: none;
+  font-weight: 700; font-size: 15px; line-height: 1.35; text-align: center;
+}
+.launch-bar:hover { background: #2fd567; color: #052e16; }
+.launch-bar:hover .arrow { transform: translateX(3px); }
+.launch-bar:focus-visible { outline: 3px solid #052e16; outline-offset: -5px; }
+.launch-bar .cal { width: 20px; height: 20px; flex: none; }
+.launch-bar .words { min-width: 0; overflow-wrap: anywhere; }
+.launch-bar .nw { white-space: nowrap; }
+.launch-bar .arrow { flex: none; font-size: 18px; transition: transform .15s ease; }
+:root[data-theme="dark"] .launch-bar { background: #22c55e; color: #052e16; }
+@media (max-width: 520px) {
+  .launch-bar { font-size: 14px; padding: 9px 12px; gap: 8px; }
+  .launch-bar .dot { display: none; }
+  .launch-bar .words .nw:first-child { display: block; }
+}

@@ -24,6 +24,23 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `images/og-image.png` | The link-preview picture (1200 x 630), made by `tools/make_preview.py` from `tools/og_image.html` (item 174) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
+
+## Item 200 (2026-12-16): green launch bar, sections in the app's sidebar order, Check this trade picture
+
+- `index.html`: `<a class="launch-bar" href="#waitlist">` before the header (calendar icon, "Launching Feb 1st · First 100
+  lock founder pricing for life", arrow); `script.js` scrolls to the top sign-up and focuses its email box. The two
+  purple `.launch` lines are gone. `styles.css`: `.launch-bar` (#22c55e, ink #052e16, the same in dark; on phones the
+  first part is its own line).
+- Order: hero (replay video, Overview picture), promises, Features: Live scanner, Check this trade, Trade history (with
+  Trade replay, `#history`), Performance (`#habits`: Trader profile dots, Improving / weakening, Exiting early, Tight
+  stops), Pattern AI, Backtest; then Brokers, Paper, Cloud sync (`#cloud`, its own section now), Light and dark, On your
+  phone, Pricing, the bottom sign-up. Nav links (#features, #brokers, #pricing) unchanged; data-zoom count unchanged (20).
+  No Debriefs / Ticker memory / Profit / Price ranges section yet (no pictures).
+- `images/check-trade-*.png` remade (app `ONLY=site-full-check`, recipe below): the middle window says "Share size cut".
+- Checked at 375 and 1440 wide, light and dark: the bar shows and wraps, a click lands on the sign-up with the cursor in
+  the email box, no sideways scroll, full screen and Esc work, the Trader profile hover box shows. `tools/check_site.py`
+  OK. Published (John approved).
+
 ## 2026-12-16 item 198: launch line, Trader profile tip inside the picture, no built tables, phone section
 
 - **Launch line** under both waitlist buttons (`p.launch`): "Launching February 1st · first 100 get founder pricing for

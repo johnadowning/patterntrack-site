@@ -265,3 +265,17 @@
     for (var i = 0; i < forms.length; i++) setup(forms[i]);
   });
 })();
+
+// item 200: the green launch bar scrolls to the waitlist sign-up and puts the cursor in its email box
+(function () {
+  var bar = document.getElementById('launch-bar');
+  var form = document.getElementById('waitlist');
+  if (!bar || !form) return;
+  bar.addEventListener('click', function (event) {
+    event.preventDefault();
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var email = form.querySelector('input[type="email"]');
+    if (email) setTimeout(function () { email.focus({ preventScroll: true }); }, 450);
+    if (history.replaceState) history.replaceState(null, '', '#waitlist');
+  });
+})();

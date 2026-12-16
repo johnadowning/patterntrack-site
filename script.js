@@ -75,8 +75,8 @@
     });
   }
 
-  // ---- item 196: only the five app pictures marked data-zoom (Overview, Trader profile, Scanner, Check this trade,
-  // Pattern AI) open full screen when clicked or tapped: the picture fills the screen edge to edge, in proportion, on a
+  // ---- item 196: only the app pictures marked data-zoom (item 197: Overview, Scanner, Check this trade, Trade
+  // history, Pattern AI, Cloud sync and the Paper Overview; not the Trader profile, whose dots are hoverable) open full screen when clicked or tapped: the picture fills the screen edge to edge, in proportion, on a
   // dark backdrop (the browser's own full screen where it allows it). A click, Esc or the X closes it. No other picture
   // or video reacts to a click.
   var zoomed = null, before = null;
@@ -133,138 +133,68 @@
     }
   }
 
-  // ---- Trader profile: a live radar chart (test data), coloured like the app: Strong / Okay / Work on this.
-  // Hover over a dot (tap on a phone, or Tab to it) for the details, as in the app's pop-up.
-  // Item 164: the hover box is the app's short one: name, score (and lifetime), what it means (with the trade count),
-  // and one way to improve. [name, this month, lifetime, trades, meaning, way to improve]
-  var TRAITS = [
-    ['Discipline', 74, 68, 42, 'Trades with no rule breaks.', 'To improve: check your rules before every entry.'],
-    ['Entry timing', 58, 55, 36, 'Entries the Entry coach rated Good.', 'To improve: wait for a pullback or a flat base, not a spike.'],
-    ['Patience', 47, 52, 36, 'Trades that were not chases.', 'To improve: skip a stock that already ran; wait for the next setup.'],
-    ['Risk control', 86, 80, 42, 'Trades sized within your max risk.', 'To improve: size every trade from your stop.'],
-    ['Loss control', 79, 71, 16, 'Losses closed at or before your stop.', 'To improve: place a stop order as soon as you buy.'],
-    ['Composure', 53, 49, 42, 'Trades not taken right after a loss.', 'To improve: take a 10-minute break after a loss.'],
-    ['Win rate', 62, 57, 42, 'Trades that made money.', 'To improve: take only your best setup.'],
-    ['Reward to risk', 66, 61, 42, 'Your average win compared with your average loss.', 'To improve: hold winners to your target; cut losers at your stop.'],
-    ['Consistency', 44, 47, 14, 'Green days, and how steady your daily results are.', 'To improve: keep your size the same every day.']
+  // ---- item 197: the Trader profile is the app's own picture; each of its nine chart dots is a button laid over the
+  // picture at the same spot (x and y as a share of the picture, written by the app's screenshot tool). Hover, Tab to
+  // it or tap it to see the score and how it is worked out, in the box under the picture (it never covers the chart).
+  // [x, y, [the app's pop-up lines: name, score and lifetime; what it counts; one way to improve]]
+  var DOTS = [
+    [0.47705, 0.33125, ["Discipline · score 83 · Lifetime: 83", "Trades with no rule breaks. (24 trades)", "To improve: check your rules before every entry."]],
+    [0.57031, 0.41094, ["Entry timing · score 75 · Lifetime: 76", "Entries the Entry coach rated Good. (24 trades)", "To improve: wait for a pullback or a flat base, not a spike."]],
+    [0.65918, 0.53672, ["Patience · score 96 · Lifetime: 98", "Trades that were not chases. (24 trades)", "To improve: skip a stock that already ran; wait for the next setup."]],
+    [0.64404, 0.74297, ["Risk control · score 100 · Lifetime: 100", "Trades sized within your max risk. (24 trades)", "To improve: size every trade from your stop."]],
+    [0.52832, 0.81406, ["Loss control · score 78 · Lifetime: 82", "Losses closed at or before your stop. (9 trades)", "To improve: place a stop order as soon as you buy."]],
+    [0.45215, 0.69688, ["Composure · score 38 · Lifetime: 38", "Trades not taken right after a loss. (24 trades)", "To improve: take a 10-minute break after a loss."]],
+    [0.37256, 0.68516, ["Win rate · score 62 · Lifetime: 61", "Trades that made money. (24 trades)", "To improve: take only your best setup."]],
+    [0.34912, 0.55234, ["Reward to risk · Avg 2.1 to 1 · score 67 · Lifetime: 65", "Your average win compared with your average loss. (24 trades)", "To improve: hold winners to your target; cut losers at your stop."]],
+    [0.38721, 0.41719, ["Consistency · score 72 · Lifetime: 68", "Green days, and how steady your daily results are. (24 trades)", "To improve: keep your size the same every day."]]
   ];
-  // 'Avg 1.9 to 1' from the Reward to risk score, as the app (score = ratio / (1 + ratio) x 100)
-  function ratioText(score) {
-    if (score >= 99.95) return 'Avg 99 to 1';
-    return 'Avg ' + (score / (100 - score)).toFixed(1).replace(/\.0$/, '') + ' to 1';
-  }
   function band(score) { return score >= 70 ? ['strong', 'Strong'] : score >= 50 ? ['okay', 'Okay'] : ['work', 'Work on this']; }
-  var SVG = 'http://www.w3.org/2000/svg', tip = null, pinned = null;
-
-  function el(name, attrs, parent) {
-    var node = document.createElementNS(SVG, name);
-    for (var k in attrs) node.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(node);
-    return node;
-  }
+  var tip = null, pinned = null;
+  function scoreOf(line) { var m = /score (\d+)/.exec(line); return m ? +m[1] : null; }
   function hideTip() {
     if (tip) tip.hidden = true;
     if (pinned) pinned.classList.remove('on');
     pinned = null;
   }
-  function showTip(dot, box) {
-    var t = TRAITS[+dot.getAttribute('data-i')], b = band(t[1]);
+  function showTip(i) {
+    var d = DOTS[i], head = d[2][0], score = scoreOf(head), b = band(score);
     tip.innerHTML = '';
-    var head = document.createElement('strong');      // 'Discipline · score 74 · Lifetime: 68'
-    head.appendChild(document.createTextNode(t[0] + ' · ' + (t[0] === 'Reward to risk' ? ratioText(t[1]) + ' · ' : '')));
-    var score = document.createElement('b');
-    score.className = 'band ' + b[0]; score.textContent = 'score ' + t[1];
-    head.appendChild(score);
-    head.appendChild(document.createTextNode(' · Lifetime: ' + t[2]));
-    var meaning = document.createElement('span');
-    meaning.textContent = t[4] + ' (' + t[3] + ' trades)';
-    var improve = document.createElement('span');
-    improve.textContent = t[5];
-    tip.appendChild(head); tip.appendChild(meaning); tip.appendChild(improve);
-    tip.hidden = false;
-    // Item 164: the box has its own space under the chart (the chart fills its card, so there is no room beside it):
-    // it never covers the chart or its names, and nothing on the page moves when it appears.
-  }
-
-  function drawRadar() {
-    var box = document.getElementById('radar');
-    if (!box) return;
-    var width = box.clientWidth || 600;
-    var narrow = width < 560;
-    var labelRoom = narrow ? 54 : 112;
-    var R = Math.max(70, Math.min(230, width / 2 - labelRoom));
-    var H = 2 * R + (narrow ? 110 : 96);
-    var cx = width / 2, cy = H / 2;
-    var n = TRAITS.length;
-    var old = box.querySelector('svg'); if (old) old.remove();
-    var oldFill = box.querySelector('.fill'); if (oldFill) oldFill.remove();
-    var svg = el('svg', { viewBox: '0 0 ' + width + ' ' + H, role: 'img',
-      'aria-label': 'Trader profile chart: ' + TRAITS.map(function (t) { return t[0] + ' ' + t[1]; }).join(', ') });
-    function at(i, value) {
-      var a = -Math.PI / 2 + i * 2 * Math.PI / n;
-      return [cx + Math.cos(a) * R * value / 100, cy + Math.sin(a) * R * value / 100];
+    var strong = document.createElement('strong');
+    var at = head.indexOf('score ' + score);
+    strong.appendChild(document.createTextNode(head.slice(0, at)));
+    var mark = document.createElement('b');
+    mark.className = 'band ' + b[0]; mark.textContent = 'score ' + score + ' (' + b[1] + ')';
+    strong.appendChild(mark);
+    strong.appendChild(document.createTextNode(head.slice(at + ('score ' + score).length)));
+    tip.appendChild(strong);
+    for (var k = 1; k < d[2].length; k++) {
+      var line = document.createElement('span'); line.textContent = d[2][k]; tip.appendChild(line);
     }
-    function ring(value) { return TRAITS.map(function (t, i) { return at(i, value).join(','); }).join(' '); }
-    [25, 50, 75, 100].forEach(function (v) {
-      el('polygon', { 'class': 'grid', points: ring(v) }, svg);
-      // the scale numbers go straight down, in the gap between Composure and Loss control (never under a dot)
-      el('text', { 'class': 'ring-label', 'text-anchor': 'middle', x: cx, y: cy + R * v / 100 * Math.cos(Math.PI / n) - 3 }, svg).textContent = v;
-    });
-    TRAITS.forEach(function (t, i) {
-      var end = at(i, 100);
-      el('line', { 'class': 'spoke', x1: cx, y1: cy, x2: end[0], y2: end[1] }, svg);
-      var lp = at(i, 100 + (narrow ? 13 : 11) * 100 / R);
-      var anchor = Math.abs(lp[0] - cx) < 8 ? 'middle' : lp[0] > cx ? 'start' : 'end';
-      var cut = t[0].indexOf(' ');
-      var words = narrow && cut > 0 ? [t[0].slice(0, cut), t[0].slice(cut + 1)] : [t[0]];
-      var y0 = lp[1] + 5 - (words.length - 1) * 8 + (lp[1] < cy - R * 0.9 ? -4 : lp[1] > cy + R * 0.9 ? 8 : 0);
-      var label = el('text', { 'class': 'label', 'text-anchor': anchor, x: lp[0], y: y0 }, svg);
-      if (narrow) label.style.fontSize = '12px';
-      words.forEach(function (w, k) { el('tspan', { x: lp[0], dy: k ? (narrow ? 14 : 16) : 0 }, label).textContent = w; });
-    });
-    el('polygon', { 'class': 'life', points: TRAITS.map(function (t, i) { return at(i, t[2]).join(','); }).join(' ') }, svg);
-    el('polygon', { 'class': 'area', points: TRAITS.map(function (t, i) { return at(i, t[1]).join(','); }).join(' ') }, svg);
-    TRAITS.forEach(function (t, i) {
-      var p = at(i, t[1]), b = band(t[1]);
-      var dot = el('circle', { 'class': 'pt ' + b[0], cx: p[0], cy: p[1], r: narrow ? 9 : 10, tabindex: 0, 'data-i': i,
-                               role: 'button', 'aria-label': t[0] + ' ' + t[1] + ', ' + b[1] }, svg);
-      dot.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !pinned) showTip(dot, box); });
+    tip.hidden = false;
+  }
+  function profileDots() {
+    var box = document.getElementById('profile-dots');
+    tip = document.getElementById('profile-tip');
+    if (!box || !tip) return;
+    DOTS.forEach(function (d, i) {
+      var score = scoreOf(d[2][0]), b = band(score);
+      var dot = document.createElement('button');
+      dot.type = 'button'; dot.className = 'dot ' + b[0];
+      dot.style.left = (d[0] * 100) + '%'; dot.style.top = (d[1] * 100) + '%';
+      dot.setAttribute('aria-label', d[2][0].split(' \u00b7 ')[0] + ' ' + score + ', ' + b[1]);
+      dot.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !pinned) showTip(i); });
       dot.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !pinned) tip.hidden = true; });
-      dot.addEventListener('focus', function () { if (!pinned) showTip(dot, box); });
+      dot.addEventListener('focus', function () { if (!pinned) showTip(i); });
       dot.addEventListener('blur', function () { if (!pinned) tip.hidden = true; });
       dot.addEventListener('click', function (e) {          // a tap (or click) keeps it open; again closes it
         e.stopPropagation();
         if (pinned === dot) { hideTip(); return; }
-        hideTip(); pinned = dot; dot.classList.add('on'); showTip(dot, box);
+        hideTip(); pinned = dot; dot.classList.add('on'); showTip(i);
       });
-      dot.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dot.dispatchEvent(new MouseEvent('click')); } });
+      box.appendChild(dot);
     });
-    // Item 159: the inside of this month's shape is shaded like the app's: each point in its dot's colour (Strong
-    // green, Okay yellow, Work on this red), blending smoothly from one point to the next around the centre (a conic
-    // gradient, the app's QConicalGradient), cut to the shape and see-through so the grid shows.
-    var fill = document.createElement('div');
-    fill.className = 'fill';
-    fill.setAttribute('aria-hidden', 'true');
-    var stops = TRAITS.map(function (t, i) { return 'var(--fill-' + band(t[1])[0] + ') ' + (i * 360 / n).toFixed(2) + 'deg'; });
-    stops.push('var(--fill-' + band(TRAITS[0][1])[0] + ') 360deg');
-    fill.style.width = width + 'px'; fill.style.height = H + 'px';
-    fill.style.background = 'conic-gradient(from 0deg at ' + cx + 'px ' + cy + 'px, ' + stops.join(', ') + ')';
-    fill.style.clipPath = 'polygon(' + TRAITS.map(function (t, i) { var p = at(i, t[1]); return p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px'; }).join(', ') + ')';
-    box.insertBefore(svg, box.firstChild);
-    box.insertBefore(fill, svg);
-    if (!tip) {
-      tip = document.createElement('div');
-      tip.className = 'tip'; tip.hidden = true; tip.setAttribute('role', 'tooltip');
-      box.appendChild(tip);
-    }
-    tip.hidden = true; pinned = null;
   }
-  document.addEventListener('click', function (e) { if (pinned && !(e.target.closest && e.target.closest('.radar .pt'))) hideTip(); });
-  var lastWidth = 0;
-  window.addEventListener('resize', function () {
-    var box = document.getElementById('radar');
-    if (box && box.clientWidth !== lastWidth) { lastWidth = box.clientWidth; drawRadar(); }
-  });
+  document.addEventListener('click', function (e) { if (pinned && !(e.target.closest && e.target.closest('.profile-dots .dot'))) hideTip(); });
 
   // ---- the Trade replay clip (item 161): with "reduce motion" on, the still picture shows instead (styles.css) and
   // the video is stopped so it never plays or keeps downloading. Item 181: there is a light and a dark clip; only the
@@ -309,7 +239,7 @@
     paint();
     year();
     zoomable();
-    drawRadar();
+    profileDots();
     var forms = document.querySelectorAll('form.join');
     for (var i = 0; i < forms.length; i++) setup(forms[i]);
   });

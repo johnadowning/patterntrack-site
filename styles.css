@@ -486,3 +486,12 @@ footer .fine { font-size: 13px; }
                font-size: 26px; line-height: 1; cursor: pointer; background: rgba(255, 255, 255, 0.92); color: #141a3c;
                box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); z-index: 1; }
 .zoom button:focus-visible { outline: 3px solid #8b7cff; outline-offset: 2px; }
+
+/* item 197: the Trader profile picture's hoverable dots (script.js profileDots), laid over the app's own dots */
+.profile-dots { position: relative; }
+.profile-dots .dot { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; padding: 0; border-radius: 50%;
+  border: 2px solid transparent; background: transparent; cursor: pointer; }
+.profile-dots .dot:hover, .profile-dots .dot:focus-visible, .profile-dots .dot.on { border-color: var(--text);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--purple) 45%, transparent); outline: none; }
+@media (max-width: 640px) { .profile-dots .dot { width: 22px; height: 22px; margin: -11px 0 0 -11px; } }
+.center { text-align: center; }

@@ -24,6 +24,22 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `images/og-image.png` | The link-preview picture (1200 x 630), made by `tools/make_preview.py` from `tools/og_image.html` (item 174) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
+## 2026-12-16 item 197: $10,000 demo account, hoverable Trader profile dots, fewer duplicate pictures
+- Every app picture is from a $10,000 demo account (max risk 1% = $100; winners mostly $100-$300, losers about $100),
+  shows "Demo · Account ...0000" in the account bar and a small "Demo data" label at the top. Made in the app folder by
+  `tools/qt_screenshots.py` + `tools/site_sample.py` (see `tools/crop_app_shots.py` for the commands), test data only.
+- Trader profile: not full screen any more. Its nine chart dots are buttons over the picture (`script.js` `DOTS`, x and y
+  as a share of the picture from the app's `<shot>.dots.json`): hover, Tab or tap shows the score and how it is worked
+  out under the picture. Demo mix: two Okay (Discipline 83, Loss control 78), one Work on this (Composure 38).
+  The old live radar code was removed. **If the profile picture is retaken, copy its dots.json numbers into `DOTS`.**
+- Scanner: one picture (with the alert card bottom right), full screen. `alert-card-*` and `backtest-risk-*` deleted.
+- Full screen (data-zoom): Overview, Scanner, Check this trade, Trade history, Pattern AI, Cloud sync, Paper Overview.
+- Pattern AI: the HTML sample chat box removed; only the whole-window picture. Backtest: only the top picture.
+- Phone: the Scanner picture has no Scanner / Scanner (Beta) tabs. No "Scanner (Beta)" anywhere on the site.
+- Paper section: the 10 tiles replaced by one Paper Overview picture (`paper-overview-*`), its own $25,000 virtual
+  account and made-up paper trades (36 trades, +$8,429.60; no $ or R the same as the live pictures).
+- Checked in the browser at 1440 and 375 wide, light and dark; `tools/check_site.py` OK. Published (John approved).
+
 ## 2026-12-15 item 196: whole-window app pictures from a nicer demo book
 
 **John to do:** look at the page (light and dark), then commit and push (not done here). Tag `before-196` is the

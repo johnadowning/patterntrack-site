@@ -6,8 +6,8 @@
 # The shots come from the app folder (TradeAnalyzer-qt), test data only, on a 2560 x 1600 screen at 125%:
 #   QT_QPA_PLATFORM='offscreen:configfile=<json with one 2560 x 1600 screen>' QT_QPA_FONTDIR=C:/Windows/Fonts \
 #   SITE_SAMPLE=1 SITE_GRADES=1 EXPERIENCED=1 SCALES=1.25 NO_100=1 \
-#   ONLY=site-full-overview,site-full-profile,site-full-scanner,site-full-check,site-full-alert,site-full-ai,\
-#   site-full-history,site-full-weeks,site-full-risk,site-full-cloud py -3.13 tools/qt_screenshots.py <folder>
+#   ONLY=site-full-overview,site-full-paper,site-full-profile,site-full-check,site-full-alert,site-full-ai,\
+#   site-full-history,site-full-weeks,site-full-cloud py -3.13 tools/qt_screenshots.py <folder>
 # and the Backtest (Scanner stocks) picture without SITE_GRADES (its made-up grades would be Scanner flags there):
 #   ... SITE_SAMPLE=1 BACKTEST_SAMPLE=1 EXPERIENCED=1 SCALES=1.25 NO_100=1 ONLY=site-full-backtest ...
 # (the json path is relative: the colon of C: breaks the platform string; never open a visible window). See the app's
@@ -25,15 +25,14 @@ LIMIT = 600_000
 pictures = {
     'overview': 'site-full-overview',            # the top picture, and both pictures in Easy on the eyes
     'trader-profile': 'site-full-profile',       # Performance > Trader profile
-    'scanner': 'site-full-scanner',              # the regular Scanner with its full made-up list
+    'scanner': 'site-full-alert',                # item 197: the one Scanner picture, with a new hit's card bottom right
     'check-trade': 'site-full-check',            # Check this trade: three results over the dimmed Scanner
     'pattern-ai-chat': 'site-full-ai',           # Pattern AI with two made-up questions and answers
-    'alert-card': 'site-full-alert',             # the Scanner with a new hit's card at the bottom right
     'trade-history': 'site-full-history',
     'improving-weakening': 'site-full-weeks',    # Performance > Charts > Improving / weakening
     'backtest': 'site-full-backtest',            # Backtest > Scanner stocks (BACKTEST_SAMPLE=1, no SITE_GRADES)
-    'backtest-risk': 'site-full-risk',           # Backtest > My trades with the Risk light drop-down open
     'cloud': 'site-full-cloud',                  # Settings > Account with Cloud sync on
+    'paper-overview': 'site-full-paper',         # item 197: the Overview in Paper trading, its own made-up paper trades
 }
 for mode in ('light', 'dark'):
     for name, shot in pictures.items():

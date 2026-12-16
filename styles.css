@@ -295,7 +295,6 @@ footer .fine { font-size: 13px; }
 .check.stop .marks span { color: var(--bad); font-weight: 700; }
 
 /* Dark mode section: the two pictures side by side (stacked on phones) */
-#dark-mode .tag { margin-bottom: 4px; }
 .pair { display: grid; gap: 18px; grid-template-columns: 1fr; }
 @media (min-width: 760px) { .pair { grid-template-columns: 1fr 1fr; } }
 .pair figure { margin: 0; }
@@ -525,3 +524,22 @@ footer .fine { font-size: 13px; }
   .launch-bar .dot { display: none; }
   .launch-bar .words .nw:first-child { display: block; }
 }
+
+/* Item 201: each picture shows one mode (about 6 light, 4 dark down the page); a dark one carries a small tag above it */
+.dark-pic { display: grid; gap: 8px; justify-items: start; }
+.dark-pic > .shot { width: 100%; }
+.dark-tag {
+  display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 3px 11px 3px 9px;
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.5;
+  color: #e2e8f0; background: #111827; border: 1px solid #334155; border-radius: 999px;
+}
+.feature p.dark-tag { color: #e2e8f0; margin: 0; }
+:root[data-theme="dark"] .dark-tag, :root[data-theme="dark"] .feature p.dark-tag { background: #1e293b; border-color: #475569; color: #f1f5f9; }
+
+/* Item 201: "Also included" under Paper: Cloud sync in one line */
+.also { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 22px; padding: 12px 16px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.also-label { font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--purple); }
+.also-item { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--text2); font-size: 15px; min-width: 0; }
+.also-item svg { flex: none; color: var(--purple); }
+.also-item strong { color: var(--text); }

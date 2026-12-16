@@ -7,7 +7,7 @@
 #   QT_QPA_PLATFORM='offscreen:configfile=<json with one 2560 x 1600 screen>' QT_QPA_FONTDIR=C:/Windows/Fonts \
 #   SITE_SAMPLE=1 SITE_GRADES=1 EXPERIENCED=1 SCALES=1.25 NO_100=1 \
 #   ONLY=site-full-overview,site-full-paper,site-full-profile,site-full-check,site-full-alert,site-full-ai,\
-#   site-full-history,site-full-weeks,site-full-cloud py -3.13 tools/qt_screenshots.py <folder>
+#   site-full-history,site-full-weeks py -3.13 tools/qt_screenshots.py <folder>
 # and the Backtest (Scanner stocks) picture without SITE_GRADES (its made-up grades would be Scanner flags there):
 #   ... SITE_SAMPLE=1 BACKTEST_SAMPLE=1 EXPERIENCED=1 SCALES=1.25 NO_100=1 ONLY=site-full-backtest ...
 # (the json path is relative: the colon of C: breaks the platform string; never open a visible window). See the app's
@@ -21,21 +21,22 @@ src, out = Path(sys.argv[1]), Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)       # (a save into a missing folder fails without a word)
 P = 'scale1.25-'
 LIMIT = 600_000
-# site picture -> the app shot it is
+# site picture -> (the app shot it is, the one mode the site shows). Item 201: each picture is shown in one mode only,
+# about 60% light and 40% dark down the page (a small "Dark mode" tag over each dark one); the Light and dark section
+# and the Cloud sync picture are gone. The replay still (replay-dark.png) comes from tools/replay_clip.py, not here.
 pictures = {
-    'overview': 'site-full-overview',            # the top picture, and both pictures in Easy on the eyes
-    'trader-profile': 'site-full-profile',       # Performance > Trader profile
-    'scanner': 'site-full-alert',                # item 197: the one Scanner picture, with a new hit's card bottom right
-    'check-trade': 'site-full-check',            # Check this trade: three results over the dimmed Scanner
-    'pattern-ai-chat': 'site-full-ai',           # Pattern AI with two made-up questions and answers
-    'trade-history': 'site-full-history',
-    'improving-weakening': 'site-full-weeks',    # Performance > Charts > Improving / weakening
-    'backtest': 'site-full-backtest',            # Backtest > Scanner stocks (BACKTEST_SAMPLE=1, no SITE_GRADES)
-    'cloud': 'site-full-cloud',                  # Settings > Account with Cloud sync on
-    'paper-overview': 'site-full-paper',         # item 197: the Overview in Paper trading, its own made-up paper trades
+    'overview': ('site-full-overview', 'light'),             # the top picture
+    'scanner': ('site-full-alert', 'light'),                 # item 197: the Scanner with a new hit's card bottom right
+    'check-trade': ('site-full-check', 'light'),             # Check this trade: three results over the dimmed Scanner
+    'trade-history': ('site-full-history', 'dark'),
+    'trader-profile': ('site-full-profile', 'light'),        # Performance > Trader profile (hover dots in script.js)
+    'improving-weakening': ('site-full-weeks', 'dark'),      # Performance > Charts > Improving / weakening
+    'pattern-ai-chat': ('site-full-ai', 'light'),            # Pattern AI, two questions answered from the live book
+    'backtest': ('site-full-backtest', 'dark'),              # Backtest > Scanner stocks (BACKTEST_SAMPLE=1, no SITE_GRADES)
+    'paper-overview': ('site-full-paper', 'light'),          # item 197: the Overview in Paper trading, its own paper book
 }
-for mode in ('light', 'dark'):
-    for name, shot in pictures.items():
+for name, (shot, only) in pictures.items():
+    for mode in (only,):
         im = QImage(str(src / f'{P}{mode}-{shot}.png'))
         if im.isNull():                          # only the pictures whose shots are in the folder are remade
             print('skipped (no shot):', f'{P}{mode}-{shot}.png')

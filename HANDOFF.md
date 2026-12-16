@@ -25,6 +25,35 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
 
+## Item 201 (2026-12-16): longer demo books, one mode per picture, Light and dark and Cloud sync trimmed
+- **Demo data** (the app's `tools/site_sample.py`, rewritten): two books of 150 closed trades each on a $10,000 account,
+  made-up tickers. Live: Aug 3 - Dec 10, 2026, 84 winners (56%), +$5,692.80 to the cent. Paper: Jul 20 - Dec 10, 91
+  winners (61%), +$8,429.60 (was a $25,000 account, now $10,000). Winners mostly $100-$300, losers smaller, red days and
+  red weeks. No stock is in both books on one day (they share one chart per stock and day). Dec 3 holds the Tight stops
+  table's three trades (CDEF, HIJK, LMNO). The live book is shaped for Performance: the 3 weeks before Nov 20 were weak,
+  the last 3 strong (Improving / weakening: average R -0.1R -> +0.7R, rules kept 62% -> 100%); December keeps every
+  rule, never runs a loser past the stop and lets winners run, but wins less and jumps back in after a loss (Trader
+  profile This month vs Lifetime: Discipline 100/82, Loss control 92/78, Reward to risk 73/60, Consistency 68/57,
+  Composure 38/90, Win rate 42/56).
+- **Every app picture remade** from those books (`screenshots/item201-site/full` in the app folder, recipe below), and
+  the words that quote them: alt texts, the Trader profile dots (`script.js` DOTS and DOT_BAND, from the shot's
+  `.dots.json`), the "Exiting early cost you" table (`site_sample.exit_early_rows`: the five small winners since Nov 20
+  that ran on most), the Pattern AI answers (`site_sample.ai_answers`, worked out from the book, in the picture).
+- **One mode per picture** (no more light/dark swapping on these): light: Overview, Scanner, Check this trade, Trader
+  profile, Pattern AI, Paper Overview; dark: Trade history, Trade replay still, Improving / weakening, Backtest. Each dark
+  one sits in `<div class="dark-pic">` under a small `<p class="dark-tag">` (moon icon, "Dark mode"). The hero video and
+  the two phone pictures still follow the site's theme. Unused files removed (`cloud-*`, the other mode of each
+  picture, `replay-light.png`); `tools/crop_app_shots.py` now copies only the mode each picture uses.
+- **Sections:** "Light and dark" (`#dark-mode`) removed; Cloud sync's section and picture removed, now one line in an
+  "Also included" row (`.also`) at the bottom of the Paper section. Order otherwise unchanged; nav links unchanged;
+  data-zoom now on 8 pictures.
+- Checked at 1024 and 375 wide, light and dark: no sideways scroll, the green bar scrolls to the sign-up and focuses the
+  email box, full screen opens and Esc closes it, a profile dot shows its box, the dark tags and Also included row look
+  right. `tools/check_site.py` OK. The app's tests: `tests/test_item201.py` (DemoBooks, Website).
+- To remake: as item 196's recipe, with `ONLY=site-full-overview,site-full-paper,site-full-profile,site-full-check,
+  site-full-alert,site-full-ai,site-full-history,site-full-weeks` (and site-full-backtest without SITE_GRADES), then
+  `py -3.13 tools/crop_app_shots.py <folder> images`, then update the DOTS from the profile shot's `.dots.json`.
+
 ## Item 200 (2026-12-16): green launch bar, sections in the app's sidebar order, Check this trade picture
 
 - `index.html`: `<a class="launch-bar" href="#waitlist">` before the header (calendar icon, "Launching Feb 1st · First 100

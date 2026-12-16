@@ -24,6 +24,28 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `images/og-image.png` | The link-preview picture (1200 x 630), made by `tools/make_preview.py` from `tools/og_image.html` (item 174) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
+## 2026-12-16 item 198: launch line, Trader profile tip inside the picture, no built tables, phone section
+
+- **Launch line** under both waitlist buttons (`p.launch`): "Launching February 1st · first 100 get founder pricing for
+  life". No countdown.
+- **Trader profile:** the hint is above the picture ("Point at a dot on the chart below (tap on a phone) to see its
+  score and how it's worked out."). The hover box (`#profile-tip`) now lives inside `#profile-dots` and `placeTip()` in
+  script.js puts it beside the dot, inside the window (right of it, or left near the edge; kept inside at 375 px too).
+  Its band word follows the dot's colour in the app picture (`DOT_BAND`; the app's cut-offs differ by trait, so "Loss
+  control 78" is Okay, yellow, not "Strong").
+- **Full screen** (`data-zoom`) added to Improving / weakening ("Where you win. Where you lose.") and Backtest.
+- **Scanner:** the built HTML scanner table and its notes are gone; only the whole-window picture. Remade
+  (`site-full-alert`) with RSTU halted (red HALT badge, its numbers grayed); FGHI is "resumed" in the demo data but the
+  app shows Resumed only in the hover, so it is not visible in a still picture.
+- **Check this trade:** the three built result cards (old $30 / 100 shares numbers) are gone; only the $10,000
+  composite picture, with the three outcomes named in the text.
+- **Phone pictures** moved out of Cloud sync into their own section `#phone`, "On your phone", after Easy on the eyes
+  and before Brokers.
+- Checked in the browser at 1024 px and 375 px, light and dark: full screen on Overview, Improving / weakening,
+  Scanner, Check this trade, Trade history, Pattern AI, Backtest, Cloud, Paper (click, Esc, X); 9 dots' boxes all inside
+  the picture; no `Scanner (Beta)`, `$30.00`, `100 shares` or `Update and restart`; no sideways scroll at 375 px.
+  `tools/check_site.py` OK.
+
 ## 2026-12-16 item 197: $10,000 demo account, hoverable Trader profile dots, fewer duplicate pictures
 - Every app picture is from a $10,000 demo account (max risk 1% = $100; winners mostly $100-$300, losers about $100),
   shows "Demo · Account ...0000" in the account bar and a small "Demo data" label at the top. Made in the app folder by

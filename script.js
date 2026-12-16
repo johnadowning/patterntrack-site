@@ -148,7 +148,14 @@
     [0.34912, 0.55234, ["Reward to risk · Avg 2.1 to 1 · score 67 · Lifetime: 65", "Your average win compared with your average loss. (24 trades)", "To improve: hold winners to your target; cut losers at your stop."]],
     [0.38721, 0.41719, ["Consistency · score 72 · Lifetime: 68", "Green days, and how steady your daily results are. (24 trades)", "To improve: keep your size the same every day."]]
   ];
-  function band(score) { return score >= 70 ? ['strong', 'Strong'] : score >= 50 ? ['okay', 'Okay'] : ['work', 'Work on this']; }
+  // item 198: each dot's band is the app's own colour on the picture (its cut-offs differ by trait: Loss control 78 is
+  // yellow there), never guessed from the score
+  var BANDS = {strong: ['strong', 'Strong'], okay: ['okay', 'Okay'], work: ['work', 'Work on this']};
+  var DOT_BAND = ['okay', 'strong', 'strong', 'strong', 'okay', 'work', 'strong', 'strong', 'strong'];
+  function band(score, i) {
+    if (i !== undefined && DOT_BAND[i]) return BANDS[DOT_BAND[i]];
+    return score >= 70 ? BANDS.strong : score >= 50 ? BANDS.okay : BANDS.work;
+  }
   var tip = null, pinned = null;
   function scoreOf(line) { var m = /score (\d+)/.exec(line); return m ? +m[1] : null; }
   function hideTip() {
@@ -157,7 +164,7 @@
     pinned = null;
   }
   function showTip(i) {
-    var d = DOTS[i], head = d[2][0], score = scoreOf(head), b = band(score);
+    var d = DOTS[i], head = d[2][0], score = scoreOf(head), b = band(score, i);
     tip.innerHTML = '';
     var strong = document.createElement('strong');
     var at = head.indexOf('score ' + score);
@@ -171,13 +178,27 @@
       var line = document.createElement('span'); line.textContent = d[2][k]; tip.appendChild(line);
     }
     tip.hidden = false;
+    placeTip(i);
+  }
+  // item 198: the box sits inside the picture beside the dot (right of it, or left near the right edge; above or below
+  // so it stays inside the window), like the app's tooltip
+  function placeTip(i) {
+    var box = tip.parentNode, w = box.clientWidth, h = box.clientHeight;
+    var x = DOTS[i][0] * w, y = DOTS[i][1] * h, tw = tip.offsetWidth, th = tip.offsetHeight, gap = 18;
+    var left = x + gap + tw <= w - 4 ? x + gap : x - gap - tw;
+    if (left < 4) left = Math.max(4, Math.min(w - tw - 4, x - tw / 2));
+    var top = y - th / 2;
+    if (left === Math.max(4, Math.min(w - tw - 4, x - tw / 2)) && left !== x + gap && left !== x - gap - tw)
+      top = y + gap + th <= h - 4 ? y + gap : y - gap - th;
+    top = Math.max(4, Math.min(h - th - 4, top));
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
   }
   function profileDots() {
     var box = document.getElementById('profile-dots');
     tip = document.getElementById('profile-tip');
     if (!box || !tip) return;
     DOTS.forEach(function (d, i) {
-      var score = scoreOf(d[2][0]), b = band(score);
+      var score = scoreOf(d[2][0]), b = band(score, i);
       var dot = document.createElement('button');
       dot.type = 'button'; dot.className = 'dot ' + b[0];
       dot.style.left = (d[0] * 100) + '%'; dot.style.top = (d[1] * 100) + '%';

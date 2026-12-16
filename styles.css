@@ -495,3 +495,15 @@ footer .fine { font-size: 13px; }
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--purple) 45%, transparent); outline: none; }
 @media (max-width: 640px) { .profile-dots .dot { width: 22px; height: 22px; margin: -11px 0 0 -11px; } }
 .center { text-align: center; }
+
+/* item 198: the Trader profile hover box pops up inside the Performance window, next to the dot (script.js placeTip),
+   like the app's own tooltip; the hint sits above the picture */
+.profile-dots .tip { position: absolute; z-index: 3; margin: 0; width: max-content; max-width: min(340px, 70%);
+  min-height: 0; padding: 8px 10px; font-size: 13px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0,0,0,.22);
+  pointer-events: none; }
+.profile-dots .tip strong { font-size: 14px; }
+.profile-dots .tip[hidden] { display: none; }
+.profile-hint { margin: 4px 0 10px; }
+@media (max-width: 640px) { .profile-dots .tip { max-width: 78%; font-size: 12px; } .profile-dots .tip strong { font-size: 13px; } }
+/* item 198: the launch line by the waitlist buttons */
+.launch { margin: 10px 0 0; font-weight: 700; color: var(--purple); font-size: 15px; }

@@ -64,6 +64,7 @@
         <button class="btn" type="submit">Join the waitlist</button>
       </form>
       <p class="msg" role="status" aria-live="polite"></p>
+      <p class="launch">Launching February 1st · first 100 get founder pricing for life</p>
       <p class="small-print">A trading journal for Windows. Read-only broker access: it never places a trade.</p>
       <p class="small-print paper-line">New to trading? Every feature works with <a href="#paper">paper trading</a> too, with no real money.</p>
       <figure class="demo">
@@ -171,17 +172,17 @@
 
         <!-- item 196: Performance > Trader profile, the whole window, made-up trades. Item 197: not full screen; each
              of the nine dots on the chart shows its score and how it is worked out (hover, Tab to it, or tap) -->
+        <p class="muted center profile-hint">Point at a dot on the chart below (tap on a phone) to see its score and how it's worked out.</p>
         <div class="shot profile-dots" id="profile-dots">
           <img class="only-light" src="images/trader-profile-light.png" alt="Performance, Trader profile, the whole window on made-up trades for this month: nine parts of your trading scored 0 to 100. Strong in green: Entry timing 75, Patience 96, Risk control 100, Win rate 62, Reward to risk 67, Consistency 72. Okay in yellow: Discipline 83 and Loss control 78. Work on this in red: Composure 38. The solid shape is this month, the dashed line your lifetime" width="2560" height="1600" loading="lazy">
           <img class="only-dark" src="images/trader-profile-dark.png" alt="Performance, Trader profile, dark mode, on made-up trades" width="2560" height="1600" loading="lazy">
+          <div class="tip" id="profile-tip" role="status" aria-live="polite" hidden></div>
         </div>
-        <div class="tip" id="profile-tip" role="status" aria-live="polite" hidden></div>
-        <p class="muted center">Point at a dot on the chart (or tap it) to see its score and how it is worked out.</p>
 
         <!-- item 195: Performance > Charts > Improving / weakening, made-up trades (item 196: the whole window) -->
         <div class="shot">
-          <img class="only-light" src="images/improving-weakening-light.png" alt="Performance, Charts, Improving / weakening, the whole window on made-up trades: average R per trade for all days and for Monday to Friday, the last 3 weeks in purple against the 3 weeks before in light purple (average R went up from +0.2R to +0.3R), and the share of trades that kept your rules" width="2560" height="1600" loading="lazy">
-          <img class="only-dark" src="images/improving-weakening-dark.png" alt="Improving / weakening chart, dark mode" width="2560" height="1600" loading="lazy">
+          <img class="only-light" src="images/improving-weakening-light.png" alt="Performance, Charts, Improving / weakening, the whole window on made-up trades: average R per trade for all days and for Monday to Friday, the last 3 weeks in purple against the 3 weeks before in light purple (average R went up from +0.2R to +0.3R), and the share of trades that kept your rules" width="2560" height="1600" loading="lazy" data-zoom>
+          <img class="only-dark" src="images/improving-weakening-dark.png" alt="Improving / weakening chart, dark mode" width="2560" height="1600" loading="lazy" data-zoom>
         </div>
       </article>
 
@@ -193,40 +194,10 @@
           <p>Each stock gets a plain risk light, a grade with the reason written out, and its news. Grades are a starting point, never a signal to trade.</p>
           <p>When a new A or B stock shows up, a small card pops up at the bottom right of PatternTrack with how you did the last times you traded it.</p>
         </div>
-        <!-- item 174: the scanner as a real table (was a picture), made-up stocks; each A's news icon sits in its own row -->
-        <div class="app-card scanner" aria-labelledby="scanner-title">
-          <h4 id="scanner-title">Scanner</h4>
-          <p class="scan-meta"><span class="sweep">Market sweep: 11:23:38 AM ET</span></p>
-          <p class="muted">Sort the list your way; here it is by gain. Hover over (or tap) a news icon to read the headline; the time beside it is how long ago it came out.</p>
-          <div class="table-wrap" tabindex="0" aria-label="Scanner, twelve made-up stocks">
-            <table class="data-table scan">
-              <thead>
-                <tr><th scope="col">Stock</th><th class="num" scope="col">Price</th><th class="num" scope="col">Gain % <span aria-hidden="true">▼</span></th><th class="num" scope="col">Rel Vol</th><th class="num" scope="col">Float</th><th class="num" scope="col">Volume</th><th class="mid" scope="col">News</th><th class="mid" scope="col">Grade</th><th scope="col">Risk</th></tr>
-              </thead>
-              <tbody>
-                <tr class="halted"><th scope="row" data-label="Stock">FGHI <span class="halt-badge">HALT</span></th><td class="num" data-label="Price">$2.71</td><td class="num" data-label="Gain %">+88.00%</td><td class="num" data-label="Rel Vol">60.0×</td><td class="num" data-label="Float">10.5M</td><td class="num" data-label="Volume">34,500,000</td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gC">C</span></td><td data-label="Risk"><span class="risk high"><span class="rdot" aria-hidden="true"></span>High risk</span></td></tr>
-                <tr><th scope="row" data-label="Stock">MNOP</th><td class="num" data-label="Price">$3.36</td><td class="num" data-label="Gain %">+61.00%</td><td class="num" data-label="Rel Vol">42.0×</td><td class="num" data-label="Float">6.6M</td><td class="num" data-label="Volume">21,800,000</td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gB">B</span></td><td data-label="Risk"><span class="risk medium"><span class="rdot" aria-hidden="true"></span>Medium risk</span></td></tr>
-                <tr><th scope="row" data-label="Stock">RSTU</th><td class="num" data-label="Price">$3.92</td><td class="num" data-label="Gain %">+45.60%</td><td class="num" data-label="Rel Vol">36.0×</td><td class="num" data-label="Float">15.7M</td><td class="num" data-label="Volume">12,300,000</td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gC">C</span></td><td data-label="Risk"><span class="risk high"><span class="rdot" aria-hidden="true"></span>High risk</span></td></tr>
-                <tr><th scope="row" data-label="Stock">ABCD</th><td class="num" data-label="Price">$4.82</td><td class="num" data-label="Gain %">+38.50%</td><td class="num" data-label="Rel Vol">31.0×</td><td class="num" data-label="Float">4.0M</td><td class="num" data-label="Volume">9,400,000</td><td class="mid news" data-label="News"><button type="button" class="news-pin" aria-label="ABCD news: ABCD signs supply deal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg><span class="news-tip" role="tooltip">ABCD signs supply deal</span></button><span class="age">12m</span></td><td class="mid grade" data-label="Grade"><span class="g gA">A</span></td><td data-label="Risk"><span class="risk low"><span class="rdot" aria-hidden="true"></span>Low risk</span></td></tr>
-                <tr><th scope="row" data-label="Stock">JKLM</th><td class="num" data-label="Price">$6.47</td><td class="num" data-label="Gain %">+33.10%</td><td class="num" data-label="Rel Vol">25.0×</td><td class="num" data-label="Float">14.4M</td><td class="num" data-label="Volume">7,800,000</td><td class="mid news" data-label="News"><button type="button" class="news-pin" aria-label="JKLM news: JKLM wins FDA clearance for its test kit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg><span class="news-tip" role="tooltip">JKLM wins FDA clearance for its test kit</span></button><span class="age">2h</span></td><td class="mid grade" data-label="Grade"><span class="g gA">A</span></td><td data-label="Risk"><span class="risk medium"><span class="rdot" aria-hidden="true"></span>Medium risk</span></td></tr>
-                <tr><th scope="row" data-label="Stock">NOPQ</th><td class="num" data-label="Price">$7.30</td><td class="num" data-label="Gain %">+31.70%</td><td class="num" data-label="Rel Vol">20.0×</td><td class="num" data-label="Float">18.3M</td><td class="num" data-label="Volume">2,200,000</td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gC">C</span></td><td data-label="Risk"><span class="risk medium"><span class="rdot" aria-hidden="true"></span>Medium risk</span></td></tr>
-                <tr><th scope="row" data-label="Stock">TUVW</th><td class="num" data-label="Price">$9.08</td><td class="num" data-label="Gain %">+29.30%</td><td class="num" data-label="Rel Vol">17.0×</td><td class="num" data-label="Float">11.8M</td><td class="num" data-label="Volume">2,700,000</td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gB">B</span></td><td data-label="Risk"><span class="risk low"><span class="rdot" aria-hidden="true"></span>Low risk</span></td></tr>
-                <tr><th scope="row" data-label="Stock">BCDE</th><td class="num" data-label="Price">$8.66</td><td class="num" data-label="Gain %">+28.00%</td><td class="num" data-label="Rel Vol">18.0×</td><td class="num" data-label="Float">17.0M</td><td class="num" data-label="Volume">3,900,000</td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gB">B</span></td><td data-label="Risk"><span class="risk low"><span class="rdot" aria-hidden="true"></span>Low risk</span></td></tr>
-                <tr><th scope="row" data-label="Stock">QRST</th><td class="num" data-label="Price">$7.15</td><td class="num" data-label="Gain %">+27.20%</td><td class="num" data-label="Rel Vol">18.5×</td><td class="num" data-label="Float">5.3M</td><td class="num" data-label="Volume">5,100,000</td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gB">B</span></td><td data-label="Risk"><span class="risk low"><span class="rdot" aria-hidden="true"></span>Low risk</span></td></tr>
-                <tr><th scope="row" data-label="Stock">WXYZ</th><td class="num" data-label="Price">$8.40</td><td class="num" data-label="Gain %">+26.40%</td><td class="num" data-label="Rel Vol">19.0×</td><td class="num" data-label="Float">7.9M</td><td class="num" data-label="Volume">3,300,000</td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gB">B</span></td><td data-label="Risk"><span class="risk low"><span class="rdot" aria-hidden="true"></span>Low risk</span></td></tr>
-                <tr><th scope="row" data-label="Stock">EFGH</th><td class="num" data-label="Price">$9.25</td><td class="num" data-label="Gain %">+25.40%</td><td class="num" data-label="Rel Vol">16.5×</td><td class="num" data-label="Float">13.1M</td><td class="num" data-label="Volume">1,900,000</td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gC">C</span></td><td data-label="Risk"><span class="risk low"><span class="rdot" aria-hidden="true"></span>Low risk</span></td></tr>
-                <tr><th scope="row" data-label="Stock">GHIJ</th><td class="num" data-label="Price">$5.94</td><td class="num" data-label="Gain %">+24.80%</td><td class="num" data-label="Rel Vol">15.5×</td><td class="num" data-label="Float">9.2M</td><td class="num" data-label="Volume">4,600,000</td><td class="mid news" data-label="News"><span class="none" aria-label="No news">—</span></td><td class="mid grade" data-label="Grade"><span class="g gC">C</span></td><td data-label="Risk"><span class="risk medium"><span class="rdot" aria-hidden="true"></span>Medium risk</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="muted">Made-up stocks. ABCD and JKLM are graded A, each with news; with no news, B is the best grade. FGHI is halted: trading in it is paused, so its last numbers are grayed out.</p>
-          <p class="muted grade-note">Grades describe the setup, not a signal to buy.</p>
-        </div>
-
         <!-- item 196: the regular Scanner, the whole window, made-up stocks (no Scanner (Beta) on the site). Item 197:
              one picture, with a new hit's alert card at the bottom right -->
         <div class="shot">
-          <img class="only-light" src="images/scanner-light.png" alt="The whole Scanner window at 10:05 AM ET, market Open, on twelve made-up stocks sorted by gain, with a new hit's alert card at the bottom right: TUVW, grade B at $9.08; traded TUVW 8 times before, 6 of 8 wins; and a share size from your rules" width="2560" height="1600" loading="lazy" data-zoom>
+          <img class="only-light" src="images/scanner-light.png" alt="The whole Scanner window at 10:05 AM ET, market Open, on twelve made-up stocks sorted by gain (RSTU halted, with a red HALT badge and its last numbers grayed), with a new hit's alert card at the bottom right: TUVW, grade B at $9.08; traded TUVW 8 times before, 6 of 8 wins; and a share size from your rules" width="2560" height="1600" loading="lazy" data-zoom>
           <img class="only-dark" src="images/scanner-dark.png" alt="The whole Scanner window with a new hit's alert card, dark mode, made-up stocks" width="2560" height="1600" loading="lazy" data-zoom>
         </div>
       </article>
@@ -235,39 +206,7 @@
         <div>
           <span class="tag">Check this trade</span>
           <h3>Check your plan before you click buy</h3>
-          <p>Type the stock, your entry and your stop. PatternTrack checks it against your own rules, works out your share size, and shows how you did the last times you traded it. Three things can happen:</p>
-        </div>
-        <div class="checks">
-          <div class="check pass">
-            <p class="verdict">All your rules pass.</p>
-            <p class="meta">ABCD · Long · entry $4.85 · stop $4.60</p>
-            <p class="size">100 shares</p>
-            <p class="muted">Risk to stop: $25.00 (0.25% of the account) · your max risk: $30.00</p>
-            <ul class="marks">
-              <li><span aria-hidden="true">✓</span> Green light: not a chase.</li>
-              <li><span aria-hidden="true">✓</span> Daily loss limit not reached.</li>
-            </ul>
-            <p class="past">Last 3 times in ABCD: 2 wins, +$64.00.</p>
-          </div>
-          <div class="check cut">
-            <p class="verdict">Share size cut.</p>
-            <p class="meta">QRST · Long · entry $7.20 · stop $6.70</p>
-            <div class="cutbox">
-              <p class="size"><s>100</s> <span aria-hidden="true">→</span><span class="sr"> cut to</span> 60 shares</p>
-              <p>Lowered to keep your risk at or under $30.00. Enter 60 in your broker.</p>
-            </div>
-            <p class="muted">Risk to stop: $30.00 (0.30% of the account) · your max risk: $30.00</p>
-            <p class="past">First time trading this stock.</p>
-          </div>
-          <div class="check stop">
-            <p class="verdict">Rules failed.</p>
-            <p class="meta">FGHI · Long · entry $2.95 · stop $2.80</p>
-            <ul class="marks">
-              <li><span aria-hidden="true">✗</span> Red light: the stock had already run too far (a chase).</li>
-              <li><span aria-hidden="true">✗</span> Daily loss limit reached: 3 of 3 losing trades today.</li>
-            </ul>
-            <p class="muted">Take a breath. You can close this in 10 s.</p>
-          </div>
+          <p>Type the stock, your entry and your stop. PatternTrack checks it against your own rules, works out your share size, and shows how you did the last times you traded it. Three things can happen: all your rules pass, the share size is cut to fit your max risk, or rules failed.</p>
         </div>
         <!-- item 196: the three result windows over the dimmed Scanner window, made-up stocks -->
         <div class="shot">
@@ -318,8 +257,8 @@
                     <p class="small-print">Hindsight test on past data. Results don't guarantee future results. Not financial advice.</p>
         </div>
         <div class="shot">
-          <img class="only-light" src="images/backtest-light.png" alt="The whole Backtest window, Scanner stocks, on made-up test stocks: Scanner grade A and B, risk light Any, entry on a pullback above VWAP, stop under the setup's low, a 2R target and $100 risk per trade (1% of a $10,000 demo account). Results: 6 trades, 66.7% win rate, +1.00R average, $599.85 net, and a running P/L line rising from $0" width="2560" height="1600" loading="lazy">
-          <img class="only-dark" src="images/backtest-dark.png" alt="Backtest, dark mode" width="2560" height="1600" loading="lazy">
+          <img class="only-light" src="images/backtest-light.png" alt="The whole Backtest window, Scanner stocks, on made-up test stocks: Scanner grade A and B, risk light Any, entry on a pullback above VWAP, stop under the setup's low, a 2R target and $100 risk per trade (1% of a $10,000 demo account). Results: 6 trades, 66.7% win rate, +1.00R average, $599.85 net, and a running P/L line rising from $0" width="2560" height="1600" loading="lazy" data-zoom>
+          <img class="only-dark" src="images/backtest-dark.png" alt="Backtest, dark mode" width="2560" height="1600" loading="lazy" data-zoom>
         </div>
       </article>
 
@@ -332,20 +271,6 @@
         <div class="shot">
           <img class="only-light" src="images/cloud-light.png" alt="The whole Settings window, Account: signed in as trader@example.com; Cloud sync on, synced 2 minutes ago, Sync now" width="2560" height="1600" loading="lazy" data-zoom>
           <img class="only-dark" src="images/cloud-dark.png" alt="Account and Cloud sync settings, dark mode" width="2560" height="1600" loading="lazy" data-zoom>
-        </div>
-        <div>
-          <p><strong>On your phone, in testing:</strong> the same trades with their R and setup tags, and the Scanner's list. Like the desktop app, it never connects to a broker.</p>
-        </div>
-        <!-- item 195: the phone app in its sample mode (made-up trades, no sign-in), 390 x 844 at 2x -->
-        <div class="pair">
-          <div class="shot fit">
-            <img class="only-light" src="images/phone-trades-light.png" alt="The phone app's Trades list on made-up trades: ABCD, WXYZ, QRST, LMNO, EFGH and TUVW, each with its date and time, broker, setup tag, dollars and R" width="390" height="844" loading="lazy">
-            <img class="only-dark" src="images/phone-trades-dark.png" alt="The phone app's Trades list, dark mode" width="390" height="844" loading="lazy">
-          </div>
-          <div class="shot fit">
-            <img class="only-light" src="images/phone-scanner-light.png" alt="The phone app's Scanner on made-up stocks: ABCD green light and grade A with made-up news, WXYZ yellow B, QRST green B, LMNO red C, and EFGH halted" width="390" height="844" loading="lazy">
-            <img class="only-dark" src="images/phone-scanner-dark.png" alt="The phone app's Scanner, dark mode" width="390" height="844" loading="lazy">
-          </div>
         </div>
       </article>
     </div>
@@ -379,6 +304,26 @@
           <img src="images/overview-dark.png" alt="PatternTrack's whole Overview window in dark mode, on made-up trades" width="2560" height="1600" loading="lazy" data-zoom>
           <figcaption>Dark</figcaption>
         </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="phone">
+    <div class="wrap">
+      <h2>On your phone</h2>
+        <div>
+        <p>In testing: the same trades with their R and setup tags, and the Scanner's list. Like the desktop app, it never connects to a broker.</p>
+      </div>
+      <!-- item 195: the phone app in its sample mode (made-up trades, no sign-in), 390 x 844 at 2x -->
+      <div class="pair">
+        <div class="shot fit">
+          <img class="only-light" src="images/phone-trades-light.png" alt="The phone app's Trades list on made-up trades: ABCD, WXYZ, QRST, LMNO, EFGH and TUVW, each with its date and time, broker, setup tag, dollars and R" width="390" height="844" loading="lazy">
+          <img class="only-dark" src="images/phone-trades-dark.png" alt="The phone app's Trades list, dark mode" width="390" height="844" loading="lazy">
+        </div>
+        <div class="shot fit">
+          <img class="only-light" src="images/phone-scanner-light.png" alt="The phone app's Scanner on made-up stocks: ABCD green light and grade A with made-up news, WXYZ yellow B, QRST green B, LMNO red C, and EFGH halted" width="390" height="844" loading="lazy">
+          <img class="only-dark" src="images/phone-scanner-dark.png" alt="The phone app's Scanner, dark mode" width="390" height="844" loading="lazy">
+        </div>
       </div>
     </div>
   </section>
@@ -458,6 +403,7 @@
         <input type="email" name="email" required placeholder="you@example.com" aria-label="Your email address" autocomplete="email">
         <button class="btn" type="submit">Join the waitlist</button>
       </form>
+        <p class="launch">Launching February 1st · first 100 get founder pricing for life</p>
       <p class="msg" role="status" aria-live="polite"></p>
     </div>
   </section>

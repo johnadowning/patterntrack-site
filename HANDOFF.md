@@ -25,6 +25,13 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
 
+## Item 210 (2026-12-17): Trader profile picture shaded by dot colour
+
+`images/trader-profile-light.png` retaken from the app (site recipe in the app's HANDOFF, demo data, light) after the
+app's Trader profile shading changed: each trait's line in its own dot's colour, blending sideways into its neighbours
+(red only around Entry timing), no colour by distance from the centre. The index.html alt text says so. The dots did not
+move: script.js DOTS unchanged. check_site.py OK, CNAME kept.
+
 ## Item 208 (2026-12-17): Trader profile with a clean centre, bigger R in the Overview pictures
 
 Tag `pre-block-208` is on this repo, TradeAnalyzer-qt, SchwabMarketData and PatternTrack-mobile.

@@ -25,6 +25,20 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
 
+## Item 207 (2026-12-17): Trader profile coloured from the centre out, average R in the Overview pictures
+
+Tag `pre-block-207` is on this repo, TradeAnalyzer-qt and PatternTrack-mobile.
+
+- `images/trader-profile-light.png` retaken: the shape is now a target, red where the lines meet, through yellow to
+  green toward the outer ring, each trait ending in its own dot's colour (Entry timing 29 is a red finger). Same demo
+  book, scores, dots and hover words (the shot's `.dots.json` matched `script.js` DOTS exactly, so DOTS is unchanged).
+- `images/overview-light.png` (live: 150 trades, $5,692.80, 56.0%; Avg winner +1.5R, Avg loser -1.0R) and
+  `images/paper-overview-light.png` (paper: 150 trades, $8,429.60, 60.7%; +1.6R, -0.9R) retaken with the average R
+  beside the Avg winner / Avg loser amounts. No other picture shows these boxes or the profile.
+- `index.html`: the three pictures' descriptions say the new colouring and the average R.
+- To remake: item 206's recipe with `ONLY=site-full-profile,site-full-overview,site-full-paper`.
+- Checks: `tools/check_site.py` OK.
+
 ## Item 206 (2026-12-17): Trader profile hover says the dot's own band, cleaner shading
 
 Tag `pre-block-206` is on this repo, TradeAnalyzer-qt and the scanner.

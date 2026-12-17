@@ -25,11 +25,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <script>
-  (function () {
-    var t = new URLSearchParams(location.search).get('theme');
-    try { t = t || localStorage.getItem('theme'); } catch (e) {}
-    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
-  })();
+  // item 202: the site is always light; a theme a visitor picked before (the old dark mode switch) is forgotten
+  try { localStorage.removeItem('theme'); } catch (e) {}
 </script>
 <link rel="stylesheet" href="styles.css">
 <script src="script.js" defer></script>
@@ -47,7 +44,6 @@
       <a class="hide-sm" href="index.html#features">Features</a>
       <a class="hide-sm" href="index.html#brokers">Brokers</a>
       <a class="btn small" href="index.html#waitlist"><span class="long">Join the waitlist</span><span class="short">Join</span></a>
-      <button class="theme" type="button" aria-label="Switch light or dark mode">&#9790;</button>
     </nav>
   </div>
 </header>

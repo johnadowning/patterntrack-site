@@ -1,4 +1,4 @@
-/* PatternTrack website. Plain CSS, light and dark, phone first. */
+/* PatternTrack website. Plain CSS, always light (item 202: the dark mode switch is gone), phone first. */
 :root {
   --strong: #23885d;
   --okay: #d9a520;
@@ -23,26 +23,6 @@
   --grade-avoid: #975a00;   /* item 181: grades A, B and C are plain text, only Avoid is amber (as in the app) */
   color-scheme: light;
 }
-:root[data-theme="dark"] {
-  --bg: #0b1020;
-  --surface: #131a2e;
-  --text: #e8ecf5;
-  --text2: #a3aec2;
-  --border: #26304a;
-  --good: #4ade80;
-  --bad: #f87171;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  --pattern: #ffffff;
-  --strong: #34c47f;
-  --okay: #f2c94c;
-  --work: #f06b6b;
-  --cut-bg: #3a2f12;
-  --cut-border: #b7791f;
-  --cut-ink: #fcd9a6;
-  --row: #182038;
-  --grade-avoid: #fbbf24;
-  color-scheme: dark;
-}
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 110px; }   /* a jump never hides a heading under the sticky bar */
@@ -63,11 +43,6 @@ a:hover { color: var(--purple-strong); }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 12px; top: 12px; background: var(--surface); padding: 8px 12px; z-index: 10; }
 
-/* Which screenshot shows: light or dark */
-.only-dark { display: none; }
-:root[data-theme="dark"] .only-dark { display: block; }
-:root[data-theme="dark"] .only-light { display: none; }
-
 /* Header */
 .top {
   position: sticky; top: 0; z-index: 5;
@@ -86,11 +61,6 @@ a:hover { color: var(--purple-strong); }
 .top nav a { color: var(--text2); text-decoration: none; font-size: 15px; }
 .top nav a:hover { color: var(--text); }
 .top nav a.btn, .top nav a.btn:hover { color: #fff; white-space: nowrap; }
-.theme {
-  border: 1px solid var(--border); background: var(--surface); color: var(--text);
-  border-radius: 999px; width: 38px; height: 38px; cursor: pointer; font-size: 17px; line-height: 1;
-}
-.theme:hover { border-color: var(--purple); }
 @media (max-width: 900px) {
   .top .wrap { min-height: 80px; }
   .brand img { width: 58px; height: 58px; border-radius: 12px; }
@@ -132,20 +102,14 @@ a:hover { color: var(--purple-strong); }
 /* Item 161: the Trade replay clip under the top section, the Overview picture just below it */
 .demo { margin: 48px 0 0; }
 .hero .demo .shot { margin-top: 0; }
-/* item 181: the clip and the still picture that match the page's light or dark mode */
-.demo video, .demo .demo-still, :root[data-theme="dark"] .demo video.only-light, :root[data-theme="dark"] .demo .demo-still { display: none; width: 100%; height: auto; }
-.demo video.only-light, :root[data-theme="dark"] .demo video.only-dark { display: block; }
-.theme-try {
-  margin-top: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
-  border-radius: 999px; padding: 8px 18px; font: inherit; font-size: 15px; font-weight: 600;
-}
-.theme-try:hover { border-color: var(--purple); }
+/* item 161: the clip, or with "reduce motion" its still picture (item 202: one light clip, the site is always light) */
+.demo video, .demo .demo-still { display: none; width: 100%; height: auto; }
+.demo video { display: block; }
 .demo figcaption { margin-top: 14px; color: var(--text2); font-size: 17px; font-weight: 600; }
 .hero .overview-shot { margin-top: 32px; }
 @media (prefers-reduced-motion: reduce) {
-  .demo video.only-light, .demo video.only-dark, :root[data-theme="dark"] .demo video.only-dark { display: none; }
-  .demo .demo-still.only-light, :root[data-theme="dark"] .demo .demo-still.only-dark { display: block; }
-  :root[data-theme="dark"] .demo .demo-still.only-light { display: none; }
+  .demo video { display: none; }
+  .demo .demo-still { display: block; }
 }
 .small-print { color: var(--text2); font-size: 14px; margin-top: 12px; }
 
@@ -518,7 +482,6 @@ footer .fine { font-size: 13px; }
 .launch-bar .words { min-width: 0; overflow-wrap: anywhere; }
 .launch-bar .nw { white-space: nowrap; }
 .launch-bar .arrow { flex: none; font-size: 18px; transition: transform .15s ease; }
-:root[data-theme="dark"] .launch-bar { background: #22c55e; color: #052e16; }
 @media (max-width: 520px) {
   .launch-bar { font-size: 14px; padding: 9px 12px; gap: 8px; }
   .launch-bar .dot { display: none; }
@@ -528,13 +491,14 @@ footer .fine { font-size: 13px; }
 /* Item 201: each picture shows one mode (about 6 light, 4 dark down the page); a dark one carries a small tag above it */
 .dark-pic { display: grid; gap: 8px; justify-items: start; }
 .dark-pic > .shot { width: 100%; }
+.dark-pic > .shot.fit { width: fit-content; }   /* item 202: the dark phone picture keeps its own width */
+.pair { align-items: end; }                     /* the two phone pictures line up at the bottom (one has a tag) */
 .dark-tag {
   display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 3px 11px 3px 9px;
   font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.5;
   color: #e2e8f0; background: #111827; border: 1px solid #334155; border-radius: 999px;
 }
 .feature p.dark-tag { color: #e2e8f0; margin: 0; }
-:root[data-theme="dark"] .dark-tag, :root[data-theme="dark"] .feature p.dark-tag { background: #1e293b; border-color: #475569; color: #f1f5f9; }
 
 /* Item 201: "Also included" under Paper: Cloud sync in one line */
 .also { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 22px; padding: 12px 16px;

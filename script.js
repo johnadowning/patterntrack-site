@@ -1,28 +1,7 @@
-// PatternTrack website: light / dark switch and the waitlist form. No tracking, no cookies.
+// PatternTrack website: the waitlist form, full-screen pictures, the Trader profile dots and the replay clip. Always
+// light (item 202: the dark mode switch is gone). No tracking, no cookies.
 (function () {
   var root = document.documentElement;
-
-  // ---- light / dark: light unless the visitor picks dark; the choice is kept in this browser only (localStorage)
-  function current() {
-    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  }
-  function paint() {
-    var dark = current() === 'dark';
-    var tries = document.querySelectorAll('.theme-try');          // item 181: the button by the demo chart
-    for (var i = 0; i < tries.length; i++) tries[i].textContent = dark ? 'Try light mode' : 'Try dark mode';
-    var button = document.querySelector('.theme');
-    if (!button) return;
-    button.textContent = dark ? '☀' : '☾';
-    button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  }
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest || !e.target.closest('.theme, .theme-try')) return;
-    var next = current() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (err) { /* private mode: just this page */ }
-    paint();
-    calmVideo();
-  });
 
   // ---- the year in the footer
   function year() {
@@ -138,20 +117,20 @@
   // it or tap it to see the score and how it is worked out, in the box under the picture (it never covers the chart).
   // [x, y, [the app's pop-up lines: name, score and lifetime; what it counts; one way to improve]]
   var DOTS = [
-    [0.47705, 0.27969, ["Discipline · score 100 · Lifetime: 82", "Trades with no rule breaks. (24 trades)", "To improve: check your rules before every entry."]],
-    [0.58545, 0.38125, ["Entry timing · score 88 · Lifetime: 89", "Entries the Entry coach rated Good. (24 trades)", "To improve: wait for a pullback or a flat base, not a spike."]],
-    [0.66699, 0.53438, ["Patience · score 100 · Lifetime: 99", "Trades that were not chases. (24 trades)", "To improve: skip a stock that already ran; wait for the next setup."]],
-    [0.64404, 0.74297, ["Risk control · score 100 · Lifetime: 100", "Trades sized within your max risk. (24 trades)", "To improve: size every trade from your stop."]],
-    [0.53809, 0.85625, ["Loss control · score 92 · Lifetime: 78", "Losses closed at or before your stop. (13 trades)", "To improve: place a stop order as soon as you buy."]],
-    [0.45215, 0.69688, ["Composure · score 38 · Lifetime: 90", "Trades not taken right after a loss. (24 trades)", "To improve: take a 10-minute break after a loss."]],
-    [0.40723, 0.65234, ["Win rate · score 42 · Lifetime: 56", "Trades that made money. (24 trades)", "To improve: take only your best setup."]],
-    [0.3374, 0.54922, ["Reward to risk · Avg 2.8 to 1 · score 73 · Lifetime: 60", "Your average win compared with your average loss. (24 trades)", "To improve: hold winners to your target; cut losers at your stop."]],
-    [0.39258, 0.42734, ["Consistency · score 68 · Lifetime: 57", "Green days, and how steady your daily results are. (24 trades)", "To improve: keep your size the same every day."]]
+    [0.47705, 0.36953, ["Discipline · score 71 · Lifetime: 85", "Trades with no rule breaks. (24 trades)", "To improve: check your rules before every entry."]],
+    [0.55469, 0.44062, ["Entry timing · score 62 · Lifetime: 56", "Entries the Entry coach rated Good. (24 trades)", "To improve: wait for a pullback or a flat base, not a spike."]],
+    [0.61963, 0.54844, ["Patience · score 75 · Lifetime: 63", "Trades that were not chases. (24 trades)", "To improve: skip a stock that already ran; wait for the next setup."]],
+    [0.60938, 0.71016, ["Risk control · score 79 · Lifetime: 90", "Trades sized within your max risk. (24 trades)", "To improve: size every trade from your stop."]],
+    [0.53125, 0.82578, ["Loss control · score 82 · Lifetime: 71", "Losses closed at or before your stop. (11 trades)", "To improve: place a stop order as soon as you buy."]],
+    [0.44678, 0.72109, ["Composure · score 46 · Lifetime: 91", "Trades not taken right after a loss. (24 trades)", "To improve: take a 10-minute break after a loss."]],
+    [0.39355, 0.66563, ["Win rate · score 50 · Lifetime: 56", "Trades that made money. (24 trades)", "To improve: take only your best setup."]],
+    [0.34473, 0.55078, ["Reward to risk · Avg 2.3 to 1 · score 70 · Lifetime: 60", "Your average win compared with your average loss. (24 trades)", "To improve: hold winners to your target; cut losers at your stop."]],
+    [0.39209, 0.42656, ["Consistency · score 68 · Lifetime: 54", "Green days, and how steady your daily results are. (24 trades)", "To improve: keep your size the same every day."]]
   ];
   // item 198: each dot's band is the app's own colour on the picture (its cut-offs differ by trait: Loss control 78 is
   // yellow there), never guessed from the score
   var BANDS = {strong: ['strong', 'Strong'], okay: ['okay', 'Okay'], work: ['work', 'Work on this']};
-  var DOT_BAND = ['strong', 'strong', 'strong', 'strong', 'strong', 'work', 'strong', 'strong', 'strong'];
+  var DOT_BAND = ['okay', 'strong', 'okay', 'okay', 'okay', 'work', 'strong', 'strong', 'strong'];
   function band(score, i) {
     if (i !== undefined && DOT_BAND[i]) return BANDS[DOT_BAND[i]];
     return score >= 70 ? BANDS.strong : score >= 50 ? BANDS.okay : BANDS.work;
@@ -218,22 +197,14 @@
   document.addEventListener('click', function (e) { if (pinned && !(e.target.closest && e.target.closest('.profile-dots .dot'))) hideTip(); });
 
   // ---- the Trade replay clip (item 161): with "reduce motion" on, the still picture shows instead (styles.css) and
-  // the video is stopped so it never plays or keeps downloading. Item 181: there is a light and a dark clip; only the
-  // one that matches the page plays (the other is not downloaded), and a switch carries on at the same moment.
+  // the video is stopped so it never plays or keeps downloading. Item 202: one clip (the light one), the site is
+  // always light.
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   function calmVideo() {
-    var videos = document.querySelectorAll('video.demo-video'), at = 0, i, v;
-    for (i = 0; i < videos.length; i++) {
-      v = videos[i];
-      if (reduce && reduce.matches) { v.pause(); continue; }
-      if (!v.classList.contains('only-' + current()) && !v.paused) { at = v.currentTime; v.pause(); }
-    }
-    if (reduce && reduce.matches) return;
-    for (i = 0; i < videos.length; i++) {
-      v = videos[i];
-      if (!v.classList.contains('only-' + current()) || !v.paused) continue;
-      if (at) v.currentTime = at;
-      v.play().catch(function () {});
+    var videos = document.querySelectorAll('video.demo-video');
+    for (var i = 0; i < videos.length; i++) {
+      if (reduce && reduce.matches) videos[i].pause();
+      else if (videos[i].paused) videos[i].play().catch(function () {});
     }
   }
   if (reduce && reduce.addEventListener) reduce.addEventListener('change', calmVideo);
@@ -257,7 +228,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     noPictureInPicture();
     calmVideo();
-    paint();
     year();
     zoomable();
     profileDots();

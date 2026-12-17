@@ -11,8 +11,8 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `privacy.html`, `terms.html`, `disclaimer.html` | Privacy Policy, Terms of Service, Not financial advice (**DRAFTS, see below**) |
 | `404.html` | Page not found |
 | `connected.html` | Where the broker sign-in comes back to (`?result=connected|denied|failed|expired`), not in search engines (item 179) |
-| `styles.css` | All styling. Brand: two-tone PatternTrack (Pattern ink `#141a3c` / white in dark, Track `#9b6bff`) |
-| `script.js` | Light / dark button (kept in the visitor's browser only), waitlist form, tap a screenshot to open it full size |
+| `styles.css` | All styling, light only since item 202. Brand: two-tone PatternTrack (Pattern ink `#141a3c`, Track `#9b6bff`) |
+| `script.js` | Waitlist form, tap a screenshot to open it full size, the Trader profile dots (no light / dark button since item 202) |
 | `config.js` | The waitlist function's address (not a key) |
 | `images/` | `logo.png` (the P logo from the app) and the screenshots, light and dark (Pattern AI is HTML text since item 178) |
 | `supabase/waitlist.sql` | The waitlist table and its rules (`waitlist-check.sql` checks them) |
@@ -20,10 +20,27 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `screenshots/` | Every page on phone (390 wide) and desktop (1440 wide), light and dark: 20 pictures |
 | `CNAME` | `patterntrackpro.com`, so GitHub Pages serves the site there. **Never delete it** (`tools/check_site.py` checks it) |
 | `tools/check_site.py` | Run before every push: CNAME right, replay clip files under 3 MB, no keys or secrets |
-| `images/replay-demo.*`, `images/replay-demo-light.*` | The Trade replay demo clip (MP4 + WebM) and its poster (JPEG), made-up trade on DEMO, dark and light (item 181) |
+| `images/replay-demo-light.*` | The Trade replay demo clip (MP4 + WebM) and its poster (JPEG), made-up trade on DEMO, light only (the dark clip was removed in item 202) |
 | `images/og-image.png` | The link-preview picture (1200 x 630), made by `tools/make_preview.py` from `tools/og_image.html` (item 174) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
+
+## Item 202 (2026-12-17): demo pictures without repeats, a believable Trader profile, no dark mode
+
+Tag `pre-block-202` is on this repo and on TradeAnalyzer-qt.
+
+- **No dark mode.** The moon button, the dark colours, the dark hero clip and the "Try dark mode" button are gone. Each
+  page's head now has one line that forgets a theme a visitor picked before (`localStorage.removeItem('theme')`), so
+  someone who used dark mode sees the light site. Pictures stay mixed: every dark picture keeps its "Dark mode" tag.
+- **Phone pictures:** Trades is light, Scanner is dark (with a "Dark mode" tag). `phone-trades-dark.png`,
+  `phone-scanner-light.png` and `replay-demo.{mp4,webm}` / `replay-demo-poster.jpg` were deleted.
+- **New pictures** from the app's demo books (TradeAnalyzer-qt `tools/site_sample.py`, same totals as item 201):
+  Overview, Paper, Trader profile (this month 46-82, none the same, one red dot), Improving / weakening (average R
+  +0.1R to +1.1R, Wednesday the weak day; rules kept 87% to 76%), Scanner alert card (JKLM, grade A, as in the list),
+  Check this trade, Trade history, Pattern AI, Backtest (Trail the 9 EMA: 6 different results, +1.56R, $936.47).
+- `script.js` DOTS / DOT_BAND come from `scale1.25-light-site-full-profile.dots.json`. The Exiting early table comes
+  from `site_sample.exit_early_rows` (since Nov 2 now, five trades, $253.30).
+- Checks: `tests/test_item202.py` in TradeAnalyzer-qt reads this folder. `tools/check_site.py` OK.
 
 ## Item 201 (2026-12-16): longer demo books, one mode per picture, Light and dark and Cloud sync trimmed
 - **Demo data** (the app's `tools/site_sample.py`, rewritten): two books of 150 closed trades each on a $10,000 account,

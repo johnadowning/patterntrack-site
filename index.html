@@ -24,11 +24,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <script>
-  (function () {
-    var t = new URLSearchParams(location.search).get('theme');
-    try { t = t || localStorage.getItem('theme'); } catch (e) {}
-    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
-  })();
+  // item 202: the site is always light; a theme a visitor picked before (the old dark mode switch) is forgotten
+  try { localStorage.removeItem('theme'); } catch (e) {}
 </script>
 <link rel="stylesheet" href="styles.css">
 <script src="config.js" defer></script>
@@ -54,7 +51,6 @@
       <a class="hide-sm" href="#brokers">Brokers</a>
       <a class="hide-sm" href="#pricing">Pricing</a>
       <a class="btn small" href="#waitlist"><span class="long">Join the waitlist</span><span class="short">Join</span></a>
-      <button class="theme" type="button" aria-label="Switch light or dark mode">&#9790;</button>
     </nav>
   </div>
 </header>
@@ -74,23 +70,17 @@
       <p class="small-print paper-line">New to trading? Every feature works with <a href="#paper">paper trading</a> too, with no real money.</p>
       <figure class="demo">
         <div class="shot">
-          <video class="demo-video only-light" muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture nodownload noremoteplayback" preload="none" poster="images/replay-demo-light-poster.jpg" width="1920" height="1032" aria-label="Trade replay of a made-up trade: each candle builds tick by tick; a buy on a short pullback above VWAP, a fast run higher, a sell into strength, then the stock keeps running and the money left on the table shows">
+          <video class="demo-video" muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture nodownload noremoteplayback" preload="none" poster="images/replay-demo-light-poster.jpg" width="1920" height="1032" aria-label="Trade replay of a made-up trade: each candle builds tick by tick; a buy on a short pullback above VWAP, a fast run higher, a sell into strength, then the stock keeps running and the money left on the table shows">
             <source src="images/replay-demo-light.webm" type="video/webm">
             <source src="images/replay-demo-light.mp4" type="video/mp4">
           </video>
-          <video class="demo-video only-dark" muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nopictureinpicture nodownload noremoteplayback" preload="none" poster="images/replay-demo-poster.jpg" width="1920" height="1032" aria-label="Trade replay of a made-up trade: each candle builds tick by tick; a buy on a short pullback above VWAP, a fast run higher, a sell into strength, then the stock keeps running and the money left on the table shows">
-            <source src="images/replay-demo.webm" type="video/webm">
-            <source src="images/replay-demo.mp4" type="video/mp4">
-          </video>
-          <img class="demo-still only-light" src="images/replay-demo-light-poster.jpg" alt="Trade replay of a made-up trade: a buy on a short pullback above VWAP, a sell into strength near the top of a fast run, and the money left on the table as the stock kept running" width="1920" height="1032" loading="lazy">
-          <img class="demo-still only-dark" src="images/replay-demo-poster.jpg" alt="Trade replay of a made-up trade: a buy on a short pullback above VWAP, a sell into strength near the top of a fast run, and the money left on the table as the stock kept running" width="1920" height="1032" loading="lazy">
+          <img class="demo-still" src="images/replay-demo-light-poster.jpg" alt="Trade replay of a made-up trade: a buy on a short pullback above VWAP, a sell into strength near the top of a fast run, and the money left on the table as the stock kept running" width="1920" height="1032" loading="lazy">
         </div>
         <figcaption>Watch every trade again, candle by candle.</figcaption>
         <p class="modes"><span class="mode paper">Paper</span><span class="mode live">Live</span><span>Works the same with both.</span></p>
-        <button class="theme-try" type="button">Try dark mode</button>
       </figure>
       <div class="shot overview-shot">
-        <img src="images/overview-light.png" alt="PatternTrack's whole Overview window on made-up trades: the sidebar, twelve boxes (Demo account ...0000 with $10,000; net P/L $5,692.80 on 150 trades, a 56.0% win rate, your edge +0.41R, profit factor 1.98, average winner $137.09 and loser -$89.58, best day $491.20 and worst day -$240.70), the Running P/L climbing unevenly from August 3 to December 10, 2026, the Daily P/L of the last 14 trading days with two red days, the last 5 trades with their setups (Micro pullback, VWAP reclaim, Bull flag), and the clock at 4:35 PM ET, After hours" width="2560" height="1600" loading="lazy" data-zoom>
+        <img src="images/overview-light.png" alt="PatternTrack's whole Overview window on made-up trades: the sidebar, twelve boxes (Demo account ...0000 with $10,000; net P/L $5,692.80 on 150 trades, a 56.0% win rate, your edge +0.41R, profit factor 1.95, average winner $139.06 and loser -$92.13, best day $505.60 and worst day -$214.80), the Running P/L climbing unevenly from August 3 to December 10, 2026, the Daily P/L of the last 14 trading days with one red day, the last 5 trades with their setups (Micro pullback, VWAP reclaim, Bull flag), and the clock at 4:35 PM ET, After hours" width="2560" height="1600" loading="lazy" data-zoom>
       </div>
     </div>
   </div>
@@ -123,7 +113,7 @@
         <!-- item 196: the regular Scanner, the whole window, made-up stocks (no Scanner (Beta) on the site). Item 197:
              one picture, with a new hit's alert card at the bottom right -->
         <div class="shot">
-          <img src="images/scanner-light.png" alt="The whole Scanner window at 10:05 AM ET, market Open, on twelve made-up stocks sorted by gain (RSTU halted, with a red HALT badge and its last numbers grayed), with a new hit's alert card at the bottom right: HIJK, grade B at $3.36; traded HIJK 21 times before, $1,227.90 in all, 15 of 21 wins; your trades on grade B hits: 75, 57% wins; and a share size from your rules" width="2560" height="1600" loading="lazy" data-zoom>
+          <img src="images/scanner-light.png" alt="The whole Scanner window at 10:05 AM ET, market Open, on twelve made-up stocks sorted by gain (RSTU halted, with a red HALT badge and its last numbers grayed), with a new hit's alert card at the bottom right: JKLM, grade A at $6.47; traded JKLM 21 times before, $722.60 in all, 12 of 21 wins; your trades on grade A hits: 38, 61% wins; and a share size from your rules" width="2560" height="1600" loading="lazy" data-zoom>
         </div>
       </article>
 
@@ -135,7 +125,7 @@
         </div>
         <!-- item 196: the three result windows over the dimmed Scanner window, made-up stocks -->
         <div class="shot">
-          <img src="images/check-trade-light.png" alt="Check this trade in PatternTrack on a $10,000 demo account (max risk 1% = $100): three result windows side by side over the dimmed Scanner. ABCD: All your rules pass, 300 shares, risk to stop $75.00 (0.75% of the account), traded ABCD 10 times before. QRST: Share size cut, from 500 to 200 shares to keep the risk at $100.00 (1%). FGHI: Rules failed, a red light chase and the daily loss limit reached. Made-up stocks" width="2560" height="1600" loading="lazy" data-zoom>
+          <img src="images/check-trade-light.png" alt="Check this trade in PatternTrack on a $10,000 demo account (max risk 1% = $100): three result windows side by side over the dimmed Scanner. ABCD: All your rules pass, 300 shares, risk to stop $75.00 (0.75% of the account), traded ABCD 14 times before. QRST: Share size cut, from 500 to 200 shares to keep the risk at $100.00 (1%). FGHI: Rules failed, a red light chase and the daily loss limit reached. Made-up stocks" width="2560" height="1600" loading="lazy" data-zoom>
         </div>
         <p class="note">It only checks your own rules. It is not advice or a recommendation to trade, and PatternTrack never places orders.</p>
       </article>
@@ -151,7 +141,7 @@
         <div class="dark-pic">
           <p class="dark-tag"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark mode</p>
           <div class="shot">
-            <img src="images/trade-history-dark.png" alt="The whole Trade history window on made-up trades, in dark mode: 150 closed trades, average winner $137.09 and loser -$89.58; for each trade any rule flag, the stock, shares, entry and exit times, how long it was held, average entry and exit, net, R, a Replay button and its setup (Micro pullback, Bull flag, Dip buy, VWAP reclaim, ABCD)" width="2560" height="1600" loading="lazy" data-zoom>
+            <img src="images/trade-history-dark.png" alt="The whole Trade history window on made-up trades, in dark mode: 150 closed trades, average winner $139.06 and loser -$92.13; for each trade any rule flag, the stock, shares, entry and exit times, how long it was held, average entry and exit, net, R, a Replay button and its setup (Micro pullback, Bull flag, Dip buy, VWAP reclaim, ABCD)" width="2560" height="1600" loading="lazy" data-zoom>
           </div>
         </div>
         <div class="dark-pic">
@@ -175,7 +165,7 @@
              of the nine dots on the chart shows its score and how it is worked out (hover, Tab to it, or tap) -->
         <p class="muted center profile-hint">Point at a dot on the chart below (tap on a phone) to see its score and how it's worked out.</p>
         <div class="shot profile-dots" id="profile-dots">
-          <img src="images/trader-profile-light.png" alt="Performance, Trader profile, the whole window on made-up trades: this month (24 trades) against your lifetime (150 trades), nine parts of your trading scored 0 to 100. Better this month: Discipline 100 (lifetime 82), Loss control 92 (78), Reward to risk 73 (60), Consistency 68 (57). Worse this month: Composure 38 (lifetime 90, work on this in red) and Win rate 42 (56). About the same: Entry timing 88, Patience 100, Risk control 100. The solid shape is this month, the dashed line your lifetime" width="2560" height="1600" loading="lazy">
+          <img src="images/trader-profile-light.png" alt="Performance, Trader profile, the whole window on made-up trades: this month (24 trades) against your lifetime (150 trades), nine parts of your trading scored 0 to 100. Better this month: Patience 75 (lifetime 63), Loss control 82 (71), Reward to risk 70 (60), Consistency 68 (54). Worse this month: Composure 46 (lifetime 91, the one to work on, in red), Discipline 71 (85) and Risk control 79 (90). Close to lifetime: Entry timing 62 (56) and Win rate 50 (56). The solid shape is this month, the dashed line your lifetime" width="2560" height="1600" loading="lazy">
           <div class="tip" id="profile-tip" role="status" aria-live="polite" hidden></div>
         </div>
 
@@ -183,7 +173,7 @@
         <div class="dark-pic">
           <p class="dark-tag"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark mode</p>
           <div class="shot">
-            <img src="images/improving-weakening-dark.png" alt="Performance, Charts, Improving / weakening, the whole window on made-up trades, in dark mode: average R per trade for all days and for Monday to Friday, the last 3 weeks in purple against the 3 weeks before in light purple (average R went up from -0.1R to +0.7R; Friday from -1.0R to +0.6R), and the share of trades that kept your rules (up from 62% to 100%)" width="2560" height="1600" loading="lazy" data-zoom>
+            <img src="images/improving-weakening-dark.png" alt="Performance, Charts, Improving / weakening, the whole window on made-up trades, in dark mode: average R per trade for all days and for Monday to Friday, the last 3 weeks in purple against the 3 weeks before in light purple (average R went up from +0.1R to +1.1R; Monday from -0.3R to +1.7R, Wednesday the weak day at +0.4R), and the share of trades that kept your rules (down from 87% to 76%, with a few oversized trades in December)" width="2560" height="1600" loading="lazy" data-zoom>
           </div>
         </div>
 
@@ -191,23 +181,23 @@
           <h4 id="early-title">Exiting early cost you</h4>
           <p class="part">Sold too soon</p>
           <p class="muted">Trades you sold for a small win while the stock kept going: the best price in the 15 minutes after you sold, and what staying in would have added.</p>
-          <p class="headline">About $172.60 on 5 trades, at best (selling at the top after you got out).</p>
+          <p class="headline">About $253.30 on 5 trades, at best (selling at the top after you got out).</p>
           <div class="table-wrap" tabindex="0" aria-label="Exiting early cost you, five trades">
             <table class="data-table bad">
               <thead>
                 <tr><th scope="col">Date</th><th scope="col">Stock</th><th class="num" scope="col">Sold at</th><th class="num" scope="col">Shares</th><th class="num" scope="col">Ran to</th><th class="num" scope="col">Cost you</th></tr>
               </thead>
               <tbody>
-                <tr><td data-label="Date"><span class="when"><span class="nw">Nov 20, 2026</span> <span class="nw">10:07 AM ET</span></span></td><td data-label="Stock">MNOP</td><td class="num" data-label="Sold at">$5.60</td><td class="num" data-label="Shares">350</td><td class="num" data-label="Ran to">$5.71</td><td class="num" data-label="Cost you">Cost you $38.50 on MNOP</td></tr>
-                <tr><td data-label="Date"><span class="when"><span class="nw">Nov 23, 2026</span> <span class="nw">9:45 AM ET</span></span></td><td data-label="Stock">LMNO</td><td class="num" data-label="Sold at">$11.27</td><td class="num" data-label="Shares">170</td><td class="num" data-label="Ran to">$11.56</td><td class="num" data-label="Cost you">Cost you $49.30 on LMNO</td></tr>
-                <tr><td data-label="Date"><span class="when"><span class="nw">Nov 23, 2026</span> <span class="nw">10:05 AM ET</span></span></td><td data-label="Stock">CDEF</td><td class="num" data-label="Sold at">$6.17</td><td class="num" data-label="Shares">320</td><td class="num" data-label="Ran to">$6.19</td><td class="num" data-label="Cost you">Cost you $6.40 on CDEF</td></tr>
-                <tr><td data-label="Date"><span class="when"><span class="nw">Nov 25, 2026</span> <span class="nw">9:42 AM ET</span></span></td><td data-label="Stock">HIJK</td><td class="num" data-label="Sold at">$14.38</td><td class="num" data-label="Shares">140</td><td class="num" data-label="Ran to">$14.67</td><td class="num" data-label="Cost you">Cost you $40.60 on HIJK</td></tr>
-                <tr><td data-label="Date"><span class="when"><span class="nw">Nov 27, 2026</span> <span class="nw">9:45 AM ET</span></span></td><td data-label="Stock">TUVW</td><td class="num" data-label="Sold at">$9.64</td><td class="num" data-label="Shares">210</td><td class="num" data-label="Ran to">$9.82</td><td class="num" data-label="Cost you">Cost you $37.80 on TUVW</td></tr>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Nov 3, 2026</span> <span class="nw">10:27 AM ET</span></span></td><td data-label="Stock">EFGH</td><td class="num" data-label="Sold at">$3.16</td><td class="num" data-label="Shares">620</td><td class="num" data-label="Ran to">$3.24</td><td class="num" data-label="Cost you">Cost you $49.60 on EFGH</td></tr>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Nov 10, 2026</span> <span class="nw">10:07 AM ET</span></span></td><td data-label="Stock">EFGH</td><td class="num" data-label="Sold at">$12.55</td><td class="num" data-label="Shares">150</td><td class="num" data-label="Ran to">$12.75</td><td class="num" data-label="Cost you">Cost you $30.00 on EFGH</td></tr>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Nov 12, 2026</span> <span class="nw">9:44 AM ET</span></span></td><td data-label="Stock">JKLM</td><td class="num" data-label="Sold at">$4.26</td><td class="num" data-label="Shares">470</td><td class="num" data-label="Ran to">$4.37</td><td class="num" data-label="Cost you">Cost you $51.70 on JKLM</td></tr>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Nov 25, 2026</span> <span class="nw">9:47 AM ET</span></span></td><td data-label="Stock">HIJK</td><td class="num" data-label="Sold at">$3.65</td><td class="num" data-label="Shares">560</td><td class="num" data-label="Ran to">$3.75</td><td class="num" data-label="Cost you">Cost you $56.00 on HIJK</td></tr>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 2, 2026</span> <span class="nw">10:21 AM ET</span></span></td><td data-label="Stock">WXYZ</td><td class="num" data-label="Sold at">$3.42</td><td class="num" data-label="Shares">600</td><td class="num" data-label="Ran to">$3.53</td><td class="num" data-label="Cost you">Cost you $66.00 on WXYZ</td></tr>
               </tbody>
             </table>
           </div>
           <p class="muted">The best price comes from saved 1-minute candles, never a guess. Hindsight only: no one sells at the very top every time.</p>
-          <p class="net">Net: cost you $172.60</p>
+          <p class="net">Net: cost you $253.30</p>
         </div>
 
         <!-- item 174: Tight stops as a real table (was a picture), made-up test data and tickers -->
@@ -253,7 +243,7 @@
         </div>
         <!-- item 196: the Pattern AI page, the whole window, made-up trades (item 197: the only Pattern AI picture) -->
         <div class="shot">
-          <img src="images/pattern-ai-chat-light.png" alt="The whole Pattern AI window on made-up trades: the ten one-click questions, then two questions and answers. What's my best time of day? 10:00 to 10:30 AM was the best per trade: 43 trades, 63% winners, +$2,683.40, about $62 a trade, against 105 trades and about $28 a trade from 9:30 to 10:00. Am I cutting my winners too early? Often, yes: 84 of 150 trades were winners, and in 53 of them the price was higher 15 minutes later, about $37 a trade left on the table. Not financial advice" width="2560" height="1600" loading="lazy" data-zoom>
+          <img src="images/pattern-ai-chat-light.png" alt="The whole Pattern AI window on made-up trades: the ten one-click questions, then two questions and answers. What's my best time of day? 10:00 to 10:30 AM was the best per trade: 44 trades, 52% winners, +$1,747.90, about $40 a trade, against 104 trades and about $38 a trade from 9:30 to 10:00. Am I cutting my winners too early? Often, yes: 84 of 150 trades were winners, and in 62 of them the price was higher 15 minutes later, about $34 a trade left on the table. Not financial advice" width="2560" height="1600" loading="lazy" data-zoom>
         </div>
       </article>
 
@@ -268,7 +258,7 @@
         <div class="dark-pic">
           <p class="dark-tag"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark mode</p>
           <div class="shot">
-            <img src="images/backtest-dark.png" alt="The whole Backtest window, Scanner stocks, on made-up test stocks, in dark mode: Scanner grade A and B, risk light Any, entry on a pullback above VWAP, stop under the setup's low, a 2R target and $100 risk per trade (1% of a $10,000 demo account). Results: 6 trades, 66.7% win rate, +1.00R average, $599.85 net, and a running P/L line rising from $0" width="2560" height="1600" loading="lazy" data-zoom>
+            <img src="images/backtest-dark.png" alt="The whole Backtest window, Scanner stocks, on made-up test stocks, in dark mode: Scanner grade A and B, risk light Any, entry on a pullback above VWAP, stop under the setup's low, trailing the 9 EMA to get out, and $100 risk per trade (1% of a $10,000 demo account). Results: 6 trades, 66.7% win rate, +1.56R average, $936.47 net, each trade a different result, and a running P/L line that dips first, then climbs" width="2560" height="1600" loading="lazy" data-zoom>
           </div>
         </div>
       </article>
@@ -314,7 +304,7 @@
       <!-- item 197: one picture of the whole Overview in Paper trading (yellow sidebar and badge), on its own made-up
            paper trades: a $10,000 virtual account (item 201), none of its dollars the same as the live pictures' -->
       <div class="shot">
-        <img src="images/paper-overview-light.png" alt="PatternTrack's whole Overview window in Paper trading: yellow sidebar and a PAPER TRADING badge, the Paper, Virtual account picked; made-up paper trades on a $10,000 paper account: 150 closed trades, net $8,429.60, 60.7% win rate, average winner $151.19, average loser -$90.32" width="2560" height="1600" loading="lazy" data-zoom>
+        <img src="images/paper-overview-light.png" alt="PatternTrack's whole Overview window in Paper trading: yellow sidebar and a PAPER TRADING badge, the Paper, Virtual account picked; made-up paper trades on a $10,000 paper account: 150 closed trades, net $8,429.60, 60.7% win rate, average winner $149.00, average loser -$86.93" width="2560" height="1600" loading="lazy" data-zoom>
       </div>
       <p class="note">Paper and live results stay separate. They're never added together.</p>
       <!-- item 201: Cloud sync cut down to one line (its section and picture removed); the Light and dark section is
@@ -335,12 +325,13 @@
       <!-- item 195: the phone app in its sample mode (made-up trades, no sign-in), 390 x 844 at 2x -->
       <div class="pair">
         <div class="shot fit">
-          <img class="only-light" src="images/phone-trades-light.png" alt="The phone app's Trades list on made-up trades: ABCD, WXYZ, QRST, LMNO, EFGH and TUVW, each with its date and time, broker, setup tag, dollars and R" width="390" height="844" loading="lazy">
-          <img class="only-dark" src="images/phone-trades-dark.png" alt="The phone app's Trades list, dark mode" width="390" height="844" loading="lazy">
+          <img src="images/phone-trades-light.png" alt="The phone app's Trades list on made-up trades: ABCD, WXYZ, QRST, LMNO, EFGH and TUVW, each with its date and time, broker, setup tag, dollars and R" width="390" height="844" loading="lazy">
         </div>
-        <div class="shot fit">
-          <img class="only-light" src="images/phone-scanner-light.png" alt="The phone app's Scanner on made-up stocks: ABCD green light and grade A with made-up news, WXYZ yellow B, QRST green B, LMNO red C, and EFGH halted" width="390" height="844" loading="lazy">
-          <img class="only-dark" src="images/phone-scanner-dark.png" alt="The phone app's Scanner, dark mode" width="390" height="844" loading="lazy">
+        <div class="dark-pic">
+          <p class="dark-tag"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark mode</p>
+          <div class="shot fit">
+            <img src="images/phone-scanner-dark.png" alt="The phone app's Scanner on made-up stocks, in dark mode: each stock's light, grade, price, gain and made-up news" width="390" height="844" loading="lazy">
+          </div>
         </div>
       </div>
     </div>

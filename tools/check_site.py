@@ -23,8 +23,7 @@ tracked = subprocess.run(['git', 'ls-files', 'CNAME'], cwd=site, capture_output=
 if cname.exists() and tracked != 'CNAME':
     problems.append('CNAME is not committed (git add CNAME)')
 
-for name in ('replay-demo.mp4', 'replay-demo.webm', 'replay-demo-poster.jpg',
-             'replay-demo-light.mp4', 'replay-demo-light.webm', 'replay-demo-light-poster.jpg'):
+for name in ('replay-demo-light.mp4', 'replay-demo-light.webm', 'replay-demo-light-poster.jpg'):   # item 202: light only
     f = site / 'images' / name
     if not f.exists():
         problems.append(f'images/{name} is missing')

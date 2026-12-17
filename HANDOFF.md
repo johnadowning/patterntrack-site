@@ -25,6 +25,18 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
 
+## Item 203 (2026-12-17): Trader profile shaded by dot with a full Lifetime line, rules kept goes up
+
+Tag `pre-block-203` is on this repo and on TradeAnalyzer-qt.
+
+- New pictures from the app's demo books (same totals): Trader profile (shaded by dot again, the dashed Lifetime line
+  with a corner on all nine axes; this month 42-82, all different, Composure 42 the only red), Improving / weakening
+  (average R +0.1R to +1.1R; rules kept up from 74% to 82%, Wednesday the one weekday that slips), and the other
+  pictures retaken from the same book (Overview best day $534.80, Pattern AI best time 9:30-10:00 AM).
+- `script.js` DOTS: the first 9 entries of the picture's dots.json (the app's picture also lists the 9 Lifetime
+  corners; the site keeps the trait dots, whose tips already give the Lifetime score). Exiting early table: $167.70.
+- Checks: `tests/test_item203.py` and `tests/test_item202.py` in TradeAnalyzer-qt. `tools/check_site.py` OK.
+
 ## Item 202 (2026-12-17): demo pictures without repeats, a believable Trader profile, no dark mode
 
 Tag `pre-block-202` is on this repo and on TradeAnalyzer-qt.

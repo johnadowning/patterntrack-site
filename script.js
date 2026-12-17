@@ -117,20 +117,20 @@
   // it or tap it to see the score and how it is worked out, in the box under the picture (it never covers the chart).
   // [x, y, [the app's pop-up lines: name, score and lifetime; what it counts; one way to improve]]
   var DOTS = [
-    [0.47705, 0.36953, ["Discipline · score 71 · Lifetime: 85", "Trades with no rule breaks. (24 trades)", "To improve: check your rules before every entry."]],
-    [0.55469, 0.44062, ["Entry timing · score 62 · Lifetime: 56", "Entries the Entry coach rated Good. (24 trades)", "To improve: wait for a pullback or a flat base, not a spike."]],
-    [0.61963, 0.54844, ["Patience · score 75 · Lifetime: 63", "Trades that were not chases. (24 trades)", "To improve: skip a stock that already ran; wait for the next setup."]],
-    [0.60938, 0.71016, ["Risk control · score 79 · Lifetime: 90", "Trades sized within your max risk. (24 trades)", "To improve: size every trade from your stop."]],
-    [0.53125, 0.82578, ["Loss control · score 82 · Lifetime: 71", "Losses closed at or before your stop. (11 trades)", "To improve: place a stop order as soon as you buy."]],
-    [0.44678, 0.72109, ["Composure · score 46 · Lifetime: 91", "Trades not taken right after a loss. (24 trades)", "To improve: take a 10-minute break after a loss."]],
-    [0.39355, 0.66563, ["Win rate · score 50 · Lifetime: 56", "Trades that made money. (24 trades)", "To improve: take only your best setup."]],
-    [0.34473, 0.55078, ["Reward to risk · Avg 2.3 to 1 · score 70 · Lifetime: 60", "Your average win compared with your average loss. (24 trades)", "To improve: hold winners to your target; cut losers at your stop."]],
-    [0.39209, 0.42656, ["Consistency · score 68 · Lifetime: 54", "Green days, and how steady your daily results are. (24 trades)", "To improve: keep your size the same every day."]]
+    [0.47705, 0.34766, ["Discipline · score 75 · Lifetime: 84", "Trades with no rule breaks. (24 trades)", "To improve: check your rules before every entry."]],
+    [0.54199, 0.46484, ["Entry timing · score 46 · Lifetime: 51", "Entries the Entry coach rated Good. (24 trades)", "To improve: wait for a pullback or a flat base, not a spike."]],
+    [0.61816, 0.54844, ["Patience · score 71 · Lifetime: 61", "Trades that were not chases. (24 trades)", "To improve: skip a stock that already ran; wait for the next setup."]],
+    [0.61377, 0.71406, ["Risk control · score 79 · Lifetime: 94", "Trades sized within your max risk. (24 trades)", "To improve: size every trade from your stop."]],
+    [0.53271, 0.83203, ["Loss control · score 82 · Lifetime: 69", "Losses closed at or before your stop. (11 trades)", "To improve: place a stop order as soon as you buy."]],
+    [0.44482, 0.72969, ["Composure · score 42 · Lifetime: 91", "Trades not taken right after a loss. (24 trades)", "To improve: take a 10-minute break after a loss."]],
+    [0.3833, 0.675, ["Win rate · score 50 · Lifetime: 56", "Trades that made money. (24 trades)", "To improve: take only your best setup."]],
+    [0.33643, 0.54844, ["Reward to risk · Avg 2.4 to 1 · score 70 · Lifetime: 60", "Your average win compared with your average loss. (24 trades)", "To improve: hold winners to your target; cut losers at your stop."]],
+    [0.38721, 0.41641, ["Consistency · score 69 · Lifetime: 54", "Green days, and how steady your daily results are. (24 trades)", "To improve: keep your size the same every day."]]
   ];
   // item 198: each dot's band is the app's own colour on the picture (its cut-offs differ by trait: Loss control 78 is
   // yellow there), never guessed from the score
   var BANDS = {strong: ['strong', 'Strong'], okay: ['okay', 'Okay'], work: ['work', 'Work on this']};
-  var DOT_BAND = ['okay', 'strong', 'okay', 'okay', 'okay', 'work', 'strong', 'strong', 'strong'];
+  var DOT_BAND = ['okay', 'okay', 'okay', 'okay', 'okay', 'work', 'strong', 'strong', 'strong'];
   function band(score, i) {
     if (i !== undefined && DOT_BAND[i]) return BANDS[DOT_BAND[i]];
     return score >= 70 ? BANDS.strong : score >= 50 ? BANDS.okay : BANDS.work;

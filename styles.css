@@ -1,7 +1,8 @@
 /* PatternTrack website. Plain CSS, always light (item 202: the dark mode switch is gone), phone first. */
 :root {
   --strong: #23885d;
-  --okay: #d9a520;
+  --okay: #fbbf24;   /* item 204: the app's one yellow for Okay (dots); its words use --okay-text */
+  --okay-text: #a86b00;   /* the app's yellow for words on white (style.warn), readable */
   --work: #c94747;
   --cut-bg: #fef3c7;
   --cut-border: #f59e0b;
@@ -233,7 +234,7 @@ footer .fine { font-size: 13px; }
 }
 .tip strong { display: block; font-size: 15px; }
 .tip .band { font-weight: 700; }
-.tip .band.strong { color: var(--strong); } .tip .band.okay { color: var(--okay); } .tip .band.work { color: var(--work); }
+.tip .band.strong { color: var(--strong); } .tip .band.okay { color: var(--okay-text); } .tip .band.work { color: var(--work); }
 .tip span { display: block; color: var(--text2); }
 .tip[hidden] { display: block; visibility: hidden; }
 

@@ -25,6 +25,22 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
 
+## Item 204 (2026-12-17): Trader profile in the new colours, Lifetime line close to the shape
+
+Tag `pre-block-204` is on this repo and on TradeAnalyzer-qt.
+
+- The app now colours every trait the same way (67 up green, 33-66 yellow, under 33 red; Win rate 50% / 40%) and
+  scores Reward to risk as ratio / 3. New demo book (same totals): this month Entry timing 29 the one red trait,
+  Patience 54, Reward to risk 65, Consistency 61 yellow, the rest green; the dashed Lifetime line within about 15
+  points everywhere.
+- Pictures retaken: Trader profile, Overview (best day $549.40), Scanner alert (JKLM $726.60), Pattern AI, Trade
+  history, Check this trade, Improving / weakening (+0.1R -> +1.0R; rules kept 74% -> 82%).
+- `script.js`: the dots' hover text from the app (with "Green at ..."), DOT_BAND from the app's own rule, band()
+  fallback 67 / 33. `styles.css`: `--okay` is the app's yellow `#fbbf24`; the hover's "(Okay)" word uses
+  `--okay-text` `#a86b00` (the app's yellow for words on white) so it can be read.
+- `index.html`: Exiting early table (WXYZ Dec 2 replaces EFGH Nov 17; net $168.50) and the picture descriptions.
+- Checks: `tools/check_site.py` OK; browser: hover colours, full screen + Esc, no dark toggle, 375 px no sideways scroll.
+
 ## Item 203 (2026-12-17): Trader profile shaded by dot with a full Lifetime line, rules kept goes up
 
 Tag `pre-block-203` is on this repo and on TradeAnalyzer-qt.

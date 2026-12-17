@@ -25,6 +25,20 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
 
+## Item 206 (2026-12-17): Trader profile hover says the dot's own band, cleaner shading
+
+Tag `pre-block-206` is on this repo, TradeAnalyzer-qt and the scanner.
+
+- `script.js` DOTS: the second line is the dot's own band, as in the app ("Red under 33", "Yellow at 33 to 66",
+  "Green at 67 or higher"; Win rate in %; Reward to risk "Yellow at 1 to 1 up to 2 to 1"). Only Entry timing, Patience,
+  Reward to risk and Consistency changed (the green ones already said Green at ...). Dot spots unchanged.
+- `images/trader-profile-light.png` retaken from the app (same demo book, scores and totals; the dots at the same
+  spots): the middle is now a light blend of the colours around it, no dark patch. The picture's description says so.
+- To remake: as item 200's recipe with `ONLY=site-full-profile` (the 2560 x 1600 screen file must use flat
+  `"x","y","width","height"` keys, or the window opens at 800 x 600 with an icons-only sidebar), then
+  `py -3.13 tools/crop_app_shots.py <folder> images`, then the DOTS from the shot's `.dots.json`.
+- Checks: `tools/check_site.py` OK; browser: the Patience dot's box says "Yellow at 33 to 66".
+
 ## Item 204 (2026-12-17): Trader profile in the new colours, Lifetime line close to the shape
 
 Tag `pre-block-204` is on this repo and on TradeAnalyzer-qt.

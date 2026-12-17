@@ -118,14 +118,14 @@
   // [x, y, [the app's pop-up lines: name, score and lifetime; what it counts; one way to improve]]
   var DOTS = [
     [0.47705, 0.34766, ["Discipline · score 75 · Lifetime: 84", "Green at 67 or higher", "Trades with no rule breaks. (24 trades)", "To improve: check your rules before every entry."]],
-    [0.52393, 0.49922, ["Entry timing · score 29 · Lifetime: 43", "Green at 67 or higher", "Entries the Entry coach rated Good. (24 trades)", "To improve: wait for a pullback or a flat base, not a spike."]],
-    [0.59033, 0.55625, ["Patience · score 54 · Lifetime: 53", "Green at 67 or higher", "Trades that were not chases. (24 trades)", "To improve: skip a stock that already ran; wait for the next setup."]],
+    [0.52393, 0.49922, ["Entry timing · score 29 · Lifetime: 43", "Red under 33", "Entries the Entry coach rated Good. (24 trades)", "To improve: wait for a pullback or a flat base, not a spike."]],
+    [0.59033, 0.55625, ["Patience · score 54 · Lifetime: 53", "Yellow at 33 to 66", "Trades that were not chases. (24 trades)", "To improve: skip a stock that already ran; wait for the next setup."]],
     [0.61377, 0.71406, ["Risk control · score 79 · Lifetime: 94", "Green at 67 or higher", "Trades sized within your max risk. (24 trades)", "To improve: size every trade from your stop."]],
     [0.53271, 0.83203, ["Loss control · score 82 · Lifetime: 69", "Green at 67 or higher", "Losses closed at or before your stop. (11 trades)", "To improve: place a stop order as soon as you buy."]],
     [0.41846, 0.84688, ["Composure · score 88 · Lifetime: 98", "Green at 67 or higher", "Trades not taken right after a loss. (24 trades)", "To improve: take a 10-minute break after a loss."]],
     [0.3833, 0.675, ["Win rate · score 50 · Lifetime: 56", "Green at 50% or higher", "Trades that made money. (24 trades)", "To improve: take only your best setup."]],
-    [0.3457, 0.55156, ["Reward to risk · Avg 1.9 to 1 · score 65 · Lifetime: 50", "Green at 2 to 1 or better", "Your average win compared with your average loss. (24 trades)", "To improve: hold winners to your target; cut losers at your stop."]],
-    [0.39551, 0.43281, ["Consistency · score 61 · Lifetime: 54", "Green at 67 or higher", "Green days, and how steady your daily results are. (24 trades)", "To improve: keep your size the same every day."]]
+    [0.3457, 0.55156, ["Reward to risk · Avg 1.9 to 1 · score 65 · Lifetime: 50", "Yellow at 1 to 1 up to 2 to 1", "Your average win compared with your average loss. (24 trades)", "To improve: hold winners to your target; cut losers at your stop."]],
+    [0.39551, 0.43281, ["Consistency · score 61 · Lifetime: 54", "Yellow at 33 to 66", "Green days, and how steady your daily results are. (24 trades)", "To improve: keep your size the same every day."]]
   ];
   // item 198: each dot's band is the app's own colour on the picture, never guessed from the score. Item 204: one rule
   // in the app (under 33 red, 33 to 66 yellow, 67 and up green; Win rate 40 / 50), the same as band() below

@@ -25,6 +25,20 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
 
+## Item 208 (2026-12-17): Trader profile with a clean centre, bigger R in the Overview pictures
+
+Tag `pre-block-208` is on this repo, TradeAnalyzer-qt, SchwabMarketData and PatternTrack-mobile.
+
+- `images/trader-profile-light.png` retaken: the deepest red is only at the exact centre point and fades at once (no
+  flat red disc, no ring), and no line or patch runs out to the red Entry timing dot. Same demo book, scores, dots
+  and hover words (`.dots.json` matched `script.js` DOTS exactly, so DOTS is unchanged).
+- `images/overview-light.png` (live: 150 trades, $5,692.80, 56.0%) and `images/paper-overview-light.png` (paper: 150
+  trades, $8,429.60, 60.7%) retaken: Avg winner / Avg loser's R is as big as the amount, at the right of the box.
+  No other picture shows these boxes or the profile. Nothing from Scanner (Beta) is on the site.
+- `index.html`: the profile picture's description says the clean centre.
+- To remake: item 206's recipe with `ONLY=site-full-profile,site-full-overview,site-full-paper`.
+- Checks: `tools/check_site.py` OK.
+
 ## Item 207 (2026-12-17): Trader profile coloured from the centre out, average R in the Overview pictures
 
 Tag `pre-block-207` is on this repo, TradeAnalyzer-qt and PatternTrack-mobile.

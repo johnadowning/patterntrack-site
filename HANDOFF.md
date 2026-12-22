@@ -25,6 +25,14 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
 
+## Item 235 (2026-12-22): Trader profile traits with no score yet are gray in the app
+
+- `images/trader-profile-light.png` was retaken with the new app. Every trait of the demo book has a score, so no gray
+  shows and the new picture is exactly the one already here (compared pixel by pixel); no gray trait was invented. The
+  `.dots.json` matches DOTS too, so nothing else changed.
+- To remake the full-window pictures use item 196's recipe with its `QT_QPA_PLATFORM` / `QT_QPA_FONTDIR` line: without it
+  the letters are spaced differently from the site's other pictures.
+
 ## Item 234 (2026-12-22): Overview with Weekly review and Mistake patterns, Pattern Score on the Trader profile
 
 - `images/overview-light.png` and `images/paper-overview-light.png` retaken (demo books, same totals): Last 5 trades is

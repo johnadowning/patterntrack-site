@@ -25,6 +25,16 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
 
+## Item 234 (2026-12-22): Overview with Weekly review and Mistake patterns, Pattern Score on the Trader profile
+
+- `images/overview-light.png` and `images/paper-overview-light.png` retaken (demo books, same totals): Last 5 trades is
+  the left half of its row; Weekly review and Mistake patterns are the right half.
+- `images/trader-profile-light.png` retaken: Pattern Score (71 this month) and its seven parts at the top. The chart sits
+  lower, so `script.js` DOTS has the new spots (from the shot's `.dots.json`; the hover words did not change).
+- `index.html`: the three pictures' descriptions.
+- To remake: item 206's recipe with `ONLY=site-full-profile,site-full-overview,site-full-paper` (the profile shot now
+  picks This month with the page's own date button).
+
 ## Item 210 (2026-12-17): Trader profile picture shaded by dot colour
 
 `images/trader-profile-light.png` retaken from the app (site recipe in the app's HANDOFF, demo data, light) after the

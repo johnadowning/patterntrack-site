@@ -25,6 +25,14 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
 
+## Item 236 (2026-12-22): new Scanner layout, new Performance charts, "Moved stops cost you"
+
+- Retaken, demo data: `images/scanner-light.png`, `images/check-trade-light.png` (Details and Ask Pattern AI under the
+  list, Trading halts last) and `images/improving-weakening-dark.png` (the new chart style). Alt texts follow.
+- "Tight stops cost you" is now "Moved stops cost you", with a Change column (Tightened / Widened), as in the app.
+- The app's screenshot tool stamps the alert card with the demo's own time (10:05 AM), not the real clock.
+- **Committed here only, not pushed: publishing waits for John's word.**
+
 ## Item 235 (2026-12-22): Trader profile traits with no score yet are gray in the app
 
 - `images/trader-profile-light.png` was retaken with the new app. Every trait of the demo book has a score, so no gray

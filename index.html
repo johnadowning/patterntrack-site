@@ -113,7 +113,7 @@
         <!-- item 196: the regular Scanner, the whole window, made-up stocks (no Scanner (Beta) on the site). Item 197:
              one picture, with a new hit's alert card at the bottom right -->
         <div class="shot">
-          <img src="images/scanner-light.png" alt="The whole Scanner window at 10:05 AM ET, market Open, on twelve made-up stocks sorted by gain (RSTU halted, with a red HALT badge and its last numbers grayed), with a new hit's alert card at the bottom right: JKLM, grade A at $6.47; traded JKLM 21 times before, $726.60 in all, 12 of 21 wins; your trades on grade A hits: 38, 61% wins; and a share size from your rules" width="2560" height="1600" loading="lazy" data-zoom>
+          <img src="images/scanner-light.png" alt="The whole Scanner window at 10:05 AM ET, market Open, on twelve made-up stocks sorted by gain (RSTU halted, with a red HALT badge and its last numbers grayed), the stock details and Ask Pattern AI under the list, Trading halts at the bottom, and a new hit's alert card at the bottom right: JKLM, grade A at $6.47; traded JKLM 21 times before, $726.60 in all, 12 of 21 wins; your trades on grade A hits: 38, 61% wins; and a share size from your rules" width="2560" height="1600" loading="lazy" data-zoom>
         </div>
       </article>
 
@@ -173,7 +173,7 @@
         <div class="dark-pic">
           <p class="dark-tag"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark mode</p>
           <div class="shot">
-            <img src="images/improving-weakening-dark.png" alt="Performance, Charts, Improving / weakening, the whole window on made-up trades, in dark mode: average R per trade for all days and for Monday to Friday, the last 3 weeks in purple against the 3 weeks before in light purple (average R went up from +0.1R to +1.0R; Monday from -0.3R to +1.7R, Wednesday the weak day at +0.5R), and the share of trades that kept your rules (up from 74% to 82%; better on every day but Wednesday)" width="2560" height="1600" loading="lazy" data-zoom>
+            <img src="images/improving-weakening-dark.png" alt="Performance, Charts, Improving / weakening, the whole window on made-up trades, in dark mode: average R per trade for all trades and for Monday to Friday, as bars from a center line, green to the right for gains and red to the left for losses, the last 3 weeks over a paler bar for the 3 weeks before (average R went up from +0.1R to +1.0R; Monday from -0.3R to +1.7R), with the trades and the share that kept your rules beside each bar (up from 74% to 82%), buttons for all nine charts, and a line with the best group and the biggest leak" width="2560" height="1600" loading="lazy" data-zoom>
           </div>
         </div>
 
@@ -200,33 +200,33 @@
           <p class="net">Net: cost you $168.50</p>
         </div>
 
-        <!-- item 174: Tight stops as a real table (was a picture), made-up test data and tickers -->
+        <!-- item 174 (item 236: Moved stops, was Tight stops): a real table (was a picture), made-up test data and tickers -->
         <div class="app-card stops" aria-labelledby="stops-title">
-          <h4 id="stops-title">Tight stops cost you</h4>
+          <h4 id="stops-title">Moved stops cost you</h4>
           <p class="part">Cost you</p>
-          <p class="muted">Trades where you moved your stop up and got stopped out near breakeven: how far the stock went afterwards without touching your first stop.</p>
+          <p class="muted">Tightened: your closer stop closed you at breakeven or a loss, and this is how far the stock went afterwards without touching your original stop. Widened: what your original stop would have saved you.</p>
           <p class="headline">About $85.00 on 1 trade, at best (selling at the top before your first stop).</p>
-          <div class="table-wrap" tabindex="0" aria-label="Tight stops cost you, one trade">
+          <div class="table-wrap" tabindex="0" aria-label="Moved stops cost you, one trade">
             <table class="data-table bad">
               <thead>
-                <tr><th scope="col">Date</th><th scope="col">Stock</th><th class="num" scope="col">Shares</th><th class="num" scope="col">Bought at</th><th class="num" scope="col">Original stop</th><th class="num" scope="col">Moved stop</th><th class="num" scope="col">Stopped out</th><th class="num" scope="col">Ran to</th><th class="num" scope="col">Cost you</th></tr>
+                <tr><th scope="col">Date</th><th scope="col">Stock</th><th class="num" scope="col">Shares</th><th class="num" scope="col">Bought at</th><th class="num" scope="col">Original stop</th><th class="num" scope="col">Moved stop</th><th scope="col">Change</th><th class="num" scope="col">Stopped out</th><th class="num" scope="col">Ran to</th><th class="num" scope="col">Cost you</th></tr>
               </thead>
               <tbody>
-                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 3, 2026</span> <span class="nw">9:57 AM ET</span></span></td><td data-label="Stock">CDEF</td><td class="num" data-label="Shares">500</td><td class="num" data-label="Bought at">$2.77</td><td class="num" data-label="Original stop">$2.71</td><td class="num" data-label="Moved stop">$2.77</td><td class="num" data-label="Stopped out">$2.77</td><td class="num" data-label="Ran to">$2.94</td><td class="num" data-label="Cost you">Missed $85.00 on the run</td></tr>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 3, 2026</span> <span class="nw">9:57 AM ET</span></span></td><td data-label="Stock">CDEF</td><td class="num" data-label="Shares">500</td><td class="num" data-label="Bought at">$2.77</td><td class="num" data-label="Original stop">$2.71</td><td class="num" data-label="Moved stop">$2.77</td><td data-label="Change">Tightened</td><td class="num" data-label="Stopped out">$2.77</td><td class="num" data-label="Ran to">$2.94</td><td class="num" data-label="Cost you">Missed $85.00 on the run</td></tr>
               </tbody>
             </table>
           </div>
           <p class="part">Saved you</p>
-          <p class="muted">Trades where you moved your stop up, got stopped out, and the stock then fell to your first stop or lower: the difference you kept.</p>
+          <p class="muted">Tightened: the stock then went on to your original stop or past it, and this is the difference you kept. Widened: your original stop would have closed you for less than you got.</p>
           <p class="headline">About $71.00 on 2 trades.</p>
-          <div class="table-wrap" tabindex="0" aria-label="Tight stops saved you, two trades">
+          <div class="table-wrap" tabindex="0" aria-label="Moved stops saved you, two trades">
             <table class="data-table good">
               <thead>
-                <tr><th scope="col">Date</th><th scope="col">Stock</th><th class="num" scope="col">Shares</th><th class="num" scope="col">Bought at</th><th class="num" scope="col">Original stop</th><th class="num" scope="col">Moved stop</th><th class="num" scope="col">Stopped out</th><th class="num" scope="col">Fell to</th><th class="num" scope="col">Saved you</th></tr>
+                <tr><th scope="col">Date</th><th scope="col">Stock</th><th class="num" scope="col">Shares</th><th class="num" scope="col">Bought at</th><th class="num" scope="col">Original stop</th><th class="num" scope="col">Moved stop</th><th scope="col">Change</th><th class="num" scope="col">Stopped out</th><th class="num" scope="col">Fell to</th><th class="num" scope="col">Saved you</th></tr>
               </thead>
               <tbody>
-                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 3, 2026</span> <span class="nw">10:45 AM ET</span></span></td><td data-label="Stock">HIJK</td><td class="num" data-label="Shares">200</td><td class="num" data-label="Bought at">$4.00</td><td class="num" data-label="Original stop">$3.80</td><td class="num" data-label="Moved stop">$4.10</td><td class="num" data-label="Stopped out">$4.10</td><td class="num" data-label="Fell to">$3.60</td><td class="num" data-label="Saved you">Saved you $60.00</td></tr>
-                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 3, 2026</span> <span class="nw">11:08 AM ET</span></span></td><td data-label="Stock">LMNO</td><td class="num" data-label="Shares">100</td><td class="num" data-label="Bought at">$3.00</td><td class="num" data-label="Original stop">$2.90</td><td class="num" data-label="Moved stop">$3.01</td><td class="num" data-label="Stopped out">$3.01</td><td class="num" data-label="Fell to">$2.85</td><td class="num" data-label="Saved you">Saved you $11.00</td></tr>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 3, 2026</span> <span class="nw">10:45 AM ET</span></span></td><td data-label="Stock">HIJK</td><td class="num" data-label="Shares">200</td><td class="num" data-label="Bought at">$4.00</td><td class="num" data-label="Original stop">$3.80</td><td class="num" data-label="Moved stop">$4.10</td><td data-label="Change">Tightened</td><td class="num" data-label="Stopped out">$4.10</td><td class="num" data-label="Fell to">$3.60</td><td class="num" data-label="Saved you">Saved you $60.00</td></tr>
+                <tr><td data-label="Date"><span class="when"><span class="nw">Dec 3, 2026</span> <span class="nw">11:08 AM ET</span></span></td><td data-label="Stock">LMNO</td><td class="num" data-label="Shares">100</td><td class="num" data-label="Bought at">$3.00</td><td class="num" data-label="Original stop">$2.90</td><td class="num" data-label="Moved stop">$3.01</td><td data-label="Change">Tightened</td><td class="num" data-label="Stopped out">$3.01</td><td class="num" data-label="Fell to">$2.85</td><td class="num" data-label="Saved you">Saved you $11.00</td></tr>
               </tbody>
             </table>
           </div>

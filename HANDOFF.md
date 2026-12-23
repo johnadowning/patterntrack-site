@@ -25,7 +25,7 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
 
-## Item 237 (2026-12-22): bigger text in every app picture, NOT PUBLISHED until John says so
+## Item 237 (2026-12-22): bigger text in every app picture (published on John's word)
 
 - Retaken, demo data: every app window picture and `images/replay-dark.png` (all text in the app is one size bigger; two cards under the
   Scanner's list; thin bars, bright and dark green, `*` on Improving / weakening). `check-trade-light` is a JPG now (the PNG was over 600 KB).

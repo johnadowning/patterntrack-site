@@ -31,7 +31,7 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
   list, Trading halts last) and `images/improving-weakening-dark.png` (the new chart style). Alt texts follow.
 - "Tight stops cost you" is now "Moved stops cost you", with a Change column (Tightened / Widened), as in the app.
 - The app's screenshot tool stamps the alert card with the demo's own time (10:05 AM), not the real clock.
-- **Committed here only, not pushed: publishing waits for John's word.**
+- Published on Dec 22 at John's word.
 
 ## Item 235 (2026-12-22): Trader profile traits with no score yet are gray in the app
 

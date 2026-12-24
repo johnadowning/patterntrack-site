@@ -29,7 +29,7 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 
 - Retaken, demo data: every app window picture (Item 196's recipe) and `images/replay-dark.png` (`STILLS=1`): the bright Pro badge beside Pro titles,
   8 px between buttons, the stop line across the chart, "5-min best: $6.27". `index.html`: that picture's alt text only.
-- **The clip at the top** (`images/replay-demo-light.*` and its poster) remade the same night with the new words and the full stop line (NOT published: waits for John's word).
+- **The clip at the top** (`images/replay-demo-light.*` and its poster) remade the same night with the new words and the full stop line (published Dec 24 on John's word).
   imageio-ffmpeg 0.8.2 was downloaded with John's OK into a scratch folder (`pip install --no-deps --target <folder>`), not into Python.
 
 ## Item 241 (2026-12-23): one ask box on the Scanner (published Dec 23 on John's word)

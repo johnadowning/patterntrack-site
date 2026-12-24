@@ -25,7 +25,7 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
 
-## Item 246 (2026-12-23): app pictures with the Pro badge (NOT published: waits for John's word)
+## Item 246 (2026-12-23): app pictures with the Pro badge (published Dec 23 on John's word)
 
 - Retaken, demo data: every app window picture (Item 196's recipe) and `images/replay-dark.png` (`STILLS=1`): the bright Pro badge beside Pro titles,
   8 px between buttons, the stop line across the chart, "5-min best: $6.27". `index.html`: that picture's alt text only.

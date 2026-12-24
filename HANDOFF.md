@@ -25,7 +25,23 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
 
-## Item 247 (2026-12-24): app pictures with one purple and matching badges (NOT published: waits for John's word)
+## How this site is published
+
+GitHub Pages serves the `main` branch (folder `/`) at patterntrackpro.com. There is no build step:
+1. `py -3.13 tools/check_site.py` (must say OK).
+2. Commit, then `git push origin main`. That push IS the publishing; the site is live in about a minute.
+3. Check: download a changed file from https://patterntrackpro.com and compare it with `git show HEAD:<file>`.
+
+Since Block 248 (John, Dec 24, 2026) the pictures are retaken and published at the end of every block that changes a page, without asking (`CLAUDE.md`).
+
+## Item 248 (2026-12-24): app pictures again (published Dec 24, John's standing rule)
+
+- Retaken, demo data: every app window picture (Item 196's recipe): the time now ends under the date and every page starts at one height, so each one changed. Performance shows the new tab
+  order with the four Pro tabs in one purple outline; Overview's Weekly review has its two new lines. The replay picture, the clip and the phone pictures did not change.
+- The demo book's last week has saved stop orders (at the 5% it was already judged by), and four losing stocks fall through them after the sell (`tools/site_sample.py` in the app, `DIPS`).
+- The waitlist's daily email is on since Dec 24 (function deployed, secret set, timer at 9 PM Mountain): nothing left to do in `supabase/WAITLIST-DIGEST-STEPS.md`.
+
+## Item 247 (2026-12-24): app pictures with one purple and matching badges (published Dec 24 on John's word)
 
 - Retaken, demo data: every app window picture (Item 196's recipe), `images/replay-dark.png` (`STILLS=1`) and the clip at the top with its poster (`images/replay-demo-light.*`).
   What changed in them: one purple, the Pro badge as big as LIVE TRADING, Pro on the Charts and What-if tabs, the clock line centered, the replay's line with fixed spots.

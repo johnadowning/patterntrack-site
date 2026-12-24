@@ -117,9 +117,9 @@
   // it or tap it to see the score and how it is worked out, in the box under the picture (it never covers the chart).
   // [x, y, [the app's pop-up lines: name, score and lifetime; what it counts; one way to improve]]
   var DOTS = [
-    [0.47705, 0.40703, ["Discipline · score 75 · Lifetime: 84", "Green at 67 or higher", "Trades with no rule breaks. (24 trades)", "To improve: check your rules before every entry."]],
-    [0.51855, 0.54219, ["Entry timing · score 29 · Lifetime: 43", "Red under 33", "Entries the Entry coach rated Good. (24 trades)", "To improve: wait for a pullback or a flat base, not a spike."]],
-    [0.57812, 0.59297, ["Patience · score 54 · Lifetime: 53", "Yellow at 33 to 66", "Trades that were not chases. (24 trades)", "To improve: skip a stock that already ran; wait for the next setup."]],
+    [0.47705, 0.40781, ["Discipline · score 75 · Lifetime: 84", "Green at 67 or higher", "Trades with no rule breaks. (24 trades)", "To improve: check your rules before every entry."]],
+    [0.51855, 0.54297, ["Entry timing · score 29 · Lifetime: 43", "Red under 33", "Entries the Entry coach rated Good. (24 trades)", "To improve: wait for a pullback or a flat base, not a spike."]],
+    [0.57812, 0.59375, ["Patience · score 54 · Lifetime: 53", "Yellow at 33 to 66", "Trades that were not chases. (24 trades)", "To improve: skip a stock that already ran; wait for the next setup."]],
     [0.59863, 0.73438, ["Risk control · score 79 · Lifetime: 94", "Green at 67 or higher", "Trades sized within your max risk. (24 trades)", "To improve: size every trade from your stop."]],
     [0.52637, 0.83906, ["Loss control · score 82 · Lifetime: 69", "Green at 67 or higher", "Losses closed at or before your stop. (11 trades)", "To improve: place a stop order as soon as you buy."]],
     [0.4248, 0.85234, ["Composure · score 88 · Lifetime: 98", "Green at 67 or higher", "Trades not taken right after a loss. (24 trades)", "To improve: take a 10-minute break after a loss."]],

@@ -25,6 +25,13 @@ Plain HTML and CSS, no build step, no tracking, no tracking cookies (item 164: a
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Browser-tab icon and iPhone home-screen icon (180 x 180), from `logo.png` (item 174) |
 
 
+## Item 247 (2026-12-24): app pictures with one purple and matching badges (NOT published: waits for John's word)
+
+- Retaken, demo data: every app window picture (Item 196's recipe), `images/replay-dark.png` (`STILLS=1`) and the clip at the top with its poster (`images/replay-demo-light.*`).
+  What changed in them: one purple, the Pro badge as big as LIVE TRADING, Pro on the Charts and What-if tabs, the clock line centered, the replay's line with fixed spots.
+- `script.js` DOTS: the Trader profile's dots moved up to 6 px. No text or alt text changed. The phone pictures did not change. There is no What-if picture on the site.
+- Decided: the four dark pictures stay dark (John's 60 / 40 mix of item 201, with the "Dark mode" tag); the site itself is light.
+
 ## Item 246 (2026-12-23): app pictures with the Pro badge (published Dec 23 on John's word)
 
 - Retaken, demo data: every app window picture (Item 196's recipe) and `images/replay-dark.png` (`STILLS=1`): the bright Pro badge beside Pro titles,

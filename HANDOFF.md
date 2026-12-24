@@ -34,6 +34,11 @@ GitHub Pages serves the `main` branch (folder `/`) at patterntrackpro.com. There
 
 Since Block 248 (John, Dec 24, 2026) the pictures are retaken and published at the end of every block that changes a page, without asking (`CLAUDE.md`).
 
+## Item 251 (2026-12-24): app pictures again (published Dec 24, John's standing rule)
+
+- Retaken, demo data: all nine app window pictures (Item 196's recipe). Eight came out pixel for pixel the same; Trade history's columns moved a few pixels. The block changed the setup guide,
+  Profit's title, the bot's watch window and Debriefs, and the site has no picture of any of them. The replay picture, the clip and the phone pictures did not change.
+
 ## Item 249 (2026-12-24): app pictures again (published Dec 24, John's standing rule)
 
 - Retaken, demo data: all nine app window pictures (Item 196's recipe): no emoji signs (Scanner settings, Replay, the Pin heading, the News sign), and the Pro pill right after the title on Pro pages.

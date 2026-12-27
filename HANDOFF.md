@@ -34,6 +34,10 @@ GitHub Pages serves the `main` branch (folder `/`) at patterntrackpro.com. There
 
 Since Block 248 (John, Dec 24, 2026) the pictures are retaken and published at the end of every block that changes a page, without asking (`CLAUDE.md`).
 
+## Item 257 (2026-12-26): app pictures again (published Dec 26, John's standing rule)
+
+- Retaken, demo data: Scanner, Check this trade and Pattern AI (light) and Trade history (still the dark one). Pattern AI is laid out like a chat, the Scanner's status box is one line, and Trade history no longer has the Ideas tab. No other pictured page changed.
+
 ## Item 256 (2026-12-26): app pictures again (published Dec 26, John's standing rule)
 
 - Retaken, demo data: Scanner and Check this trade (light) and Trade history (still the dark one, as the site's mix has it). Every Scanner row now ends with an "I'd take this" button, and Trade history has an Ideas tab. No other pictured page changed.

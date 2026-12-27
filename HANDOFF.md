@@ -34,6 +34,10 @@ GitHub Pages serves the `main` branch (folder `/`) at patterntrackpro.com. There
 
 Since Block 248 (John, Dec 24, 2026) the pictures are retaken and published at the end of every block that changes a page, without asking (`CLAUDE.md`).
 
+## Item 255 (2026-12-26): app pictures again (published Dec 26, John's standing rule)
+
+- Retaken, demo data, light: Scanner, Check this trade and Pattern AI (Item 196's recipe), because Pattern AI's question box is one line high again. No other pictured page changed.
+
 ## Item 251 (2026-12-24): app pictures again (published Dec 24, John's standing rule)
 
 - Retaken, demo data: all nine app window pictures (Item 196's recipe). Eight came out pixel for pixel the same; Trade history's columns moved a few pixels. The block changed the setup guide,

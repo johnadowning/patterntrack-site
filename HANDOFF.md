@@ -34,6 +34,11 @@ GitHub Pages serves the `main` branch (folder `/`) at patterntrackpro.com. There
 
 Since Block 248 (John, Dec 24, 2026) the pictures are retaken and published at the end of every block that changes a page, without asking (`CLAUDE.md`).
 
+## Item 263 (2026-12-27): app pictures again (published Dec 27, John's standing rule)
+
+- Retaken, demo data: every app window picture (Item 196's recipe) and `images/replay-dark.png` (`STILLS=1`). Changed: both Overview pictures, Scanner, Trader profile (light), Trade history, Improving / weakening and Backtest (dark): Sync, Copy list and More filters now keep the width of their longest words.
+- The replay picture came out identical: it already showed the full chart. The clip at the top was not remade: it is the chart while Play runs, which looks the same.
+
 ## Item 257 (2026-12-26): app pictures again (published Dec 26, John's standing rule)
 
 - Retaken, demo data: Scanner, Check this trade and Pattern AI (light) and Trade history (still the dark one). Pattern AI is laid out like a chat, the Scanner's status box is one line, and Trade history no longer has the Ideas tab. No other pictured page changed.

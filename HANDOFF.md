@@ -34,6 +34,12 @@ GitHub Pages serves the `main` branch (folder `/`) at patterntrackpro.com. There
 
 Since Block 248 (John, Dec 24, 2026) the pictures are retaken and published at the end of every block that changes a page, without asking (`CLAUDE.md`).
 
+## Item 278 (2026-12-29): app pictures again (published Dec 29, John's standing rule)
+
+- Retaken, demo data: every app window picture (Item 196's recipe). Changed: Overview (win rate without breakeven trades: 56.4%, "84 wins · 65 losses · 1 even"), Trader profile (Win rate 71, its dot moved),
+  Scanner (new "Halt up / down" column, no "I'd take this" button) and Check this trade (the Scanner behind it). The other five came out pixel for pixel the same.
+- `script.js` DOTS: the Win rate dot. Alt texts of Overview, Scanner and Trader profile. The halt prices are made up from the demo prices (`_halts` in the app's `tools/qt_screenshots.py`).
+
 ## Item 263 (2026-12-27): app pictures again (published Dec 27, John's standing rule)
 
 - Retaken, demo data: every app window picture (Item 196's recipe) and `images/replay-dark.png` (`STILLS=1`). Changed: both Overview pictures, Scanner, Trader profile (light), Trade history, Improving / weakening and Backtest (dark): Sync, Copy list and More filters now keep the width of their longest words.

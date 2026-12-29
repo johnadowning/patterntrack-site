@@ -123,7 +123,7 @@
     [0.59863, 0.73438, ["Risk control · score 79 · Lifetime: 94", "Green at 67 or higher", "Trades sized within your max risk. (24 trades)", "To improve: size every trade from your stop."]],
     [0.52637, 0.83906, ["Loss control · score 82 · Lifetime: 69", "Green at 67 or higher", "Losses closed at or before your stop. (11 trades)", "To improve: place a stop order as soon as you buy."]],
     [0.4248, 0.85234, ["Composure · score 88 · Lifetime: 98", "Green at 67 or higher", "Trades not taken right after a loss. (24 trades)", "To improve: take a 10-minute break after a loss."]],
-    [0.39355, 0.69922, ["Win rate · score 50 · Lifetime: 56", "Green at 50% or higher", "Trades that made money. (24 trades)", "To improve: take only your best setup."]],
+    [0.39062, 0.70156, ["Win rate · score 52 · Lifetime: 56", "Green at 50% or higher", "Trades that made money. (24 trades)", "To improve: take only your best setup."]],
     [0.36035, 0.58906, ["Reward to risk · Avg 1.9 to 1 · score 65 · Lifetime: 50", "Yellow at 1 to 1 up to 2 to 1", "Your average win compared with your average loss. (24 trades)", "To improve: hold winners to your target; cut losers at your stop."]],
     [0.4043, 0.48359, ["Consistency · score 61 · Lifetime: 54", "Yellow at 33 to 66", "Green days, and how steady your daily results are. (24 trades)", "To improve: keep your size the same every day."]]
   ];

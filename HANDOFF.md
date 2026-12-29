@@ -34,6 +34,10 @@ GitHub Pages serves the `main` branch (folder `/`) at patterntrackpro.com. There
 
 Since Block 248 (John, Dec 24, 2026) the pictures are retaken and published at the end of every block that changes a page, without asking (`CLAUDE.md`).
 
+## Item 279 (2026-12-29): two app pictures again (published Dec 29, John's standing rule)
+
+- Retaken, demo data: Scanner and Check this trade (Item 196's recipe). Only the status line changed: it now ends with "Live data: Schwab". Pattern AI came out pixel for pixel the same. No alt text changed.
+
 ## Item 278 (2026-12-29): app pictures again (published Dec 29, John's standing rule)
 
 - Retaken, demo data: every app window picture (Item 196's recipe). Changed: Overview (win rate without breakeven trades: 56.4%, "84 wins · 65 losses · 1 even"), Trader profile (Win rate 71, its dot moved),

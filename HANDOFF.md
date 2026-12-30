@@ -1040,3 +1040,5 @@ picture and the dark mode pair: see item 176 (add `overview-full` and leave out 
 **Item 180 (2026-12-11):** `privacy.html` says the server keeps which broker a user connected and three dates
 (connected, disconnected, last synced), and nothing from the account itself. It matches the app repo's table
 `broker_connections` (`supabase/broker_connect.sql`): change both together.
+
+**Item 283 (2026-12-30):** the Check this trade picture retaken: the middle window reads "Share size cut: 500 → 200 shares" (demo data). The Scanner picture did not change.

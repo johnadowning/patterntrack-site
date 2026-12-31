@@ -51,7 +51,7 @@
 <main id="main">
   <div class="wrap legal">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 12, 2026</p>
+    <p class="updated">Last updated: December 31, 2026</p>
 
     <p>This policy explains what PatternTrack LLC ("PatternTrack", "we", "us"), a Colorado limited liability company,
     collects when you use the PatternTrack app and this website, why, and the choices you have. We wrote it in plain
@@ -80,6 +80,12 @@
     <p><strong>Cloud sync (optional).</strong> If you turn it on, your journal (trades, notes, setups, rule marks,
     debriefs, check-ins and rules) is copied to your PatternTrack account so it is the same on each of your computers.
     Broker sign-ins, keys, price data and each computer's own settings are never synced.</p>
+    <p><strong>The phone app (optional).</strong> You sign in with the same account. With cloud sync on, it shows your trades,
+    your notes and the Scanner list your own computer sent to your account, and the notes, setup names and check-ins you add on the phone are
+    saved to that account. It keeps a copy on the phone so it opens quickly; signing out removes that copy. If you switch
+    on push alerts, we keep your phone's push address so an alert can reach it. The phone app never connects to your broker, and it does
+    not use your location, contacts, photos, camera or microphone. For the trading halts page it reads the public
+    halts list from Nasdaq's website.</p>
     <p><strong>Broker connections (optional, read-only).</strong> When you connect a broker, you sign in on the broker's own
     website, never in PatternTrack, and approve read-only access. The broker sends a sign-in token. Our server receives
     it, keeps it encrypted for at most 15 minutes until your app picks it up, then deletes it. After that the token is
@@ -109,6 +115,8 @@
     <ul>
       <li><strong>Supabase</strong> stores accounts, synced journals, the waitlist, the short-lived broker sign-in sessions and the record of which brokers you connected, and runs our server functions.</li>
       <li><strong>Anthropic</strong> provides the AI model behind Pattern AI. It receives only your question, the trade summary and the trade details described above.</li>
+      <li><strong>Expo, and Apple or Google,</strong> deliver push alerts from the phone app, if you switch them on. They receive your
+      phone's push address and the alert's text (ticker, price, percent and grade).</li>
       <li><strong>Stripe</strong> handles payments for paid plans, under Stripe's own privacy policy.</li>
       <li><strong>An email delivery provider</strong> sends sign-in codes and waitlist emails.</li>
       <li><strong>Your broker</strong>, when you connect it, under the broker's own privacy policy.</li>
@@ -122,6 +130,9 @@
     server are deleted within 15 minutes. The record of which brokers you connected is kept while your account is open
     and deleted with it. Waitlist emails are kept until you ask us to remove them or we launch and
     invite you.</p>
+    <p>You can also delete your account in the phone app: Settings, then Delete account. That removes your sign-in and your
+    data from our server right away, and copies in our server's backups are gone within 30 days. It never touches the
+    files on your computer. Your phone's push address is deleted when you sign out on that phone or delete your account.</p>
 
     <h2>Security</h2>
     <p>Data travels over encrypted connections (HTTPS). Broker tokens are encrypted on our server and kept on your

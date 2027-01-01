@@ -82,8 +82,13 @@
     Broker sign-ins, keys, price data and each computer's own settings are never synced.</p>
     <p><strong>The phone app (optional).</strong> You sign in with the same account. With cloud sync on, it shows your trades,
     your notes and the Scanner list your own computer sent to your account, and the notes, setup names and check-ins you add on the phone are
-    saved to that account. It keeps a copy on the phone so it opens quickly; signing out removes that copy. If you switch
-    on push alerts, we keep your phone's push address so an alert can reach it. The phone app never connects to your broker, and it does
+    saved to that account. Its Performance page shows results your own computer worked out from your journal (for example totals, rule
+    breaks, setups and your trader profile); your computer sends them to your account for that page. It keeps a copy on the phone so it opens
+    quickly; signing out removes that copy. If you switch on push alerts, we keep your phone's push address so an alert can reach it, and the
+    alerts we sent (reason, ticker, grade, price and time) so the phone can list today's; older ones are deleted when a newer alert is sent.
+    While the Scanner is open on the phone, your computer and your phone send each other messages through our server: price changes, and a
+    ticker you search for and its answer. We do not keep those messages. Your recent searches stay on the phone until you clear them
+    or sign out. The phone app never connects to your broker, and it does
     not use your location, contacts, photos, camera or microphone. For the trading halts page it reads the public
     halts list from Nasdaq's website.</p>
     <p><strong>Broker connections (optional, read-only).</strong> When you connect a broker, you sign in on the broker's own
@@ -116,7 +121,7 @@
       <li><strong>Supabase</strong> stores accounts, synced journals, the waitlist, the short-lived broker sign-in sessions and the record of which brokers you connected, and runs our server functions.</li>
       <li><strong>Anthropic</strong> provides the AI model behind Pattern AI. It receives only your question, the trade summary and the trade details described above.</li>
       <li><strong>Expo, and Apple or Google,</strong> deliver push alerts from the phone app, if you switch them on. They receive your
-      phone's push address and the alert's text (ticker, price, percent and grade).</li>
+      phone's push address and the alert's text (its reason, ticker, price, percent and grade).</li>
       <li><strong>Stripe</strong> handles payments for paid plans, under Stripe's own privacy policy.</li>
       <li><strong>An email delivery provider</strong> sends sign-in codes and waitlist emails.</li>
       <li><strong>Your broker</strong>, when you connect it, under the broker's own privacy policy.</li>

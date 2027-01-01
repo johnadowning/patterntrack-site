@@ -34,6 +34,10 @@ GitHub Pages serves the `main` branch (folder `/`) at patterntrackpro.com. There
 
 Since Block 248 (John, Dec 24, 2026) the pictures are retaken and published at the end of every block that changes a page, without asking (`CLAUDE.md`).
 
+## Item 294 (2026-12-31): phone pictures again, and the privacy page (John's standing rule)
+- Retaken with made-up data, light mode: both phone pictures (Settings is a gear now, Performance is the fifth tab; the Scanner has a search bar and Recent alerts). The desktop pictures did not change.
+- `privacy.html`, "The phone app" and "Expo": the phone's Performance results, the day's alerts kept in the account, the live messages while the Scanner is open (not kept), and recent searches (on the phone).
+
 ## Item 292 (2026-12-31): app and phone pictures again, and the privacy page (John's standing rule)
 - Retaken with demo data, light mode: Overview, Scanner, Check this trade, and both phone pictures. The phone's Scanner picture is light now (`phone-scanner-light.png`; the dark one and its "Dark mode" tag are gone).
 - The phone pictures come from the phone project: start its sample web version on port 8099, then `node tests/site_shots.mjs <folder>`.

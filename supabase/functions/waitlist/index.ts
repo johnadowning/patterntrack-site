@@ -23,6 +23,7 @@ const ALLOWED = ["https://patterntrackpro.com", "https://www.patterntrackpro.com
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const SOURCES = ["top", "bottom", "pricing"];
+const TRADES = ["small", "large", "options", "futures", "other"];   // item 297: "What do you trade?" (optional)
 const PER_HOUR = 5;
 const FROM = "PatternTrack <noreply@patterntrackpro.com>";
 const recent = new Map<string, number[]>();
@@ -114,6 +115,16 @@ Deno.serve(async (req) => {
 
   const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!,
     { auth: { persistSession: false } });
+  // item 297: the optional answer after joining: added to that sign-up's source; no email is ever sent for it, and the answer to the
+  // page is the same whether the email is on the list or not.
+  if (Array.isArray(body.trades)) {
+    const trades = TRADES.filter((t) => (body.trades as unknown[]).includes(t));
+    if (trades.length) {
+      const { error } = await db.rpc("waitlist_trades", { p_email: email, p_trades: trades });
+      if (error) { console.error("waitlist: answer failed", error.code); return reply(500, { error: "server" }, headers); }
+    }
+    return reply(200, { ok: true }, headers);
+  }
   const { data: added, error } = await db.rpc("join_waitlist", { p_email: email, p_source: source });
   if (error) {
     if (error.code === "23514") return reply(400, { error: "email" }, headers);   // the table's email rule

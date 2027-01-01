@@ -19,6 +19,36 @@
   var BROKEN = 'Something went wrong on our side. Please try again in a few minutes.';
   var SLOW = 'Too many tries from here. Please wait a few minutes and try again.';
 
+  // ---- item 297: after the email is in, one optional question: what do you trade? (more than one can be picked; leaving it
+  // is fine). The same server function adds it to that sign-up; it never sends a second email.
+  var TRADES = [['small', 'Small caps'], ['large', 'Large caps'], ['options', 'Options'], ['futures', 'Futures'], ['other', 'Other']];
+  function ask(form, msg, email, url) {
+    var old = form.parentNode.querySelector('.ask');
+    if (old) old.remove();
+    var box = document.createElement('fieldset'), title = document.createElement('legend'), row = document.createElement('div');
+    var send = document.createElement('button'), told = document.createElement('p');
+    box.className = 'ask'; row.className = 'ask-row'; told.className = 'msg'; told.setAttribute('role', 'status');
+    title.textContent = 'What do you trade? (optional)';
+    TRADES.forEach(function (t) {
+      var label = document.createElement('label'), tick = document.createElement('input');
+      tick.type = 'checkbox'; tick.value = t[0];
+      label.appendChild(tick); label.appendChild(document.createTextNode(' ' + t[1]));
+      row.appendChild(label);
+    });
+    send.type = 'button'; send.className = 'btn small'; send.textContent = 'Send'; send.disabled = true;
+    function picked() { return [].slice.call(row.querySelectorAll('input:checked')).map(function (i) { return i.value; }); }
+    row.addEventListener('change', function () { send.disabled = !picked().length; });
+    send.addEventListener('click', function () {
+      send.disabled = true;
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                   body: JSON.stringify({ email: email, trades: picked(), website: '', ms: Date.now() - opened }) })
+        .then(function (r) { if (!r.ok) throw new Error('no'); row.remove(); send.remove(); told.textContent = 'Thank you.'; told.className = 'msg ok'; })
+        .catch(function () { told.textContent = OFFLINE; told.className = 'msg err'; send.disabled = false; });
+    });
+    [title, row, send, told].forEach(function (x) { box.appendChild(x); });
+    msg.parentNode.insertBefore(box, msg.nextSibling);
+  }
+
   function setup(form) {
     var box = form.querySelector('input[type="email"]');
     var trap = form.querySelector('.hp input');
@@ -44,7 +74,7 @@
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (data) { return { ok: r.ok, data: data }; });
       }).then(function (res) {
-        if (res.ok && res.data && res.data.ok) { say(DONE, 'ok'); form.reset(); }
+        if (res.ok && res.data && res.data.ok) { say(DONE, 'ok'); form.reset(); ask(form, msg, email, url); }
         else if (res.data && res.data.error === 'slow_down') { say(SLOW, 'err'); }
         else if (res.data && res.data.error === 'email') { say(BAD, 'err'); box.focus(); }
         else { say(BROKEN, 'err'); }

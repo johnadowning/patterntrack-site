@@ -508,3 +508,8 @@ footer .fine { font-size: 13px; }
 .also-item { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--text2); font-size: 15px; min-width: 0; }
 .also-item svg { flex: none; color: var(--purple); }
 .also-item strong { color: var(--text); }
+
+/* item 296: iPad and iPhone pictures side by side, about as tall as each other; one under the other on a phone */
+.devices { display: grid; gap: 18px; justify-items: center; align-items: center; }
+@media (min-width: 760px) { .devices { grid-template-columns: 1439fr 462fr; } }
+.devices-more { text-align: center; margin: 26px 0 0; }

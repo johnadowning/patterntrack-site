@@ -34,6 +34,12 @@ GitHub Pages serves the `main` branch (folder `/`) at patterntrackpro.com. There
 
 Since Block 248 (John, Dec 24, 2026) the pictures are retaken and published at the end of every block that changes a page, without asking (`CLAUDE.md`).
 
+## Item 296 (2026-12-31 to 2027-01-01): iPhone and iPad (published Jan 1, 2027)
+- "iPhone & iPad" link at the top (hidden under 681 px like the others); the phone section is titled "On your iPhone and iPad" and has two iPad pictures beside the two iPhone ones, and a Join the waitlist button (no download, no App Store claim). Under the signup: "for Windows, with iPhone and iPad apps".
+- The pictures come from the phone project: `npm run sample`, then `node tests/site_shots.mjs <folder>` (`brokers=site` leaves Tradier out; it is not on the website yet).
+- `privacy.html`: what the app saves on the device and when it is removed.
+- Waiting for the desktop part: branch `item-295` (Color vision line) and branch `item-296` (desktop pictures). Publish them after PatternTrack's items 294 to 296 are live.
+
 ## Item 294 (2026-12-31): phone pictures again, and the privacy page (John's standing rule)
 - Retaken with made-up data, light mode: both phone pictures (Settings is a gear now, Performance is the fifth tab; the Scanner has a search bar and Recent alerts). The desktop pictures did not change.
 - `privacy.html`, "The phone app" and "Expo": the phone's Performance results, the day's alerts kept in the account, the live messages while the Scanner is open (not kept), and recent searches (on the phone).

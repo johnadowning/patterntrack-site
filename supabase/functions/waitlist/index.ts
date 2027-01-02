@@ -85,7 +85,7 @@ async function confirm(email: string): Promise<void> {
       body: JSON.stringify({
         from: FROM,
         to: [email],
-        reply_to: "support@patterntrackpro.com",
+        reply_to: "john@patterntrackpro.com",
         subject: "You're on the PatternTrack waitlist",
         text: TEXT,
         html: HTML,

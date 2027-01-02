@@ -34,12 +34,24 @@ GitHub Pages serves the `main` branch (folder `/`) at patterntrackpro.com. There
 
 Since Block 248 (John, Dec 24, 2026) the pictures are retaken and published at the end of every block that changes a page, without asking (`CLAUDE.md`).
 
+## Item 300 (2027-01-02): the optional question "What do you trade?" after joining the waitlist (John said yes to this server change only)
+
+- After an email is in, a small box asks What do you trade? (Small caps, Large caps, Options, Futures, Other; more than one is fine). Leaving it changes nothing. Privacy page updated.
+- Server, run January 2, 2027: `supabase/waitlist-trades.sql` (one new function, `waitlist_trades`) and function `waitlist` (Verify JWT off). The answer goes into that sign-up's `source`,
+  only within an hour of joining and only once; no second email. Existing sign-ups untouched, and nobody can read the list from outside (checked).
+- **See the answers:** Supabase, project PatternTrack, SQL Editor: `select source, count(*) from public.waitlist group by source order by 2 desc;` The daily waitlist email shows each one too.
+- Tested with Resend's own test address (`delivered+patterntrack-test@resend.dev`, nobody's mailbox); that one row was removed again (6 sign-ups before and after).
+- Put it back: `C:\Users\Johna\PatternTrack backups\server copies\2027-01-02 before the waitlist question` (live function, table structure): `drop function public.waitlist_trades(text, text[]);`, then
+  deploy the old `waitlist` with Verify JWT off.
+- **Found:** the live `waitlist` function's confirmation email has reply address john@, while this repo's file said support@ (Item 164, never deployed). John's yes was for the question only, so the
+  reply address stays as it was live, and the repo's file now says the same. Changing it to support@ needs John's yes.
+
 ## Item 299 (2027-01-01): wide screens, framed phone pictures, a clearer top bar
 
 - Content grows to 1,800 px (`.wrap`); from 1,500 px wide each feature's words stand beside its pictures (`.pics`) and stay in view while scrolling. Text lines stay near 70 characters.
 - iPhone and iPad pictures: `.device` figures, our own plain dark frame, with a label under each. iPad pictures are 2360 x 1640 now (2x).
 - Top bar: solid background, thin line, larger dark links, purple and underlined when pointed at and for the section in view (`script.js`). Join the waitlist is the only solid purple button there. Phones: logo and Join only.
-- Color vision line in the Free plan (was waiting on branch item-295; branch item-296's pictures are replaced by these). Branch item-297-question (What do you trade?) still waits for John.
+- Color vision line in the Free plan (was waiting on branch item-295; branch item-296's pictures are replaced by these).
 - Retaken, demo data, light: both Overview pictures (Item 196's recipe) and both iPad pictures. The live Overview shows Mistake patterns' All time side (`_mistakes` in the app's `tools/qt_screenshots.py`). The other six desktop pictures compared came out pixel for pixel the same; the Scanner's pictures are unchanged.
 - `privacy.html`: what the computer sends for the iPad's Backtest and Trade replay.
 
@@ -58,7 +70,7 @@ Words only, in `index.html`. Nothing about options, futures, forex, crypto or a 
 | Live scanner (pricing) | Live small-cap scanner |
 | for day traders (page description) | for day traders of US stocks, large or small |
 
-**Not live: the question "What do you trade?" after signing up** (branch `item-297-question`). The live `waitlist` function keeps only top, bottom or pricing as the source and ignores a second
+**The question "What do you trade?" after signing up is live since Item 300.** Before that (branch `item-297-question`): The live `waitlist` function keeps only top, bottom or pricing as the source and ignores a second
 post for the same email, so it needs a small server change first: John's yes, then `supabase/waitlist-trades.sql`, then deploy `waitlist` (Verify JWT off), then publish the branch (it has the
 privacy text too). No second email is sent. $0 a month.
 

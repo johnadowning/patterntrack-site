@@ -1,4 +1,4 @@
--- Item 297 (NOT RUN YET; John decides): the optional question "What do you trade?" after joining the waitlist.
+-- Item 297 (run January 2, 2027, item 300; John said yes): the optional question "What do you trade?" after joining the waitlist.
 -- Order: 1. run this in Supabase (SQL Editor), 2. deploy supabase/functions/waitlist (Verify JWT off), 3. publish this branch's pages.
 -- Cost: nothing a month. Safe to run again. To undo: drop function public.waitlist_trades(text, text[]);
 --

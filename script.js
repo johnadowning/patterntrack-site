@@ -236,6 +236,23 @@
   });
 })();
 
+// item 299: the link of the part of the page in view is marked at the top
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.top nav a[href^="#"]:not(.btn)'));
+  var parts = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  if (!links.length || parts.indexOf(null) >= 0) return;
+  function mark() {
+    var line = window.innerHeight * 0.4;
+    links.forEach(function (a, i) {
+      var box = parts[i].getBoundingClientRect(), on = box.top <= line && box.bottom > line;
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('resize', mark);
+  mark();
+})();
+
 // item 200: the green launch bar scrolls to the waitlist sign-up and puts the cursor in its email box
 (function () {
   var bar = document.getElementById('launch-bar');

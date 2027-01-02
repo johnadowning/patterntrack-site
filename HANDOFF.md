@@ -34,6 +34,34 @@ GitHub Pages serves the `main` branch (folder `/`) at patterntrackpro.com. There
 
 Since Block 248 (John, Dec 24, 2026) the pictures are retaken and published at the end of every block that changes a page, without asking (`CLAUDE.md`).
 
+## Item 299 (2027-01-01): wide screens, framed phone pictures, a clearer top bar
+
+- Content grows to 1,800 px (`.wrap`); from 1,500 px wide each feature's words stand beside its pictures (`.pics`) and stay in view while scrolling. Text lines stay near 70 characters.
+- iPhone and iPad pictures: `.device` figures, our own plain dark frame, with a label under each. iPad pictures are 2360 x 1640 now (2x).
+- Top bar: solid background, thin line, larger dark links, purple and underlined when pointed at and for the section in view (`script.js`). Join the waitlist is the only solid purple button there. Phones: logo and Join only.
+- Color vision line in the Free plan (was waiting on branch item-295; branch item-296's pictures are replaced by these). Branch item-297-question (What do you trade?) still waits for John.
+- Retaken, demo data, light: both Overview pictures (Item 196's recipe) and both iPad pictures. The live Overview shows Mistake patterns' All time side (`_mistakes` in the app's `tools/qt_screenshots.py`). The other six desktop pictures compared came out pixel for pixel the same; the Scanner's pictures are unchanged.
+- `privacy.html`: what the computer sends for the iPad's Backtest and Trade replay.
+
+## Item 297 (2027-01-01): any US stock, large or small (published Jan 1, 2027)
+
+Words only, in `index.html`. Nothing about options, futures, forex, crypto or a large-cap scanner: PatternTrack does not have them.
+
+| Before | After |
+|---|---|
+| A trading journal for Windows, with iPhone and iPad apps. | A trading journal for US stocks, large or small. For Windows, with iPhone and iPad apps. |
+| Every trade from your broker in one journal, scored the same way every time. | Every US stock trade from your broker in one journal, large cap or small cap, scored the same way every time. |
+| (new, above the features) | The journal, replay, Performance, your rules, Pattern AI and habit costs work with any US stock, large or small. The scanner is for small caps. |
+| Live scanner | Small-cap scanner |
+| The scanner sweeps every common stock and shows the stocks that are moving. | The scanner looks for small caps: it sweeps every common stock and shows the low-priced ones that are moving. |
+| Bring in your trades by file today. | Bring in your US stock trades by file today. |
+| Live scanner (pricing) | Live small-cap scanner |
+| for day traders (page description) | for day traders of US stocks, large or small |
+
+**Not live: the question "What do you trade?" after signing up** (branch `item-297-question`). The live `waitlist` function keeps only top, bottom or pricing as the source and ignores a second
+post for the same email, so it needs a small server change first: John's yes, then `supabase/waitlist-trades.sql`, then deploy `waitlist` (Verify JWT off), then publish the branch (it has the
+privacy text too). No second email is sent. $0 a month.
+
 ## Item 296 (2026-12-31 to 2027-01-01): iPhone and iPad (published Jan 1, 2027)
 - "iPhone & iPad" link at the top (hidden under 681 px like the others); the phone section is titled "On your iPhone and iPad" and has two iPad pictures beside the two iPhone ones, and a Join the waitlist button (no download, no App Store claim). Under the signup: "for Windows, with iPhone and iPad apps".
 - The pictures come from the phone project: `npm run sample`, then `node tests/site_shots.mjs <folder>` (`brokers=site` leaves Tradier out; it is not on the website yet).
